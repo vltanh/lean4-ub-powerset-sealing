@@ -48,24 +48,24 @@
 \date{December 27, 2026. Revised research preprint}
 \subjclass[2020]{03E57, 03E45, 03E55, 03E60}
 \keywords{Stationary tower, universally Baire set, Sealing, generic absoluteness, indiscernibles}
+\raggedbottom
 \begin{document}
 \begin{abstract}
-We examine the ordinary embedding in M\"uller--Sargsyan
-Question 1.20. In ZFC with ordinary Sealing, matching the full
-ordinary indiscernible classes by their external indices is
-incompatible even with weak uB-powerset Sealing. For a collapse of
-the old $\omega_1$, the first ordinal of disagreement with any lift
-is the ordinary indiscernible indexed by that $\omega_1$. The proof
-recovers the ordinary sharp inside the family model from analytic
-determinacy in a collapse. For the existential question with increasing
-indiscernible maps we give a positive argument using a proper class
-of supercompact cardinals and the stated Berkeley tower results.
-We specify an ordinary map on ordinals before constructing the family
-images and prove that it lifts for every forcing pair. We also construct
-two different coherent systems of liftable ordinary maps with the same
-action on families. Even for a single pair, any prescribed set of values of a lift
-is shared by another lift with a different ordinary restriction.
-
+We study the restriction to the ordinary Sealing model in
+M\"uller--Sargsyan Question 1.20. We classify lifts by substitutions
+on the transitive base and increasing maps on the family
+indiscernibles. For coherent ordinary maps which already lift on weak
+pairs, a single set-sized level tests each remaining pair. If only compatible weak
+base maps are prescribed, a range inclusion in a further collapse
+characterizes coherent extendibility. We give an exact
+range and descent criterion. We also identify an obstruction to a
+literal reading of the enumeration in footnote 58 of the published
+proof, and distinguish it from the use of canonical interpretations.
+Matching external indices of ordinary indiscernibles fails even on
+weak pairs. For an existential choice of increasing ordinary maps we
+give a positive argument assuming a proper class of supercompacts and
+the stated Berkeley tower results. Agreement with a separate
+all-pairs system extracted from the iterations remains unresolved.
 \end{abstract}
 \maketitle
 
@@ -108,7 +108,7 @@ identity there and appeals to agreement of the interpretations. The
 ensuing parameter computation uses the pointwise image of the old
 pointclass. That image is indeed independent of the ordinal action.
 Equality of the full maps requires more, as the examples in
-Sections~\ref{sec:sharp}--\ref{sec:global} show.
+Sections~\ref{sec:sharp} and~\ref{sec:global} show.
 \item Section 7, assertion (a) on p.~41, compares sharp formulas with
 the same finite list of constant symbols. Lemma 9.3 on pp.~48--50
 uses common high cardinals and then arbitrary tuples of uniform
@@ -155,9 +155,116 @@ There is a second problem. One must assign images to whole families. For
 $Y=\Gamma^E$, its image must be $\Gamma^W$. If $W$ adds a real, its
 singleton cannot be the interpretation of an old set, by taking the
 trace on $\R^E$. Thus even this example requires deciding membership
-beyond old interpretations. We prescribe the ordinary map first.
+beyond old interpretations. This distinction is responsible
+for the range problem below.
 
-\subsection{An ordinal prescription}
+\subsection{Classification and the weak-to-full comparison}
+Assume ZFC and ordinary Sealing \cite[Definition 1.8]{MS} for
+Theorems~\ref{classification}--\ref{cancel}. A prescribed ordinary map $d_{EW}:D^E\to D^W$ is elementary and sends each
+$B\in\Gamma^E$ to its canonical interpretation $B^W$. A lift is an
+elementary $\pi:K^E\to K^W$ with $\pi\res D^E=d_{EW}$.
+Use classes definable with set parameters in the comparison universe,
+or classes with the corresponding separation and replacement.
+The map for $E\subseteq W$ must exist in $W$.
+
+Call the pair \emph{weak} if $(2^{2^{\aleph_0}})^E$ is countable in
+$W$. The weak theorem and Question 1.20 of \cite{MS} also involve
+determinacy. We analyze the lifting clause. For full Sealing one must
+also have the other clauses of their Definition 1.17. In particular
+we do not derive the needed determinacy of $K$ from a diagram test.
+
+Let $i^E_\alpha$ and $k^E_\alpha$ enumerate the generating Silver
+indiscernibles of $D^E$ and $K^E$, respectively, over their full
+transitive bases. The two enumerations play different roles.
+A base substitution $e$ for the family models sends the generators
+to their recomputations, has the ordinary action on the ordinary
+base and preserves the diagram of formulas with base parameters and
+finitely many increasing family indiscernibles. Section~\ref{sec:normal}
+makes this a test on sets. Here and below $t$ is a unique definition
+with a default value and $b$ may be a tuple.
+
+\begin{main}[All choices]\label{classification}
+Every family lift, allowing the ordinary map to vary, has exactly one
+presentation
+\[
+ \pi_{e,f}\bigl(t(b,k^E_{\alpha_1},\ldots,k^E_{\alpha_n})\bigr)
+ =t(e(b),k^W_{f(\alpha_1)},\ldots,k^W_{f(\alpha_n)})
+\]
+with $e$ a base substitution and $f:\Ord\to\Ord$ strictly increasing.
+Conversely each such pair gives a lift of its ordinary restriction.
+Its ordinary index rule is
+\[
+                 i^E_\alpha\longmapsto i^W_{R_{e,f}(\alpha)},
+ \qquad R_{e,f}(\alpha)=\pi_{e,f}(\alpha).
+\]
+The function $R_{e,f}$ can be computed by ordinal term positions
+from the two diagrams, $e$ and $f$. Thus a prescribed ordinary index
+rule $r$ is liftable exactly when $r=R_{e,f}$ for some $e,f$.
+\end{main}
+
+The next result eliminates a proper-class check when weak lifting is
+already known. Write $K^E_\xi=L_\xi(\A^E)$, starting with the
+transitive base. Ordinary maps are \emph{coherent} if they respect
+identities and compose on every triple. We require the same maps on
+passing to a common extension.
+
+\begin{main}[One level per pair]\label{weak}
+Suppose the prescribed ordinary system is coherent and every weak
+pair admits a lift of its prescribed map. For each pair $E\subseteq W$
+put
+\[
+          a=k^E_\omega,\qquad b=\sup_{n<\omega}d_{EW}(k^E_n).
+\]
+Then $d_{EW}$ lifts if and only if in $W$ there is an elementary
+\[
+                         u:K^E_a\longrightarrow K^W_b
+\]
+sending $\A^E$ to $\A^W$, agreeing with the ordinary base action and
+satisfying $u(\xi)=d_{EW}(\xi)$ for every $\xi<a$.
+If a particular family action is required, impose it on $u$ as well.
+There is no requirement that the different weak witnesses compose.
+\end{main}
+
+\begin{main}[Compatible weak lifts]\label{cancel}
+Let $h_{EW}:\A^E\to\A^W$ be given in $W$ for all pairs, respecting
+identities and composition. If a coherent ordinary system has lifts
+with this action on every weak pair, it has unique lifts with this
+action on all pairs. The resulting lifts compose.
+\end{main}
+
+We prove Theorem~\ref{cancel} by factoring through the common target
+in Section~\ref{sec:weak}. Proposition~\ref{prop:factor} also works
+when the intermediate family action has yet to be constructed.
+Section~\ref{sec:iteration} checks the type and scope of the maps
+in the proof of \cite[Theorem 1.19]{MS}.
+
+\subsection{The obstruction for a bijection}
+\begin{main}[First disagreement]\label{main:negative}
+Assume ZFC and ordinary Sealing. Suppose $W$ collapses $\omega_1^E$
+and $\pi:K^E\to K^W$ is elementary with the ordinary base action,
+including $\pi(\Gamma^E)=\Gamma^W$.
+Then \eqref{eq:iso} defines an elementary map and, for
+$\nu=\omega_1^E$,
+\[
+ \pi\res i^E_\nu=\iota_{EW}\res i^E_\nu,\qquad
+ \iota_{EW}(i^E_\nu)=i^W_\nu
+        < i^W_{\omega_1^W}=\pi(i^E_\nu).
+\]
+In fact the two agree on $L_{i^E_\nu}(\Gamma^E)$.
+Consequently no model of ordinary Sealing satisfies even the weak
+clause with \eqref{eq:iso} prescribed.
+\end{main}
+
+The generator condition is automatic for a lift in Definition 1.17.
+The ordinary models compute their powersets of the reals as their
+respective pointclasses by ordinary Sealing, so any elementary ordinary
+restriction takes one generator to the other.
+
+\subsection{A positive construction in another model}
+We now add the tower hypotheses of Section~\ref{sec:tower}.
+The following prescription uses only ordinary data.
+
+Let $\N$ denote the model of \cite[Definition 2.2]{B}.
 Fix a supercompact $\kappa$ of $E$. Put $\C_\kappa=\Col(\omega,{<}\kappa)$.
 Write $J^E_\kappa(\alpha)$ for the common value of $j(\alpha)$ for the
 countable stationary tower of height $\kappa$ over $E$
@@ -236,32 +343,6 @@ composition for \eqref{eq:ord}, without claiming that independently
 minimizing the height for each pair respects composition. Section~\ref{sec:global}
 also gives a globally composable system with a different normalization.
 
-\subsection{What can be decided about the normalization}
-The next result uses none of the tower assumptions. Ordinary Sealing
-means Definition 1.8 of \cite{MS}, including determinacy in all set
-extensions and the ordinary interpretation clause.
-
-\begin{main}[First disagreement]\label{main:negative}
-Assume ZFC and ordinary Sealing. Suppose $W$ collapses $\omega_1^E$
-and $\pi:K^E\to K^W$ is elementary with the ordinary base action,
-including $\pi(\Gamma^E)=\Gamma^W$.
-Then \eqref{eq:iso} defines an elementary map and, for
-$\nu=\omega_1^E$,
-\[
- \pi\res i^E_\nu=\iota_{EW}\res i^E_\nu,\qquad
- \iota_{EW}(i^E_\nu)=i^W_\nu
-        < i^W_{\omega_1^W}=\pi(i^E_\nu).
-\]
-In fact the two agree on $L_{i^E_\nu}(\Gamma^E)$.
-Consequently no model of ordinary Sealing satisfies even the weak
-clause with \eqref{eq:iso} prescribed.
-\end{main}
-
-The generator condition is automatic for a lift in Definition 1.17.
-The ordinary models compute their powersets of the reals as their
-respective pointclasses by ordinary Sealing, so any elementary ordinary
-restriction takes one generator to the other.
-
 \begin{main}[Nonuniqueness even with composition]\label{main:two}
 Under the tower assumptions of Theorem~\ref{main:ord}, there are two
 systems of elementary family maps defined for all successive set
@@ -272,30 +353,1489 @@ in increasing order. When $\omega_1^E$ is collapsed, the two ordinary
 restrictions are different.
 \end{main}
 
-\titlepart{Logical scope}
-Theorems~\ref{main:ord}--\ref{main:lift} address the alternative-model
-part of Question 1.20 for the existential, increasing prescription.
-They also give the Sealing theorem of \cite[Definition 1.24]{MS} for $K$.
-Theorem~\ref{main:negative} gives a negative answer for the unique
-index-matching prescription, including under the assumptions of the
-published weak theorem. It rules out that interpretation of a valid
-weak lifting theorem. Theorem~\ref{main:two} shows why accepting the
-weak theorem and asking for coherence still cannot identify a unique
-ordinary map. Theorem~\ref{thm:bounded} shows that even prescribing a set of
-values cannot give uniqueness for a single pair.
-Theorem~\ref{thm:local} tests a separately specified class embedding.
-We do not lower the positive result to the assumptions of
-\cite[Theorem 1.19]{MS}.
+\titlepart{Scope and proof order}
+Sections~\ref{sec:sharp}--\ref{sec:weak} give the general results,
+including the first disagreement, the classification and the two
+weak-to-full criteria. They use no tower input. Section~\ref{sec:iteration}
+treats the auxiliary iterations separately. Sections~\ref{sec:tower}--\ref{sec:global}
+construct full lifts for the existential reading in the alternative
+model allowed by Question 1.20. This also gives the Sealing theorem
+of \cite[Definition 1.24]{MS} for $K$. The construction uses stronger
+assumptions than those in \cite[Theorem 1.19]{MS}. It produces its
+own ordinary maps. We do not identify them with an independently
+chosen iteration prescription.
 
-\titlepart{Status and antecedents}
-This is a paper argument for review. It uses the December 27 manuscript
-\cite{B} as an external input. We draw on the comparisons of
+\titlepart{Antecedents}
+This preprint presents proofs for review. The positive part uses the
+December 27 manuscript \cite{B} as an external input. We draw on
 \cite{Steel,Pov,PT}, including the new-sequence result of Woodin and
 Steel \cite[Corollary 4.6]{Steel}. The list and club arguments build
-on the earlier working drafts \cite{Cohen,Club}. No theorem in a working
-draft is assumed. The main points to check here are the passage from a
-collapse trace to \eqref{eq:range} and equality of the two collapsed
-ordinal actions in Theorem~\ref{main:lift}.
+on the earlier drafts \cite{Cohen,Club}. We give the arguments needed
+from those drafts here. The classification and weak comparison
+results formerly circulated separately and are included with proofs.
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Indiscernibles and the ordinary prescription}\label{sec:sharp}
+We give two checks on canonicity. The first uses only the ordinary
+model and its diagram. The second shows that the restriction on the
+index map is necessary for every lift.
+
+\subsection{The diagram and its ordinal positions}
+For a set $X$ (possibly an ordered tuple) put $P=L(X)$ and name
+the entire transitive base $B=\tc(\{X\})$. We write $B_X$ for this base when the generator
+must be indicated. Assume first that a closed unbounded class $I$ of
+order indiscernibles over $B$ is available. Under the tower assumptions
+one can obtain it as follows. Take the critical sequence of the iterates
+of a normal measure above the rank of this base \cite[Chapter 19]{Jech}.
+This is a closed unbounded class of order indiscernibles for $P$ over
+$B$. Indeed the iterates have the same $L(X)$ and the comparison maps
+fix the base. To compare an initial finite block to a prescribed
+increasing tuple, first send its first point to the desired point,
+carrying the remaining consecutive block along. Repeat starting at the
+next point, fixing the previously placed points. Direct limits give
+continuity.
+
+Below we give a construction from ordinary Sealing alone.
+
+Write $q_X$ for the set of all true instances of formulas with finite
+tuples from $B$ and placeholders for a finite increasing tuple from
+$I$. For fixed parameters and a fixed formula one can evaluate it in
+the level at the next marker. Some later marker is a reflecting level
+by club intersection, and the assertion about truth at that level
+transfers to the next marker by indiscernibility. Thus the first
+$\omega$ markers suffice to define the entire set by set satisfaction.
+Two choices give the same diagram by club intersection. The same
+argument compares diagrams in a common outer model with the same
+ordinals and $X$, provided the two clubs can be computed there.
+In our applications the grounds are definable with parameters, and a
+tower ultrapower is computed in its forcing extension from the ground
+and the generic. Their iteration classes are consequently available in
+the common extension. Closure of a class of ordinals is absolute here,
+since being unbounded below a given ordinal is absolute.
+
+A term is a formula for a unique object, with value $0$ in the case
+of failure of uniqueness. The diagram computes equality, membership
+and all first-order tests on terms. Use marker indices from $\Ord$.
+
+A hull under unique definitions containing $B_X$ is elementary in
+$P$. To see this, write a witness by its finite construction
+description. Fix the base parameters and description, and take the
+lexicographically least ordinal tuple of that length giving a witness.
+It is uniquely definable from the fixed data and the original
+parameters. This proves the witness criterion. Such a hull with
+unboundedly many ordinals collapses to $P$ because it fixes the
+base on collapse, has all ordinals after collapse, and internally
+satisfies $V=L(X)$. The hulls here are set-like. Their definitions
+may use the ambient diagram and set satisfaction at fresh markers
+as in Lemma~\ref{lem:tail}.
+
+The true term values form such a hull. It is a
+definable class since a level at a fresh marker computes a term with
+a unique value, by reflection and indiscernibility. For the latter
+assertion one may also test equality of the level value with the unique
+full-model value, a single formula for each fixed term. Its collapse
+is $P$, by the same argument. Write $i^X_\alpha$ for the position of
+marker $\alpha$ in the ordering of ordinal terms modulo equality.
+These are the images of the original markers in the collapse. They
+generate $P$ by terms over the base. This is the Silver class for a
+set parameter in \cite[Theorem 3.4.25]{Martin}. The argument below
+also records how to recover positions in inner models without Choice.
+
+\begin{lem}\label{lem:tail}
+Positions $i^X_\alpha$ are uniformly computable from $X,q_X,\alpha$
+in any transitive model of ZF containing these sets. They form a closed
+unbounded class, and
+\[
+              |i^X_\alpha|\leq |B|+|\alpha|+\aleph_0
+\]
+in the ambient universe.
+\end{lem}
+\begin{proof}
+Suppose an ordinal term on a prefix and a nonempty tail lies below
+the first tail marker. Its value is unchanged by replacing the tail by
+any increasing tuple of the same length above the prefix. Here is a
+proof using only a closed unbounded class of indiscernibles. Fix the
+prefix. By indiscernibility the comparison of the values on any two
+successive disjoint blocks of tail length $m$ has constant sign.
+Strict decrease is impossible. For strict increase, write
+$\eta\mapsto \xi_\eta$ for the continuous enumeration of the class
+and start the blocks at indices $\zeta+m\cdot\beta$, with $\zeta$
+above the prefix. Their values would be a strictly increasing
+ordinal function of $\beta$, hence at least $\beta$. But the normal
+function $\beta\mapsto\xi_{\zeta+m\cdot\beta}$ has a fixed point.
+At that point the value is strictly below $\beta$, a contradiction.
+Equality for separated blocks gives equality for arbitrary replacements
+by comparison through a common later block.
+
+For a predecessor of marker $\alpha$, retain its indices below $\alpha$
+and insert $\alpha$ as a dummy first tail index if needed. Replace the
+tail by a block in $[\alpha,\alpha+\omega)$. Hence the order of all
+predecessors can be calculated on a set of terms with indices below
+$\alpha+\omega$. Taking the order type of the quotient gives an
+absolute set computation and the cardinal bound. At a nonzero limit
+$\alpha$ the replacement block can instead start above the finite
+prefix and end below $\alpha$. The term is below the new first tail
+point by indiscernibility. This proves continuity. Strict increase gives
+unboundedness.
+\end{proof}
+
+\begin{cor}\label{cor:level}
+Each uncountable cardinal above the size of the base in the ambient
+universe is a fixed point of the position function. At any nonzero
+limit index $\lambda$, $L_{i^X_\lambda}(X)\prec L(X)$ and the level
+is generated by the base and the markers with indices below $\lambda$.
+\end{cor}
+\begin{proof}
+Apply the bound at all smaller indices and use continuity for the
+fixed point claim. At a limit marker each object of the level has
+a finite construction description using ordinals below the marker,
+by induction on the construction stage. Express these ordinals by
+terms and move their tails below the limit. Conversely a term on
+earlier markers has its true value in this level. At a later
+reflecting marker the level contains the value and computes it
+correctly, and indiscernibility transfers this assertion with the
+arguments fixed. The same comparison for any formula on these terms
+gives elementarity.
+\end{proof}
+
+\subsection{The ordinary sharp from ordinary Sealing alone}
+For the general results we work in ZFC with ordinary Sealing. We use its determinacy clause in the collapse
+and its ordinary interpretation clause for the definition of $\A$.
+In particular $K$ contains the ambient reals and $\Gamma$. Indeed each
+singleton family $\{B\}$ is recovered by tracing $B^{E[c]}$ on
+$\bigcup\Gamma^E$ in the defining collapse. Thus $\bigcup\A=\Gamma$
+and $\bigcup\Gamma=\R$. No assertion of $\AD^+$ for $K$ is needed.
+
+\begin{lem}[Internal powerset]\label{lem:internal}
+Ordinary Sealing implies $\PP(\Gamma)\cap K=\A$. Every lift of an
+ordinary map sends $\Gamma,\R,\A$ to their recomputations.
+\end{lem}
+\begin{proof}
+In the defining collapse let $J$ be the set of
+interpretations of the old pointclass. Both the old pointclass and
+$J$ are available in the new ordinary model, the latter by the universally
+Baire tagged sum of an enumeration (take countable disjoint clopen
+sums of the trees). Take all subsets of
+the old pointclass ordinal definable there from the old pointclass,
+$J$ and a finite tuple from $J$. This is a definable collection by
+set-level satisfaction. It is exactly the old $\A$. Indeed, fix a
+definition, ordinal parameters, old preimages of the finite tuple
+and sufficiently complementing trees. Homogeneity decides uniqueness
+and every old membership bit, so any such subset is old and has the
+same definition in every defining collapse. The reverse inclusion
+is the definition of $\A$. Each old $B$ is a trace and each old
+real is recovered from a singleton trace. A finite construction
+description of a subset of $\Gamma$ in $K$ can now be evaluated in
+the collapse using only allowed parameters, by absoluteness of $K$
+from $\A$. This proves the asserted internal powerset equality.
+
+By ordinary Sealing $\Gamma$ is the powerset of $\R$ in $D$.
+An ordinary restriction therefore sends $\Gamma$ correctly. Apply
+the internal powerset equality in $K$ for $\A$.
+\end{proof}
+
+\begin{lem}\label{lem:sharp}
+The full generating diagram $q_{\Gamma^E}$ exists in $E$ and belongs
+to $K^E$. The same is true of the diagram for
+$L(\Gamma^E,q_{\Gamma^E})$ with both generators named. The diagram
+$q_{\A^E}$ exists in $E$.
+\end{lem}
+\begin{proof}
+Put $X=\Gamma^E$ and first work in a collapse $E[c]$ of $|X|$ to
+$\omega$ as in Section~\ref{sec:lists}. The old base is hereditarily
+countable there. Choose a real $r$ coding it with its named generator.
+Every analytic game in $E[c]$ has its payoff in $D^{E[c]}$, and
+a winning strategy in that model wins in $E[c]$ since the two have
+the same reals. Thus analytic determinacy holds in the ZFC universe
+$E[c]$. Harrington's theorem \cite{Har} gives $r^\#$.
+By the relativized Silver indiscernible theorem
+\cite[Chapter 18]{Jech} there is a closed unbounded class of order
+indiscernibles for $L[r]$ with $r$ named. The generator $X$ and each
+individual member of its transitive base are definable in $L[r]$
+from $r$ and natural numbers by decoding. Relativizing formulas to
+$L(X)$ gives indiscernibles over the entire base for that model.
+Consequently the diagram and the collapsed generating class above
+exist in $E[c]$. The term and tail arguments use only the club of
+indiscernibles once it is available.
+
+\titlepart{Recognition without the real parameter}
+Use the club characterization of the sharp for an arbitrary set
+\cite[pp.~176--177, Theorem 3.4.25]{Martin}. We give the details
+for our hierarchy, which starts with the transitive base. Put
+$\theta=\omega_1^{E[c]}$. Then
+\[
+      i^X_\theta=\theta,\qquad L_\theta(X)\prec L(X).
+\]
+The first equality follows from Lemma~\ref{lem:tail}, since the base
+is now countable. For the second, each parameter of the level has
+a finite description using base elements and ordinals below $\theta$.
+The tail replacement at this limit expresses each such ordinal by
+a term on markers below $\theta$. Fix these terms and a formula.
+At a later reflecting marker the level computes the terms and formula
+correctly. This comparison of the full definitions with their
+relativizations to the level is itself a formula. Indiscernibility
+with the term arguments fixed transfers it to marker $\theta$.
+
+The crucial point is that $D^{E[c]}$ contains a witnessing club.
+It has the correct $\theta$ and contains $q_X$ by a real code, since
+all potential entries together are hereditarily countable.
+From $X,q_X$ it computes the actual positions for all indices below
+$\theta$ by Lemma~\ref{lem:tail}. Their range is a club in $\theta$
+of indiscernibles for $L_\theta(X)$ over the entire base. Thus in
+$D^{E[c]}$ one can define $q_X$ from $X$ alone by taking the diagram
+on \emph{any} such club. This uses set satisfaction. All candidates
+give the same answer since their clubs intersect in arbitrarily long
+tuples in $E[c]$, and the level and its satisfaction are absolute.
+The real code proves existence inside the model and is absent from
+the definition.
+
+\titlepart{Descent and coding}
+Each potential entry of the diagram is an old finite tuple with syntax.
+Weak homogeneity of $\Col(\omega,|X|)$ decides every membership bit
+of the unique diagram defined from $\check X$ in the new ordinary
+model. Separation in $E$ gives one set $q_X$ working in every such
+collapse. Its marker positions computed by Lemma~\ref{lem:tail} are
+the same in $E$ and $E[c]$. They generate $L(X)$ already in $E$.
+Each element has a term description in the collapse, the finitely
+many parameters and indices are old, and the truth of each fixed
+formula relativized to the unchanged $L(X)$ agrees. The argument
+also identifies this diagram with the measure construction whenever
+both are available.
+
+Code $q_X$ by a subset of $X$ using tagged disjoint sums of finite
+tuples of universally Baire sets, singleton tags for reals, integer
+codes for syntax and hereditary constituents of reals, and a reserved
+symbol for $X$. The ground code is definable from $X$ in the ordinary
+model of every defining collapse. By \cite[Definition 1.15]{MS} it
+belongs to $\A^E$. Decoding in $K^E$ gives $q_X$.
+
+Repeat in the very same collapse for the ordered pair
+$X_1=\langle X,q_X\rangle$. It too is hereditarily countable there
+and definable from $X$ in $D^{E[c]}$. Each new base constituent is
+either a named object or has a finite description by syntax and old
+base entries, including the finite pieces of their pairing codes.
+Flatten these descriptions to finite tagged sums as before. More
+formally take all finite descriptions decoding to true instances,
+so no choice of representatives is needed. The identical homogeneity
+and coding argument puts $q_{X_1}$ in $K^E$.
+Finally repeat existence, recognition and descent with $X=\A^E$,
+collapsing the size of its entire transitive base. This gives the
+family diagram in $E$ without claiming that it belongs to $K^E$.
+\end{proof}
+
+\begin{prop}[Index constraint]\label{prop:index}
+Suppose $\pi:K^E\to K^W$ is elementary and
+$\pi(\Gamma^E)=\Gamma^W$. Then
+\begin{equation}\label{eq:necessity}
+       \pi(q_{\Gamma^E})=q_{\Gamma^W},\qquad
+       \pi(i^E_\alpha)=i^W_{\pi(\alpha)}\quad(\alpha\in\Ord).
+\end{equation}
+\end{prop}
+\begin{proof}
+By Lemmas~\ref{lem:tail} and \ref{lem:sharp} the position function
+is definable in $K^E$ from the indicated parameters. It gives a club
+realizing the diagram over the full base. The latter is a scheme of
+statements, one for each formula, relativizing to $D^E$ and quantifying
+over \emph{all} finite base tuples of the relevant length. Transfer
+this scheme to $K^W$. The resulting class is club in $W$ by absoluteness
+of the position calculation. Its intersection with the actual club for
+$D^W$ supplies tuples of every finite length. Thus the image diagram
+is the full target diagram. Apply the position calculation once more.
+\end{proof}
+
+\subsection{The order isomorphism and its first disagreement}
+Let $\tau$ range over terms with base parameters. When the diagrams
+agree on transported base tuples, each strictly increasing
+$r:\Ord\to\Ord$ induces an elementary term map
+\begin{equation}\label{eq:term}
+ d_r\big(\tau(b,\vec i^{\,E}_{\vec\alpha})\big)
+    =\tau\big(b^W,\vec i^{\,W}_{r(\vec\alpha)}\big).
+\end{equation}
+Here $b^W$ denotes the entire prescribed substitution on the finite
+base tuple. Equality of terms and the truth of each formula of their
+values are themselves diagram tests. This proves well-definedness and
+elementarity. Conversely, any map with those base and marker values
+is this term map. The full generating club is unambiguous. Two such
+clubs have the same diagram by intersection and their generating
+property identifies the actual markers with the same ordinal term
+positions. A proper subclub need not generate.
+
+\begin{prop}[Characterizations of index matching]\label{prop:least}
+Among the maps \eqref{eq:term}, $\iota_{EW}=d_{\mathrm{id}}$ is
+pointwise least on ordinals. It is also the unique one intertwining
+every simultaneous increasing reindexing of the source and target
+ordinary term structures. Equivalently, it is the unique choice for
+which the range and the full target base generate $D^W$ by unique
+definitions with finitely many parameters.
+\end{prop}
+\begin{proof}
+In a single target diagram consider an ordinal term with fixed base
+parameters. Increasing one marker coordinate while keeping the tuple
+strictly increasing cannot decrease the value. Otherwise the comparison
+of two such tuples, a finite diagram test, would give the same strict
+decrease for any realization of the pattern. Realize that pattern
+with infinitely many successive choices for the varying coordinate,
+placing the fixed suffix above them. This gives an infinite descent.
+Since $r(\alpha)\geq\alpha$, changing coordinates from last to first
+proves the claimed inequality. A nonidentity $r$ is strictly larger
+on some marker.
+
+Let $u_f^E,u_f^W$ be the two self-maps reindexing by an increasing
+$f:\Ord\to\Ord$ and fixing the respective bases. The equation
+$d_r u_f^E=u_f^W d_r$ on markers says $rf=fr$. If $r(\alpha)>\alpha$,
+take $f$ fixing every index at most $\alpha$ and sending each larger
+index $\beta$ to $\beta+1$. The two compositions differ at $\alpha$.
+The identity index map commutes with every such substitution.
+
+For the last characterization the bijection plainly suffices. If
+$\beta$ is omitted from the range of $r$, any proposed definition of
+$i^W_\beta$ from the target base and the range of $d_r$ can be expanded
+into a term using a finite tuple of target markers omitting $\beta$.
+The assertion equating the term with the omitted marker is a diagram
+test. Realize the same order pattern twice, fixing the argument markers
+and leaving room for two different choices in the omitted position.
+Indiscernibility gives two different values for the same term, a
+contradiction. Thus $r$ must be onto and hence the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:negative}]
+Apply Proposition~\ref{prop:index}. The diagram equality there and
+elementarity of $\pi$ on finite entries give the required agreement
+of diagrams on transported tuples. Thus \eqref{eq:term} applies and
+\[
+                 \pi\res D^E=d_{\pi\res\Ord}.
+\]
+Both family models contain all their ambient reals. Each ordinal
+below $\nu=\omega_1^E$ has a real code for a well-order. Such codes
+are fixed and the order types are absolute. Moreover the two models
+compute their respective first uncountable ordinals correctly, so
+$\pi(\nu)=\omega_1^W>\nu$. Substitution gives the two different
+images of $i^E_\nu$ in the statement.
+
+For exactness take any $\gamma<i^E_\nu$. Express it by a term.
+If the term uses marker indices at least $\nu$, insert $\nu$ as a
+dummy first tail index if necessary. The value is below this first
+tail marker. By Lemma~\ref{lem:tail} the tail can be moved above the
+finite prefix but entirely below $\nu$, since $\nu$ is a limit.
+The two substitutions agree on all those indices. Thus they agree
+on $\gamma$, and by finite construction descriptions they agree on
+the entire indicated constructible level. Finally take
+$W=E[H]$ by $\Col(\omega,(2^{2^{\aleph_0}})^E)$.
+This pair qualifies already in \cite[Definition 1.17(3)]{MS},
+and collapses $\nu$. A lift with \eqref{eq:iso} would contradict the
+displayed inequality of Theorem~\ref{main:negative}.
+\end{proof}
+
+\begin{cor}\label{cor:obstr}
+For any pair admitting a lift $\pi$ with the ordinary base action,
+$\pi\res D^E=\iota_{EW}$ if and only if $\pi$ fixes every ordinal.
+More generally, if $\delta$ is the first ordinal moved by $\pi$,
+then the first ordinal where the ordinary maps disagree is $i^E_\delta$.
+\end{cor}
+\begin{proof}
+Use \eqref{eq:necessity} and uniqueness on terms. A first moved
+ordinal is a limit since successors are preserved. The same tail
+argument therefore applies.
+\end{proof}
+
+This gives an explicit comparison with the proposed tower lift.
+For the prescribed $\kappa$ the restriction equals $d_r$ precisely
+when $r=s_{EW}$, by \eqref{eq:move} and strict increase of the
+marker enumeration. In particular it differs from \eqref{eq:iso}
+in every weak comparison collapsing the old $\omega_1$. It is also
+impossible for an elementary family lift in the last step of
+\cite[Section 10.3]{MS} to have restriction \eqref{eq:iso} on such
+a pair. The obstruction uses only ordinary Sealing. It does not
+contradict the existence of a family lift with an increasing
+restriction.
+
+\begin{prop}[Agreement of all lifts on an initial segment]\label{prop:agree}
+Suppose two elementary family lifts for the same pair agree on the
+ordinary base. If their ordinal actions differ, their first difference
+$\gamma$ satisfies $i_\gamma^E=\gamma$. In particular their ordinary
+restrictions agree below the first fixed point of $\alpha\mapsto
+i_\alpha^E$ and on the fixed point itself.
+\end{prop}
+\begin{proof}
+The index substitutions of the two ordinary maps first differ at
+$\gamma$ by \eqref{eq:necessity}. Since $\gamma$ is a limit, the tail
+argument proves that their ordinal actions first differ at $i_\gamma^E$.
+These are the very same ordinal actions, giving the equality. The least
+fixed point is definable from $\Gamma^E,q_{\Gamma^E}$ in $K^E$ by the
+absolute position calculation, and both lifts send these parameters to
+the same target objects. Thus they also agree at that fixed point.
+\end{proof}
+
+\begin{thm}[No set of values determines a lift]\label{thm:bounded}
+Assume only ZFC and ordinary Sealing. Suppose $\pi:K^E\to K^W$
+is an elementary lift with the ordinary base action. For any set $T$
+of elements of $K^E$ in $W$ there is another elementary lift agreeing
+with $\pi$ on $T$ and on every family, but differing on an ordinal
+of $D^E$. If $\pi$ fixes all sufficiently large common cardinals, the
+other lift can be chosen to do so as well.
+\end{thm}
+\begin{proof}
+The target $K^W=L(\A^W)$ has a generating club of indiscernibles
+in $W$. To see this, apply the existence and descent parts of
+Lemma~\ref{lem:sharp} in $W$ with $X=\A^W$, collapsing the size of
+its entire transitive base. Ordinary Sealing gives analytic determinacy
+in this further extension too. The diagram descends to $W$ by
+homogeneity. We do not need it to belong to $K^W$.
+
+Write $k_\xi=i^{\A^W}_\xi$. Enlarge $T$ to include the source base.
+Choose a limit $\delta$ so that each member of $\pi\im T$ has a
+term description using indices below $\delta$. Indeed, bound the
+construction levels of $\pi\im T$, take $\delta$ above that bound
+and apply tail replacement to the ordinals in construction descriptions. Choose $\beta=\pi(\alpha)>k_{\delta+\omega}$ by unboundedness
+and fix a term for $\beta$. Take an ordinal $\zeta>\beta$ and an
+uncountable cardinal $\eta$ above $\zeta$ and all the indices of this
+term. Define an increasing function $f$ on indices by
+\[
+ f(\xi)=\zeta+\xi\quad(\delta\leq\xi<\eta),\qquad
+ f(\xi)=\xi\quad\text{otherwise}.
+\]
+Indeed $\zeta+\xi<\eta$ on the indicated interval. Let $u$ be the
+elementary self-map of $K^W$ reindexing by $f$ and fixing the base.
+It fixes $\pi\im T$. If $u(\beta)=\beta$, the new term for $\beta$
+has a prefix below $\delta$ and all remaining markers above $\beta$.
+By Lemma~\ref{lem:tail} these remaining arguments can be moved into
+$[\delta,\delta+\omega)$. Every ordinal term with all arguments there
+or earlier is below $k_{\delta+\omega}$, by comparison with a fresh
+marker and indiscernibility. This contradicts the choice of $\beta$,
+also when the tail is empty. Hence $u\pi$ differs from $\pi$ at
+$\alpha$. High cardinals in $W$ are fixed by $u$, since they are
+markers at their own indices by Lemma~\ref{lem:tail}.
+\end{proof}
+
+In particular, if the restriction of a set-sized iteration comparison
+extends to a lift, that restriction alone cannot determine the full
+ordinary map. This assertion concerns a single pair. It neither
+changes a prescribed class of values nor asserts coherence of the
+modified maps across pairs.
+
+\subsection{Testing another specified ordinary embedding}
+We record an exact test
+that uses only maps between sets. It complements
+the test by definable operations in \cite{Cohen}. In particular it
+allows the family action to vary with the level. Write
+$K^E_\xi=L_\xi(\A^E)$, starting at the full transitive base.
+Let $d:D^E\to D^W$ be any given elementary map with the ordinary
+interpretations. As throughout, use classes definable with parameters
+in $W$, or work with class Replacement for the specified maps.
+
+\begin{thm}[A test on levels]\label{thm:local}
+An elementary extension of $d$ to the family models exists if and only
+if for unboundedly many limit ordinals $\lambda$ above the ranks of the
+source generators there is a $\Delta_0$-elementary map
+\[
+                 u:K^E_\lambda\longrightarrow K^W_{d(\lambda)}
+\]
+taking the generators to their recomputations, agreeing with $d$ on
+the ordinary base, and satisfying
+\[
+       u(\xi)=d(\xi),\qquad u(K^E_\xi)=K^W_{d(\xi)}
+                                  \qquad(\xi<\lambda).
+\]
+No agreement between the witnesses at different levels is required.
+If one prescribes a family action as well, the equivalence holds with
+that action required on both sides.
+\end{thm}
+\begin{proof}
+A global lift sends the generators correctly by
+Lemma~\ref{lem:internal}. Restrict it to
+a level and use definability of the hierarchy.
+
+Conversely the restrictions of possible $u$ to the full base are
+drawn from one set in $W$. Some restriction occurs at unboundedly
+many levels. Otherwise Replacement bounds the levels of occurrence
+simultaneously for all restrictions. Retain just this one base map.
+Any two retained maps agree wherever both are defined. Prove this
+by induction on the levels in the intersection. If a set first
+appears as a subset of $K^E_\xi$ defined over that level, its defining
+assertion, including that it has no other elements, is bounded with
+$K^E_\xi$ as an extra parameter. Relativize all quantifiers in the
+defining formula to that set. Both maps must therefore give the same
+subset of $K^W_{d(\xi)}$, since the images of the earlier parameters
+agree. Limit steps are unions.
+
+The resulting class map is $\Delta_0$-elementary by transitivity
+of the levels. It is cofinal in the membership sense, since its
+range includes $K^W_{d(\xi)}$ for every $\xi$. Gaifman's lemma
+\cite[Lemma 2]{HKP} gives full elementarity. Its restriction to $D$
+equals $d$ by agreement on the ordinary base and all ordinals.
+\end{proof}
+
+Thus a failure for a particular map has a bound beyond which even
+these local witnesses fail. For Definition~\ref{def:ord} Sections~\ref{sec:tower}--\ref{sec:coh}
+supply witnesses at every sufficiently large limit level,
+with the same family action. The index-matching map
+of Theorem~\ref{main:negative} fails in the collapse case even when
+the family action is left free.
+
+\section{Preservation and reflection of the generating class}
+
+We need a relative version of the hull argument for $L$ described by
+Welch \cite{Welch}. We include the critical point step for set bases,
+since these inner models need not satisfy Choice. The following
+lemmas concern full class models in a common ambient universe.
+
+Here $M=L(X)$, and we use the witness argument in
+Section~\ref{sec:sharp} for its definable hulls.
+
+\begin{lem}\label{crit}
+If $v:M\to M$ is elementary, fixes $B_X$ pointwise and moves an
+ordinal, its critical point $\mu$ is a generating indiscernible of $M$.
+\end{lem}
+\begin{proof}
+First arrange many fixed points without changing the critical point.
+Form the class
+\[
+ H=\{v(g)(\mu):g\in M,\ \dom(g)=\mu,\ g\text{ a function}\}.
+\]
+It contains $v\im M$ by constant functions and $\mu$ by the identity
+function. It is closed under unique definitions by pointwise
+application with default values and Replacement in $M$. Hence
+$H\prec M$ by the witness argument. For its collapse $p:H\to M$
+put $w=pv$. The map $w$ has critical point $\mu$ because $H$
+contains all smaller ordinals, $\mu$ itself and $v(\mu)>\mu$.
+
+For each $\gamma>0$, ordinals of $H$ below $v(\gamma)$ can be
+represented by functions $\mu\to\gamma$ in $M$, replacing values
+outside $\gamma$ by zero. Thus $|w(\gamma)|\leq|\gamma|^{|\mu|}$
+externally. Take an arbitrarily large strong limit cardinal $\lambda$
+of cofinality greater than $\mu$. Every such function into $\lambda$
+has bounded range, whence
+\[
+       w(\lambda)=\sup_{\gamma<\lambda}w(\gamma)=\lambda .
+\]
+The final equality uses the bound and strict increase. Such $\lambda$
+can be taken above the size of the base, so they are generating
+indiscernibles as well.
+
+If $\mu$ were not a marker, represent it by a term with some
+arguments below $\mu$ and the rest above $\mu$. Replace the latter
+by fixed markers of $w$ using Lemma~\ref{lem:tail}. All the resulting
+parameters are fixed by $w$, contradicting $w(\mu)>\mu$.
+\end{proof}
+
+\begin{prop}\label{reflect}
+For $j:L(X)\to L(Y)$ elementary with $j(X)=Y$, assuming both
+generating classes exist, an ordinal $\delta$ is a generating
+indiscernible of $L(X)$ if and only if $j(\delta)$ is one of $L(Y)$.
+\end{prop}
+\begin{proof}
+A marker cannot be defined from base elements, finitely many smaller
+ordinals and finitely many larger markers. Indeed, express the
+smaller ordinals by terms, moving their tails away from the marker
+in question by Lemma~\ref{lem:tail}. An alleged definition would then
+express the marker by a term on other markers. Realize the same
+finite order pattern twice, keeping those other arguments fixed and
+leaving room for two different choices of the distinguished marker.
+Indiscernibility contradicts uniqueness. Conversely a nonmarker has
+just such a definition by generation.
+
+Let $\delta$ be a marker and $\gamma=j(\delta)$. In $L(Y)$ take the
+hull of $B_Y$, all ordinals below $\gamma$, and the images of the
+source markers above $\delta$. This hull omits $\gamma$. Otherwise
+the assertion that some finite base tuple and some smaller ordinals
+give such a definition, with the finitely many indicated images as
+parameters, transfers back to the source. Quantifying over the
+\emph{whole} base is essential since not every base parameter need be
+an image. The inverse collapse is a self-embedding of $L(Y)$ fixing
+its base with critical point $\gamma$. Lemma~\ref{crit} makes
+$\gamma$ a marker. Finally if $\delta$ is a nonmarker, carry a
+definition of the described form forward. Its higher markers are
+now known to map to higher markers. Thus $j(\delta)$ is a nonmarker.
+\end{proof}
+
+\section{Normal form and an exact test for any map}\label{sec:normal}
+
+For $K^E$ use the base $B_{\A^E}$ and likewise in $W$. A substitution
+$e$ between these sets sends $\A,\Gamma,\R$ to their respective
+generators, acts by interpretation on $\Gamma$ and fixes real codes
+and their hereditary constituents. It is \emph{admissible} when
+every entry of $q_{\A^E}$ agrees in both directions with its
+substitution in $q_{\A^W}$. Entries include the formula, the base
+tuple and the number of increasing marker arguments.
+This test does not prescribe images of any individual ordinal indices.
+
+\begin{proof}[Proof of Theorem~\ref{classification}]
+Given a lift, Lemma~\ref{lem:internal} and Proposition~\ref{reflect} applied
+to $K$ yield the base action $e$ and the strictly increasing $f$
+specified by
+\[
+                   \pi(k^E_\alpha)=k^W_{f(\alpha)}.
+\]
+Elementarity and indiscernibility give admissibility. Conversely
+substitution in terms with any admissible $e$ and any such $f$
+preserves equality of terms and every formula about their values.
+Hence it gives an elementary map on all of $K^E$, unique by generation.
+Relativizing to $D$ gives an ordinary embedding, and \eqref{eq:necessity}
+identifies its index rule. To compute $R_{e,f}(\alpha)$ choose a
+source ordinal term of position $\alpha$, substitute and take the
+target position. Both calculations reduce to sets by bounding the
+term by a fresh marker and using Lemma~\ref{lem:tail}. They are independent
+of the chosen term. Proposition~\ref{reflect} applies to ordinary
+embeddings as well, so every prescribed $d$ has an ordinary index rule.
+Two ordinary maps with the same base and index rule agree on all terms.
+\end{proof}
+
+In particular the existence of the order isomorphism prescription
+\eqref{eq:iso} as an elementary map does not require any family lift.
+Take any ordinary Sealing witness, apply Proposition~\ref{reflect},
+and use indiscernibility to obtain agreement of the ordinary diagrams
+on the transported base. Then use \eqref{eq:term}.
+
+Here is a version that separates the test on a set from the test on
+ordinals. For an increasing $n$-tuple $s$ of indices, let $T^E_s$
+be the ordinals given by terms with base parameters and the markers
+at $s$. For tuples $s,t$ of equal length let
+$P^E_{s,t}:T^E_s\to T^E_t$ substitute $t$ for $s$, retaining term
+and base parameters. It is a well-defined bijection by indiscernibility.
+The analogous notation applies in $W$. Write $p_n=(0,\ldots,n-1)$.
+In particular $T^E_{p_n}\subset k^E_\omega$.
+
+\begin{thm}\label{test}
+For an arbitrary prescribed $d=d_{EW}$, a lift exists exactly when
+the following conditions hold.
+\begin{enumerate}
+\item Each $d(k^E_\alpha)$ is a target family marker. Write its
+index $f(\alpha)$, which determines a strictly increasing class map.
+\item The set map $u$ of Theorem~\ref{weak} exists.
+\item For all $n$, increasing $n$-tuples $s$ and $\xi\in T^E_{p_n}$,
+\begin{equation}\label{transport}
+       d(P^E_{p_n,s}(\xi))=
+          P^W_{f(p_n),f(s)}(d(\xi)).
+\end{equation}
+Here $f$ acts coordinatewise. Condition (2) places $d(\xi)$ in the
+domain on the right.
+\end{enumerate}
+This also holds with a family action specified in (2).
+\end{thm}
+\begin{proof}
+A lift gives (1) by Proposition~\ref{reflect}. Put
+$\lambda=\sup_{n<\omega}f(n)$, so $b=k^W_\lambda$ is at a limit
+index. By Corollary~\ref{cor:level} the levels at $a,b$ are elementary and
+the image of the source level lies in the target level, since terms
+on the first $\omega$ markers suffice on the source. Restriction gives
+(2). The term description in Theorem~\ref{classification} gives (3).
+
+Conversely $u$ supplies $e$ by restriction to the base. It is admissible
+since all finite diagram entries can be tested in the two elementary
+levels on the first $n$ source markers and their stated images.
+Use $e,f$ to construct $\pi_{e,f}$. It agrees with $u$ on the
+source level by generation there. Every source ordinal can be written
+$P^E_{p_n,s}(\xi)$ for some $n,s,\xi$, by expressing it as a term
+and first evaluating that term at $p_n$. Equation~\eqref{transport}
+now says that the constructed map agrees with $d$ on this ordinal.
+Agreement on the ordinary base and all ordinals gives agreement on
+all of $D^E$ by finite construction descriptions.
+\end{proof}
+
+Thus the general test has a class condition. One cannot in general
+infer equality with a prescribed class map from a bounded comparison.
+
+\begin{prop}[A bounded test alone can give a false positive]\label{late}
+Fix a pair with a lift $\pi$ and write $d=\pi\res D^E$. For any set
+$S\subseteq D^E$ in $W$, there is an ordinary elementary map $d'$
+with the prescribed ordinary base action such that
+\begin{enumerate}
+\item $d'$ agrees with $d$ on $S$, on all ordinals below $k^E_\omega$
+and on every $k^E_\xi$,
+\item $d'(i^E_\xi)=i^W_{d'(\xi)}$ for every ordinal $\xi$,
+\item $d'$ has no family lift.
+\end{enumerate}
+In particular (1) and (2) of Theorem~\ref{test} can hold even in
+conjunction with the ordinary index equation while (3) fails.
+\end{prop}
+\begin{proof}
+In each universe put $X_1=\langle\Gamma,q_\Gamma\rangle$,
+$P=L(X_1)$ and let $c_\xi$ be the generating markers for $P$.
+The diagram $q_{X_1}$ belongs to $K$. This is the second
+assertion of Lemma~\ref{lem:sharp}. The club intersection argument of
+Proposition~\ref{prop:index} therefore gives
+\begin{equation}\label{higher}
+                    v(c^E_\xi)=c^W_{v(\xi)}
+\end{equation}
+for every family lift $v$.
+
+In $W$, $c^W_{k^W_\eta}=k^W_\eta$ for every $\eta$. Indeed the
+position function for $P^W$ is definable in $K^W$ from base parameters
+coding the two diagrams. The fixed point assertion holds at a
+sufficiently large cardinal, which is a marker of both models by
+Lemma~\ref{lem:tail}. It thus holds at every family marker by
+indiscernibility over the base. All these markers are limit ordinals
+by the same argument.
+
+Choose a successor ordinal $\alpha$ so large that
+$\beta=d(\alpha)$ exceeds $d(k^E_\omega)$ and all marker indices in
+chosen $P^W$ term descriptions of $d\im S$. This is possible by
+bounding levels, as in Lemma~\ref{lem:tail}. The ordinal $\beta$ is a
+successor, so $\beta<c^W_\beta$ since all $P^W$ markers are limits.
+On the $P^W$ indices take the increasing map
+\[
+           g(\xi)=
+           \begin{cases}
+             \xi+1 &\text{if }\beta\leq\xi<\beta+\omega,\\
+             \xi   &\text{otherwise}.
+           \end{cases}
+\]
+It fixes every limit index. Let $w$ be the induced self-embedding
+of $P^W$ fixing its base, and set $d'=w\circ d$, using the restriction
+of $w$ to $D^W$. The map $w$ fixes the ordinary target base pointwise.
+The tail argument shows that $w$ fixes every ordinal below
+$c^W_\beta$, even though $\beta$ is a successor. It fixes $d\im S$
+by choice of $\beta$, and fixes all target family markers by the
+fixed point observation. Since $w$ fixes $q_{\Gamma^W}$, it carries
+$i^W_\xi$ to $i^W_{w(\xi)}$. This proves (1) and (2).
+
+But $d'(\alpha)=\beta$, whereas
+\[
+              d'(c^E_\alpha)=w(c^W_\beta)
+                     =c^W_{\beta+1}\ne c^W_{d'(\alpha)} .
+\]
+This contradicts \eqref{higher} for any proposed lift of $d'$,
+since $c^E_\alpha$ is already an ordinal of $D^E$.
+\end{proof}
+
+\section{Weak comparisons and the remaining obstruction}\label{sec:weak}
+
+\begin{proof}[Proof of Theorem~\ref{weak}]
+For $E\subseteq W$ choose a further collapse $U$ making both
+$E\subseteq U$ and $W\subseteq U$ weak. In $U$ take lifts $p,q$
+of $d_{EU},d_{WU}$, respectively. For every ordinal $\gamma$,
+coherence gives
+\begin{equation}\label{cohere}
+                      p(\gamma)=q(d_{EW}(\gamma)).
+\end{equation}
+The marker classes of the earlier models do not change in $U$.
+Their original diagrams and position computations still give
+generating clubs for the unchanged constructible models. The clubs
+remain closed unbounded and the individual term definitions are
+absolute. Applying preservation to $p$ and reflection to $q$
+shows that $d_{EW}$ satisfies (1) of Theorem~\ref{test}.
+
+In fact (3) holds independently of (2). Abbreviate $d_{EW}$ by $d$.
+Take $\xi\in T^E_{p_n}$ and write it as an ordinal term on $p_n$
+with base tuple $x$. In $K^U$, $q(d(\xi))=p(\xi)$ is the value of
+that term with base tuple $p(x)$ on the markers
+$p(k^E_j)=q(k^W_{f(j)})$ for $j<n$. Quantifying over base tuples
+and reflecting by $q$, there is a base tuple $y$ in $K^W$ giving
+$d(\xi)$ by that term on $f(p_n)$. In particular the right side
+of \eqref{transport} is defined. In $K^U$ the two term values with
+parameters $p(x)$ and $q(y)$ agree on the common tuple of markers.
+By indiscernibility this equality persists on the common images of
+the markers indexed by $s$. We obtain
+\[
+ q\bigl(d(P^E_{p_n,s}(\xi))\bigr)
+   =p(P^E_{p_n,s}(\xi))
+   =q\bigl(P^W_{f(p_n),f(s)}(d(\xi))\bigr).
+\]
+Cancel $q$. This proves \eqref{transport} between ordinals of $W$.
+Now assume (2) in $W$. All data for the construction in
+Theorem~\ref{test} already belong to $W$, including $u$. We have not pulled an arbitrary set map back
+through forcing. Necessity follows from Theorem~\ref{test}.
+\end{proof}
+
+\subsection{Factoring through one common extension}
+The following test separates the range issue from the universe in
+which the answer is required. No global choices of comparison maps
+are needed for this test.
+
+\begin{prop}[Range and descent]\label{prop:factor}
+Let $E\subseteq W\subseteq U$. In $W$ let $d:D^E\to D^W$ be
+prescribed. In $U$ suppose $p:K^E\to K^U$ and $q:K^W\to K^U$
+are elementary with the ordinary interpretation and generator actions,
+and $p\res D^E=q\circ d$. In $U$ form the relation
+\[
+   H_{p,q}=\{(Y,Z)\in\A^E\times\A^W:p(Y)=q(Z)\}.
+\]
+There exists a lift $\pi$ of $d$ in $W$ with $q\pi=p$ in $U$
+if and only if
+\begin{equation}\label{eq:factor}
+              p\im\A^E\subseteq q\im\A^W
+              \quad\text{and}\quad H_{p,q}\in W.
+\end{equation}
+The lift is then unique subject to this equation of maps.
+\end{prop}
+\begin{proof}
+Injectivity of $q$ makes the relation single-valued. If a factoring
+lift exists, its set restriction to $\A^E$ is exactly this relation,
+by Lemma~\ref{lem:internal}. Conversely the range condition makes
+the relation total. Use it on the families, $d$ on the ordinary
+base and ordinals, and send $\A^E$ to $\A^W$. Applying $q$ to these
+instructions gives exactly $p$ on all parameters, so they agree
+on overlaps.
+
+For a general source object take a finite construction description
+over the base and ordinals. Applying $p$ evaluates its transported
+description. All parameters are in the range of $q$. By elementarity
+of $q$ there is a unique value of the corresponding description in
+$K^W$, whose $q$-image is the $p$-image of the original object. Thus
+$p\im K^E\subseteq q\im K^W$ and the inverse on that range defines
+an elementary factor. This calculation so far takes place in $U$.
+
+In $W$, evaluate the same finite descriptions with $H_{p,q}$ and
+$d$. Use satisfaction in the defining set levels, starting with
+the transitive base. This defines a class without either outer map.
+The hierarchies, set satisfaction and the substituted parameters
+are unchanged in $U$. The computation there proves independence of
+descriptions and totality in $W$. For each fixed formula, truth
+relativized to these unchanged inner models is absolute between $W$
+and $U$. Hence the class is elementary in $W$, and its restriction
+to $D^E$ is $d$ by injectivity of $q$. The same injectivity proves
+uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cancel}]
+Choose a further collapse $U$ making both upper pairs weak and take
+the weak witnesses $p,q$ with the prescribed actions. Ordinary
+coherence gives $p\res D^E=q\circ d_{EW}$. For each $Y\in\A^E$,
+\[
+ p(Y)=h_{EU}(Y)=h_{WU}(h_{EW}(Y))=q(h_{EW}(Y)).
+\]
+Thus both conditions of \eqref{eq:factor} hold, since the graph is
+precisely $h_{EW}\in W$. Any lift with these prescribed actions agrees
+on the base and all ordinals, hence on all finite descriptions. This
+proves uniqueness even without specifying a factorization. Identities
+and composites have the prescribed actions, so the lifts compose.
+\end{proof}
+
+\subsection{If family actions are given only on weak pairs}
+Here is a variant in which no intermediate $h$ is assumed. Suppose
+$d$ is coherent on all pairs and lifts $p_{EU}$ have been fixed on
+weak pairs, with
+$p_{ET}=p_{UT}p_{EU}$ whenever all three pairs are weak.
+As usual the choices are retained on passing to a further extension.
+
+For this all-forcing assertion take the weak maps to be uniformly
+specified with their forcing interpretations. It suffices to have
+fixed names for their base actions over each lower universe, with the
+same actions in further extensions. In particular membership in the
+comparison graph is a forcing statement. The following version
+eliminates even the separate descent hypothesis.
+
+\begin{cor}[Coherent weak maps]\label{cor:weakonly}
+The specified weak lifts extend to a coherent system of lifts of $d$
+if and only if, for each $E\subseteq W$, there is some $U$ weak over
+both with
+\[
+                        p_{EU}\im\A^E\subseteq p_{WU}\im\A^W .
+\]
+The extension is unique. In this case the inclusion holds in every
+such $U$.
+\end{cor}
+\begin{proof}
+Necessity follows by factoring. Fix the lower pair. For any two
+upper extensions $U,C$ weak over both which admit a common further
+set extension, collapse further to $T$ weak over each. For every
+$Y\in\A^E,Z\in\A^W$ we have
+\[
+ p_{EU}(Y)=p_{WU}(Z)
+ \ \Longleftrightarrow\ p_{ET}(Y)=p_{WT}(Z)
+ \ \Longleftrightarrow\ p_{EC}(Y)=p_{WC}(Z).
+\]
+For the first equivalence compose with $p_{UT}$ and cancel it, and
+for the second use $p_{CT}$. Thus the two graphs coincide, even if
+partial.
+
+To compare arbitrary generics, use product forcing over $W$.
+Given posets and names for two such comparisons, restrict below
+conditions forcing weakness. Mutually generic coordinates have a
+common further extension, so the product forces equality of the
+two graphs. No two conditions in the respective posets can force
+opposite decisions about a given ground pair $(Y,Z)$, since they
+could be placed in the product. This applies also to two copies
+of the same forcing. Thus every bit is decided, with the same answer
+for all choices. Separation in $W$ gives a single graph there. In
+this argument the names are for the specified comparisons in the
+coordinate extensions, retained when computing in the product.
+We have not amalgamated arbitrary given generics.
+
+Totality in one comparison now suffices. Proposition~\ref{prop:factor}
+gives a factor in $W$, the same for all upper comparisons by the
+base and ordinal actions. On weak pairs it agrees with the original
+map by composition. For a triple take one collapse of the last
+universe weak over all three. Both the composite and the direct map
+factor through the same upper map, giving equality by cancellation.
+This proves coherence and uniqueness.
+\end{proof}
+
+\subsection{A test when only the weak family values are given}
+The range test also has a form requiring no preassigned ordinary
+system. This is useful for set comparisons that supply only base
+values. Write $h_{EU}$ for proposed family actions in the upper
+universes on weak pairs, with the uniform forcing convention above.
+Include the ordinary base substitution and the named generators.
+Assume these substitutions are admissible and compose on weak
+triples. There is no assumption about maps on the ordinals.
+
+\begin{thm}[Extension of weak base data]\label{thm:baseonly}
+The given data occur as the weak base actions of a coherent system
+of full lifts with increasing ordinary restrictions if and only if
+for each $E\subseteq W$ there is a common $U$ weak over both with
+\begin{equation}\label{eq:baserange}
+                     h_{EU}\im\A^E\subseteq h_{WU}\im\A^W .
+\end{equation}
+The family actions of the extension are unique. There is exactly
+one such system matching the external indices of the \emph{family}
+indiscernibles.
+\end{thm}
+\begin{proof}
+Composition gives necessity. For sufficiency apply the product
+argument of Corollary~\ref{cor:weakonly} to the relations
+$h_{EU}(Y)=h_{WU}(Z)$. This uses only injectivity and weak
+composition. We obtain a unique total family action in $W$.
+Let $e$ be its extension by the ordinary base substitution and the
+named generators. Composing with the upper base action out of $W$
+gives the one out of $E$, including on overlaps. Each test of
+$q_{\A^E}$ agrees with the corresponding test in $q_{\A^U}$ by
+admissibility, and the latter agrees with the test in $q_{\A^W}$
+on the $e$-images. Therefore $e$ is admissible. For a triple of
+lower universes use one further collapse and cancel on the base.
+The resulting base actions compose and extend the given weak ones.
+
+Apply Theorem~\ref{classification} with $f$ the identity at every
+pair. The resulting maps compose by term substitution, and uniqueness
+with this normalization follows by generation. Their ordinary
+restrictions have the index action \eqref{eq:necessity}. An arbitrary
+coherent full extension must give the same intermediate base actions
+by cancellation, even if its marker action differs.
+\end{proof}
+
+This theorem gives a way to complete compatible base maps. It
+makes no assertion of agreement with particular ordinal values of
+the set comparisons. For those values Theorems~\ref{weak}
+and~\ref{test} are relevant.
+
+\subsection{Two applications}
+\begin{cor}\label{application}
+Under the tower hypotheses and the family range theorem of
+Theorem~\ref{main:range}, take $h$ to be its forced trace. Every
+coherent ordinary system whose weak maps lift with that family action
+has full lifts with the same action. If a specified system lifts on
+weak pairs without a specified family action, Theorem~\ref{weak}
+applies instead.
+\end{cor}
+
+\begin{proof}
+The family range theorem supplies $h$ in the intermediate universe and its
+composition rule. Apply Theorems~\ref{cancel} and~\ref{weak}.
+\end{proof}
+
+\begin{prop}[Unique definitions in the source]\label{od}
+Assume the hypotheses of Theorem~\ref{weak}. For a given pair suppose
+that every $Y\in\A^E$ is uniquely definable in $K^E$ from finitely
+many parameters of $D^E$. Then the given ordinary map lifts uniquely
+on this pair. If this holds at all sources, the lifts compose.
+\end{prop}
+\begin{proof}
+For every finite tuple $z$ in $D^E$, equations on the ordinary
+restrictions give $p(z)=q(d_{EW}(z))$. Elementarity transfers the
+full $K$-theory with these parameters from $E$ to $W$. In particular
+each defining formula for $Y$ yields a unique family in $K^W$ after
+substituting the ordinary images. Its image under $q$ is $p(Y)$.
+This proves independence of the definition, as well as uniqueness
+of the required family action.
+
+The action is a set in $W$. To see this without a class truth
+predicate, choose defining descriptions using satisfaction at
+constructible levels, allowing the level ordinal as an additional
+ordinary parameter. Such descriptions exist by reflection and give
+full-model definitions because the hierarchy is definable from
+$\A$. It is enough here that $\A$ is definable from the ordinary
+parameter $\Gamma$ by Lemma~\ref{lem:internal}. The descriptions can be
+evaluated uniformly by set satisfaction using $d_{EW}$ on the
+parameters and the level. Transfer on the whole base and ordinals
+now proceeds as in Theorem~\ref{cancel}, with uniqueness giving
+composition.
+\end{proof}
+
+The hypothesis is internal to $K^E$. The definition of $\A^E$
+uses ordinal definitions in an ordinary model \emph{after a collapse}
+with extra parameters. The latter is not a proof of the internal
+hypothesis. Even without the hypothesis the argument transfers every
+$K$-formula with ordinary parameters. The problem is to choose images
+simultaneously for the remaining families.
+
+\section{What the iterations compare}\label{sec:iteration}
+We examine the argument for clause (3) of Definition 1.17 in
+\cite[Section 10.3, pp.~59--60]{MS}. There are three separate
+issues. They concern the domains of the maps, the interpretation of
+the initial enumeration, and compatibility between different choices
+of comparison. We analyze the displayed data, without assuming any
+particular unstated convention about completing an embedding.
+
+\subsection{The domain and the composition law}
+Write $E=V[g*h]$, $W=V[g*h*h']$ for a weak pair there, and put
+\[
+ \nu=\omega_1^E<\mu=\omega_1^W,\qquad
+ M=M_\omega,\quad N=M_{\omega\cdot 2},\quad
+ G_\nu=G\cap\Col(\omega,{<}\nu).
+\]
+The further generic $k$ over $W$ collapses the indicated size bound
+of $W$. The comparison displayed at the end of the proof is
+\begin{equation}\label{eq:raw}
+  j^+:M[G_\nu]\longrightarrow N[G]\quad\text{in }W[k].
+\end{equation}
+We use $j$ for the transition before lifting. In the notation of
+\cite[Terminology 6.4]{MS} it is $\sigma_{\omega,\omega\cdot 2}$.
+The intended identifications (2.2), (2.3), (3.1), (3.2) are equality of
+the respective pointclasses and family sets with those of $E,W$.
+
+\begin{prop}\label{prop:type}
+On a fixed chain the lifts by compatible generics compose, including
+on all individual families in their domains. The arrows
+\eqref{eq:raw} themselves, even restricted to the internally computed
+constructible models, cannot be the full weak arrows in
+Theorem~\ref{cancel}.
+\end{prop}
+\begin{proof}
+For $a<b<c$ with commuting transition maps and compatible generics,
+\[
+ j_{bc}^+j_{ab}^+(\tau[G_a])
+ =j_{bc}(j_{ab}(\tau))[G_c]
+ =j_{ac}(\tau)[G_c]=j_{ac}^+(\tau[G_a]).
+\]
+The rocks are countable transitive set models
+\cite[Definition 5.2]{MS}. Direct limits here are set models, still
+countable in the further universe, and forcing preserves their
+ordinal heights. Write $\theta_M=\Ord\cap M$ and
+$\theta_N=\Ord\cap N$. Even assuming all four identifications, the
+internal family hierarchies are $L_{\theta_M}(\A^E)$ and
+$L_{\theta_N}(\A^W)$ by absoluteness of the construction. The first
+omits the ordinal $\theta_M\in D^E$. The desired domain contains
+every ordinal. Restriction cannot supply the missing values.
+\end{proof}
+
+Thus composition within a copied chain is a genuine compatibility
+statement. It does not compare a direct construction with two
+independently constructed chains. Nor is there a uniqueness argument
+from the size of the restriction. If the restriction has one full
+lift extending it, Theorem~\ref{thm:bounded} gives another agreeing
+there in the universe of comparison. Proposition~\ref{late} even
+gives a nonliftable \emph{ordinary} map with the same bounded data.
+These observations do not rule out a specified completion procedure.
+
+\subsection{A gap in the possible ranks of captured sets}
+For a set $S$ of reals put
+\[
+ \rho(S)=\sup\{\otp(x)+1:x\in S,\ x\text{ codes a well-order
+ of a subset of }\omega\}.
+\]
+Well-order codes and their order types are absolute for the transitive
+models used here. The following calculation permits the capture generic
+to lie outside the first displayed extension.
+
+\begin{lem}[A gap for parameters added below the critical point]\label{lem:gap}
+Suppose $j:M\to N$ is elementary between transitive models of ZFC,
+$\nu$ is inaccessible in $M$, $\operatorname{crit}(j)=\nu$,
+$j(\nu)=\mu$, and $G$ is $N$-generic for $\Col(\omega,{<}\mu)$.
+Let $\beta<\nu$ and let $f\in N[G]$ be $M$-generic for
+$\Col(\omega,\beta)$. Write $j_f:M[f]\to N[f]$ for the small lift.
+Every ordinal uniquely defined in $N[G]$ from parameters in
+$\ran j_f$ lies in $\ran j_f$ and hence outside $[\nu,\mu)$.
+In particular this holds for $\rho(S)$ whenever $S$ is uniquely
+defined from such parameters.
+\end{lem}
+\begin{proof}
+The poset and its power set in $M$ have size below $\nu$ there,
+and the conditions are fixed. Elementarity thus identifies the
+two collections of dense sets. This proves genericity over $N$
+and gives the lift. In $N$, the $\mu$-chain condition and regularity
+bound a name for $f$ in a proper initial subcollapse, using a nice
+name for a subset of the small poset. By the intermediate model
+theorem the remaining quotient of this initial forcing has a dense
+presentation of size below $\mu$ in $N[f]$, by inaccessibility.
+The tail absorbs the quotient. Thus $N[G]$ is a full
+$\Col(\omega,{<}\mu)$ extension of $N[f]$, possibly by a different
+generic. The absorption argument is given in Lemma~\ref{lem:absorb}
+and needs only inaccessibility here.
+
+For a fixed defining formula, weak homogeneity forces uniqueness and
+decides the ordinal value. Indeed a condition deciding the value
+as a check ordinal exists, and the parameters are ground parameters
+for this forcing. The resulting ordinal is uniquely specified in
+$N[f]$ by the forcing relation, including the parameter
+$\mu=j_f(\nu)$. Elementarity puts it in $\ran j_f$. The lift agrees
+with $j$ on ordinals, which proves the gap.
+\end{proof}
+
+\subsection{The capture calculation at a limit}
+We spell out the hypotheses used from the derived model calculation,
+since identifying a pointclass as a whole does not suffice. For a
+homogeneity system $\bar m$ of ground measures, $S_{\bar m}$ denotes
+the reals on whose branches the tower of measures is well-founded.
+In a small extension use the filters generated by the old measures.
+This operation on a given sequence of old filters is definable from
+that sequence in the extension. We follow \cite[Notation 2.7 and
+Definition 5.14, footnote 27]{MS}.
+
+Use the following data from the calculation of
+\cite[Theorem 6.5, proof, (1)--(3)]{MS}, stated explicitly to isolate
+the scope of the test.
+\begin{enumerate}
+\item In the two-block chain the distinguished cardinals at the
+two limits are $\nu,\mu$. The transitions move the distinguished
+cardinal to the next one, fixing smaller ordinals. In particular
+$\operatorname{crit}(j)=\nu$ and $j(\nu)=\mu$. These are the critical
+point requirements of the one-step ultrapowers and the limit
+identifications used at the start of the proof of Theorem 6.5.
+\item The realizations $\sigma_\xi:M_\xi\to P_\chi$ commute with
+the transitions. Here $P$ denotes the ground used for the capture
+calculation in $W$, and $W$ is a small generic extension of $P$
+of size below $\lambda<\eta$. The target system $\mathcal Y$ of
+measures is tamed above $\eta$, and $\eta,\mathcal Y$ are in the
+realization ranges, with $\sigma_\xi(\kappa_\xi)=\eta$.
+Use the flipping systems of \cite[Definitions 2.8, 4.7 and Lemmas
+2.9, 3.2]{MS} in these ranges, of completeness above $\eta$.
+\item Proper initial segments are in $W$. The restrictions $G_\xi$
+of $G$ to the collapses below $\kappa_\xi$ give compatible elementary
+lifts at the late stages $\omega<\xi<\omega\cdot 2$ and to the limit.
+We have $\R^{N[G]}=\R^W$, as follows also from (2.3) by singletons.
+\end{enumerate}
+These conditions are local to the comparison. No elementary
+embedding of the full family models is assumed.
+
+\begin{lem}[Transport of a caught presentation]\label{lem:captured}
+Suppose that the rock at $\omega$ b-catches $A$ in $W$ in the
+sense of \cite[Definition 5.14]{MS}. Thus for some $\beta<\nu$ and
+$M$-generic $f\subseteq\Col(\omega,\beta)$ in $W$ there is
+$\bar m\in M[f]$ consisting of measures from $M$ with
+$\sigma_\omega\im\bar m\subseteq\mathcal Y$ and
+$A=(S_{\sigma_\omega\im\bar m})^W$. Under the preceding data,
+\begin{equation}\label{eq:terminal}
+              A=(S_{j_f(\bar m)})^{N[G]} .
+\end{equation}
+Here the pointwise image notation retains the indexing by finite
+strings. The lift $j_f$ does not require $f\in M[G_\nu]$.
+\end{lem}
+\begin{proof}
+The two ZFC models $W$ and $N[G]$ have the same hereditarily
+countable sets by real coding. In particular $f\in N[G]$, so
+Lemma~\ref{lem:gap} applies. For every late $\xi$, $G_\xi$ belongs
+to $W$ because it belongs to $N[G]$ and $\kappa_\xi<\mu$.
+Every real of $N[G]$ occurs at some late stage. A name for it
+in $N$ comes from a stage of the direct limit, and the corresponding
+lift takes its value to that real and fixes reals. Thus for any
+$x\in\R^W$ choose a common late stage containing $x$ and a real
+code for $f$. It decodes the same $f$, since the lift fixes $\beta$
+and all smaller ordinals.
+
+Write $j_{\omega,\xi}$ for the transition. As in the small forcing
+argument of Lemma~\ref{lem:gap}, it lifts using $f$. Thus
+$\bar t=j_{\omega,\xi}\im\bar m$ belongs to
+$M_\xi[f]\subseteq M_\xi[G_\xi]$, and
+$\sigma_\xi\im\bar t=\sigma_\omega\im\bar m$. Pointwise transport
+is valid since the entries are ground measures and the index set
+is fixed. We need the trace identity
+\begin{equation}\label{eq:late}
+ x\in(S_{\bar t})^{M_\xi[G_\xi]}
+ \quad\Longleftrightarrow\quad
+ x\in(S_{\sigma_\xi\im\bar t})^W .
+\end{equation}
+
+Here are details of the flipping argument for \eqref{eq:late},
+with the realization landing in a ground. An ill-founded tower
+in the small extension on the left has a descending sequence
+represented by ordinal-valued functions at increasing levels.
+Each representative agrees on a large set with a function in
+$M_\xi$. Indeed, for every input choose a condition in the generic
+deciding its value. The generated ultrafilter is complete above
+the forcing size, so one condition decides on a large set. Its
+ground partial decision function, extended by zero, works.
+The comparisons between successive ground representatives are now
+ground measure-one statements. Apply $\sigma_\xi$ to each of these
+statements. Their images hold for the generated measures in $W$,
+and the sequence of images exists there since the stage and its
+realization are in $W$. This gives ill-foundedness on the right.
+
+For the converse use the flipping system in the realization range.
+Its inverse image has completeness above $\kappa_\xi$, so it works
+through $G_\xi$. Its target version works through the forcing from
+$P$ to $W$. The image of the flipped tower is the flip of the image
+tower, since each finite output is determined by the corresponding
+finite input and these are ground tuples. If the original tower on
+the left is well-founded, the flipped tower is ill-founded there.
+Apply the preceding descent argument to the flipped tower and
+flip back in $W$. This proves \eqref{eq:late}. This is the use of
+\cite[Lemma 3.2]{MS} in the calculation, with no extension of
+$\sigma_\xi$ to all of $M_\xi[G_\xi]$ required.
+
+Finally the lift from $\xi$ to the terminal stage fixes $x$ and
+takes $\bar t$ to $j_f(\bar m)$ entry by entry. Apply elementarity
+to the left side of \eqref{eq:late}. Since all terminal reals have
+been tested, this proves \eqref{eq:terminal}.
+\end{proof}
+
+\begin{thm}[Literal enumeration obstruction]\label{thm:literal}
+Under the preceding comparison and capture hypotheses every $A$
+b-caught at $\omega$ in $W$ satisfies
+\[
+                            \rho(A)\notin[\nu,\mu).
+\]
+Consequently the first block of the enumeration in
+\cite[p.~59, footnote 58]{MS} cannot enumerate the literal old
+sets $\Gamma^E$ while satisfying the stated capture requirements
+for the $W$-sequence.
+\end{thm}
+\begin{proof}
+Equation~\eqref{eq:terminal} defines the rank in $N[G]$ from the
+single parameter $j_f(\bar m)$. Apply Lemma~\ref{lem:gap}.
+The rank is absolute because the set of reals being ranked is
+literally the same.
+
+Now $\R^E\in\Gamma^E$ is a countable Borel set in $W$, hence an
+eligible member of $\Gamma^W$. Under the literal enumeration it
+occurs before $\omega$. Definition 6.1(2) of \cite{MS} requires
+capture of the earlier entries at $\omega$ (reading the enumerating
+function there as $k'$ as in clause (3)). Equivalently, use the
+one-step capture requirement and persistence of b-catching. Yet
+$\rho(\R^E)=\nu$. Each ordinal below $\nu$ has an old real code,
+and no old real codes a larger well-order, by absoluteness.
+This contradicts the gap.
+\end{proof}
+
+The contradiction uses the literal initial enumeration together
+with the capture calculation. It does not use any assumption that
+the two captures of the same set have the same witnesses. In
+particular the argument does not infer $j^+(\R^E)=\R^E$ from the
+enumeration. The actual image of the source set of all reals under
+\eqref{eq:raw}, assuming (2.2) and (2.3), is $\R^W$.
+
+\subsection{Using interpretations in the first block}
+If the intended prefix lists $\{B^W:B\in\Gamma^E\}$, the entry
+for the old full set is $\R^W$, of rank $\mu$. The preceding
+contradiction disappears. We record a sufficient pointwise
+calculation for this reading.
+
+\begin{prop}[Shared presentations]\label{prop:shared}
+Suppose (2.2), (2.3) hold and the capture calculation applies at
+both limits. Suppose $B\in\Gamma^E$ has a presentation at the first
+limit by $\bar m\in M[f]$ as above, now with $f\in E$, giving
+$B=(S_{\bar m})^{M[G_\nu]}$. If the same presentation realized
+in $W$ gives $B^W$, then $j^+(B)=B^W$.
+\end{prop}
+\begin{proof}
+Since $f$ is hereditarily countable in $E$, (2.2) puts it in
+$M[G_\nu]$. The lift fixes $f$ by real coding, and takes the
+sequence of old measures entry by entry to $j_f(\bar m)$. Thus
+$j^+(B)=(S_{j_f(\bar m)})^{N[G]}$. Use \eqref{eq:terminal} with
+the realized value $B^W$.
+\end{proof}
+
+The presentation hypothesis has a useful sufficient condition.
+Suppose the external sequence of measures is in $E$, with a
+Lipschitz flip valid there and through forcings of the size taking
+$E$ to $W$, and both systems have completeness above that size.
+Then its evaluation in $W$ is indeed $B^W$. To see this, form a tree
+for ill-foundedness, guessing along the real a sequence of levels and
+ground ordinal-valued functions witnessing descent. Finite tests use
+the ground measure-one comparisons. The decision argument in
+Lemma~\ref{lem:captured} gives such ground representatives also for
+new reals. For the given size bound one set of representatives
+suffices. Take posets on subsets of a fixed cardinal and nice names
+for reals, and for each condition forcing ill-foundedness choose
+a name for a witnessing sequence. Bound the possible ordinal values
+of its functions by collecting the decisions over the set of inputs,
+conditions and names. The replacement functions can use that bound
+as well. The same construction on the flipped sequence gives the
+opposite tree, since finite flip outputs only use finite inputs.
+The trees complement through the stated size, proving the assertion
+by uniqueness of canonical interpretation.
+
+This calculation concerns individual sets of reals. An arbitrary
+$Y\in\A^E$ is a set of such sets. Even knowing the values on every
+$B\in\Gamma^E$ and the image of $\A^E$ as a whole leaves the problem
+of determining membership of new sets in $j^+(Y)$.
+
+\subsection{What can be recovered from a set comparison}
+If the internal computations of the family diagrams agree with the
+external ones, there is a useful positive conclusion which does not
+require the original family action to descend.
+
+\begin{prop}[Countable source]\label{prop:count}
+Assume ordinary Sealing and let $E\subseteq W$ be weak. Suppose
+in some set extension of $W$ a substitution on the entire family
+base is admissible for the external diagrams and has the ordinary
+base action. Then such a substitution exists in $W$, and hence an
+elementary family map with ordinary base action exists in $W$.
+The conclusion also holds with any fixed set of constraints in $W$
+on individual base values.
+\end{prop}
+\begin{proof}
+The source base is countable in $W$. Indeed $|\A^E|\leq|\Gamma^E|$
+in $E$ by the defining collapse: for each finite parameter tuple
+the ordinal definable subsets inject into the reals there as a
+well-ordered set, hence are countable by determinacy. The full
+argument appears in Lemma~\ref{lem:listbase}. Enumerate the source
+base in $W$ and form the tree of assignments of target base values
+to finite prefixes satisfying the specified constraints and every
+diagram test on the assigned entries. These are set tests in $W$.
+An outer substitution gives a branch. If the tree were well-founded
+in $W$, its ordinal rank would persist in the extension. Thus there
+is a branch in $W$, giving the substitution. Apply
+Theorem~\ref{classification}, for instance with $f$ the identity.
+\end{proof}
+
+In particular \eqref{eq:raw} supplies the outer substitution if
+it has the ordinary base action, takes the internal family diagrams
+to one another, and those diagrams are correct on both sides. The
+tree argument supplies \emph{some} substitution. It neither puts an
+independently given branch into $W$ nor proves that substitutions for
+different pairs compose. The latter problem concerns the particular
+family values in \eqref{eq:factor}. We next give a test for them
+using ordered definitions.
+
+\section{Ordered definitions and compatibility}\label{sec:lists}
+Here we again assume only ordinary Sealing.
+Work first in $E$, and write $X=\Gamma^E$, $\lambda=|X|^E$.
+In a collapse $E[c]$ by $\Col(\omega,\lambda)$ let
+$J_c=\{B^{E[c]}:B\in X\}$. By \cite[Definition 1.15]{MS}, $Y\subseteq X$
+is in $\A^E$ if, for every such collapse, $Y$ is ordinal definable
+in $D^{E[c]}$ from $X,J_c$ and finitely many members of $J_c$.
+This definition uses only the action on universally Baire sets.
+
+\subsection{Ordered definitions}
+Inside any $D$, write $L_D(X',q,b)$ for the list without repetitions of
+the subsets of $X'$ ordinal definable from $(X',q,b)$. Here $b$ is
+a finite tuple. Use the least level of the hierarchy witnessing a
+definition with those parameters, then formula number, number of
+ordinal arguments and lexicographic order on ordinal arguments below
+that level. Require uniqueness over that level. Reflection and the
+definability of set satisfaction give exactly the ordinal definable
+objects in question. The least codes for subsets form a set by
+Replacement. In a collapse as above put
+\[
+                \ell_b^E=L_{D^{E[c]}}(X,J_c,b^{E[c]})
+                \qquad (b\in X^{<\omega}).
+\]
+
+\begin{lem}\label{lem:listbase}
+The lists belong to $E$, are independent of $c$, have lengths below
+$(\lambda^+)^E$, and their ranges have union $\A^E$. The calculation
+gives the same list in any further generic extension of the defining
+collapse, using the further interpretations.
+\end{lem}
+\begin{proof}
+In the collapse, $X$ is hereditarily countable since it contains
+all old singletons and every member is a subset of the old reals.
+Every hereditarily countable object is available in $D^{E[c]}$ by a
+real code. To obtain an enumeration of $J_c$ there, observe that a sequence
+$(A_n:n<\omega)$ of universally Baire sets is coded by the universally
+Baire sum $\{n^\frown x:x\in A_n\}$, using the clopen tags to sum
+both trees of each pair.
+
+The model $D^{E[c]}$ has determinacy by ordinary Sealing. The list is well ordered and injects into the
+reals by an enumeration of $X$ in that model. It is countable by determinacy.
+It is therefore hereditarily countable and its length is below
+$(\lambda^+)^E$. Weak homogeneity decides its length and every
+membership bit using fixed trees and ground parameters. This proves
+the first assertions, including the union assertion since any finite
+tuple of $J_c$ has an old tuple of preimages.
+
+Apply an ordinary Sealing comparison to any further extension.
+The comparison fixes
+the hereditarily countable list and $X$ by their real codes. It
+takes the chosen enumeration of $J_c$ to the enumeration of the
+further interpretations, by the tagged sum. Thus it computes that
+same list from the indicated new parameters. This argument transfers
+a fixed assertion about codes, without requiring the collapse model
+itself to contain a comparison embedding.
+\end{proof}
+
+\subsection{A bounded comparison of ordered definitions}
+The next observation strengthens a comparison of the collections of
+families to a comparison of enumerations, when the stated common
+computation is available.
+
+\begin{prop}\label{prop:agreeLists}
+Suppose two computations of a list can be moved, without changing its
+value, to an external $D=L(\Gamma,\R)$ and an internal
+$L_\theta(\Gamma,\R)$ with the same construction and identical
+parameters $X,J,b$. If the latter level is elementary in $D$, the
+two ordered lists agree, including their domains. It suffices that
+the generating diagram of $D$ exists and that $\theta$ is an
+uncountable cardinal above the size of the transitive base in the
+universe computing $D$.
+\end{prop}
+\begin{proof}
+The rule for the list is a single first-order definition using set
+satisfaction. By elementarity the list of the level is the actual
+unique list in the full model. For the last assertion use
+Corollary~\ref{cor:level}.
+\end{proof}
+
+For example, consider the common comparison in the proof of
+\cite[Lemma 10.3, p.~53]{MS}, with the data (1.1)--(1.5) there.
+The height of $N'$ is $\delta_1$. Indeed $V_{\delta_1}$ embeds
+into it via the two maps, and (1.2) bounds the height above by
+$\delta_1$. Passing to its generic extension does not change the
+height. In $V[g]$ the cardinal $\delta_1$ is inaccessible above the
+size of the pointclass, by the small size of the collapse there.
+Thus, with the common final pointclass and interpretations in that
+argument, the internal comparison is at an elementary level whenever
+the external ordinary diagram exists. This elementarity persists
+to the comparison universe by relativization. Once the two
+computations have been moved to these final models as in
+Lemma~\ref{lem:listbase}, Proposition~\ref{prop:agreeLists}
+compares the entire lists there. Pulling a list unchanged through
+an earlier iteration step also requires it to be fixed, for example
+by taking the critical point above its rank. The height argument
+uses (1.2) and the embedding from $V_{\delta_1}$ in that comparison.
+It does not automatically give such a height for a countable rock
+in \eqref{eq:raw}.
+
+\begin{thm}[Transport of ordered definitions]\label{thm:lists}
+Suppose $d$ is coherent on all pairs and has a lift $p_{EU}$ on
+each weak pair. Suppose for every weak pair, finite tuple $b$ from
+$\Gamma^E$ and ordinal $\xi$,
+\begin{align}
+ \xi\in\dom\ell_b^E
+  &\ \Longleftrightarrow\
+   d_{EU}(\xi)\in\dom\ell_{b^U}^U,\label{eq:listdomain}\\
+ p_{EU}(\ell_b^E(\xi))
+  &=\ell_{b^U}^U(d_{EU}(\xi))
+              \qquad(\xi\in\dom\ell_b^E).\label{eq:listvalue}
+\end{align}
+Then all the lifts extend coherently to all pairs. The unique family
+action satisfying the list rule is
+\[
+                 h_{EW}(\ell_b^E(\xi))
+                    =\ell_{b^W}^W(d_{EW}(\xi)).
+\]
+No composition law for the weak family actions is needed as input.
+\end{thm}
+\begin{proof}
+Take a common $U$ weak over $E$ and $W$ and put $p=p_{EU}$,
+$q=p_{WU}$. For any $\xi$, apply \eqref{eq:listdomain} first
+to $E,U$ and then backwards to $W,U$. Coherence gives
+$d_{EU}(\xi)=d_{WU}(d_{EW}(\xi))$ and $(b^W)^U=b^U$.
+This proves domain equivalence for $E,W$. At a defined position
+\eqref{eq:listvalue} gives
+\[
+ p(\ell_b^E(\xi))=\ell_{b^U}^U(d_{EU}(\xi))
+                =q(\ell_{b^W}^W(d_{EW}(\xi))).
+\]
+Injectivity of $q$ gives independence of the presentation.
+The lists cover the source and the displayed rule uses only
+data in $W$. Proposition~\ref{prop:factor} gives the lift.
+The rule composes by substitution and the lifts compose by
+Theorem~\ref{cancel}.
+\end{proof}
+
+For an auxiliary map elementary between the ambient set models,
+the two list equations follow on source indices if the internal
+lists agree with the external lists on both sides, the tuple images
+are correct, and the ordinal action agrees there. To check
+\eqref{eq:listdomain} beyond the length, it suffices to include
+the length itself, since ordinal images are increasing. This is
+a concrete route from a comparison of iterations to Theorem~\ref{cancel}.
+Equality of the unions of the ranges, as in (3.1)--(3.2), supplies
+no such calculation by itself. We have not deduced these hypotheses
+for a coherent system of full maps from those displays.
 
 \section{The tower inputs and the ordinary pointclass}\label{sec:tower}
 We work under ZFC with a proper class of supercompact cardinals.
@@ -522,66 +2062,52 @@ of tree interpretation give \eqref{eq:transport}, because
 $J_E(\vec\alpha)=J_W(t_{EW}(\vec\alpha))$. A uniquely defined ordinal
 has the same two images by uniqueness in $D^U$. This yields $d^\kappa_{EW}$
 without using a family image. Uniqueness and Lemma~\ref{lem:S} give
-composition. The indiscernible assertion is verified independently in
-Section~\ref{sec:sharp}.
+composition. We verify the assertion about indiscernibles next.
 \end{proof}
 
-\section{Computing the collapse value of a family}\label{sec:lists}
-Work first in $E$, and write $X=\Gamma^E$, $\lambda=|X|^E$.
-In a collapse $E[c]$ by $\Col(\omega,\lambda)$ let
-$J_c=\{B^{E[c]}:B\in X\}$. By \cite[Definition 1.15]{MS}, $Y\subseteq X$
-is in $\A^E$ if, for every such collapse, $Y$ is ordinal definable
-in $D^{E[c]}$ from $X,J_c$ and finitely many members of $J_c$.
-This definition uses only the action on universally Baire sets.
-
-\subsection{Ordered definitions}
-Inside any $D$, write $L_D(X',q,b)$ for the list without repetitions of
-the subsets of $X'$ ordinal definable from $(X',q,b)$. Here $b$ is
-a finite tuple. Use the least level of the hierarchy witnessing a
-definition with those parameters, then formula number, number of
-ordinal arguments and lexicographic order on ordinal arguments below
-that level. Require uniqueness over that level. Reflection and the
-definability of set satisfaction give exactly the ordinal definable
-objects in question. The least codes for subsets form a set by
-Replacement. In a collapse as above put
+\begin{proof}[Completion of Theorem~\ref{main:ord}]
+Work with $X=\Gamma$ and abbreviate $i^{\Gamma^E}_\alpha$ by $i^E_\alpha$.
+Enlarge the ordinary construction to
 \[
-                \ell_b^E=L_{D^{E[c]}}(X,J_c,b^{E[c]})
-                \qquad (b\in X^{<\omega}).
+                   P^E=L(\Gamma^E,\R^E,q_{\Gamma^E}).
 \]
+This uses no families or range assertion. In a companion,
+$j_E(q_{\Gamma^E})=q_{\Gamma^U}$ by elementarity of the measure
+construction and the club comparison of Section~\ref{sec:sharp}, since
+$\Gamma^{M_E}=\Gamma^U$. The transitive constituents added to the
+base are the diagram and finite codes from the old base and syntax.
+The same transfer as in Lemma~\ref{lem:D} holds for $P$, because the
+new diagram is uniformly definable in the collapse. In particular the
+comparison for uniquely defined ordinals holds as well.
+
+Apply Lemma~\ref{lem:hull} to $P$. The restriction of the resulting
+map to $D$ must be $d^\kappa_{EW}$ by its ordinal and base actions.
+Applying the map to the position calculation of Lemma~\ref{lem:tail}
+therefore gives
+\begin{equation}\label{eq:move}
+             d^\kappa_{EW}(i^E_\alpha)=i^W_{s_{EW}(\alpha)} .
+\end{equation}
+In particular the ordinary prescription sends the full generating
+class of indiscernibles into the corresponding class in increasing order.
+\end{proof}
+
+\section{Computing the collapse value of a family}\label{sec:clubs}
+Resume the notation $X=\Gamma^E$ and $\lambda=|X|^E$.
 
 \begin{lem}\label{lem:list}
-The lists belong to $E$, are independent of $c$, have lengths below
-$(\lambda^+)^E$, and their ranges have union $\A^E$. If $U$ is a
-$\C_\kappa$-extension over $E$, then the calculation with the same
-$X$ and the new interpretations in $D^U$ gives exactly $\ell_b^E$.
+In every $\C_\kappa$-extension $U$ of $E$, the calculation with
+$X$ and the new interpretations in $D^U$ gives exactly the lists
+$\ell_b^E$ of Section~\ref{sec:lists}.
 \end{lem}
 \begin{proof}
-In the collapse, $X$ is hereditarily countable since it contains
-all old singletons and every member is a subset of the old reals.
-Every hereditarily countable object is available in $D^{E[c]}$ by a
-real code. To obtain an enumeration of $J_c$ there, observe that a sequence
-$(A_n:n<\omega)$ of universally Baire sets is coded by the universally
-Baire sum $\{n^\frown x:x\in A_n\}$, using the clopen tags to sum
-both trees of each pair.
-
-The model $D^{E[c]}$ has determinacy by Proposition~\ref{prop:converse}
-and determinacy in $\N^{E[c]}$, since strategies in integer games
-are coded by reals. The list is well ordered and injects into the
-reals by an enumeration of $X$ in that model. It is countable by determinacy.
-It is therefore hereditarily countable and its length is below
-$(\lambda^+)^E$. Weak homogeneity decides its length and every
-membership bit using fixed trees and ground parameters. This proves
-the first assertions, including the union assertion since any finite
-tuple of $J_c$ has an old tuple of preimages.
-
-Factor the larger collapse through such a $c$. Over $E[c]$ use
-Lemma~\ref{lem:D} and Lemma~\ref{lem:absorb}. The comparison fixes
-the hereditarily countable list and $X$ by their real codes. It
-takes the chosen enumeration of $J_c$ to the enumeration of the
-further interpretations, by the tagged sum. Thus it computes that
-same list from the indicated new parameters. This argument transfers
-a fixed assertion about codes, without requiring the collapse model
-itself to contain a comparison embedding.
+Factor through the defining collapse by Lemma~\ref{lem:absorb}.
+The proof of Lemma~\ref{lem:listbase} applies. To avoid any circular
+use of determinacy, integer determinacy for the countability step
+follows from Proposition~\ref{prop:converse} and determinacy in
+$\N$, since the strategies are coded by reals. For the comparison
+use Lemma~\ref{lem:D} at a larger supercompact height and the ordinary
+construction of Section~\ref{sec:ordinary} for the remaining set
+forcing. Neither step uses the family range theorem.
 \end{proof}
 
 \subsection{A two-sided club test}
@@ -659,28 +2185,10 @@ Its evaluation is absolute by the definition using relative
 constructibility. These give $\AD^+$.
 \end{proof}
 
-
-\begin{lem}[Internal powerset, cf.\ \cite{Cohen}]\label{lem:internal}
-In each ground, $\PP(\Gamma)\cap K=\A$. In particular every elementary
-map between the family models sends the three generators to their
-recomputations.
-\end{lem}
-\begin{proof}
-In $D^{E[c]}$ recover $\A^E$ from $X,J_c$ as the union of the ranges
-of the ordered lists for all finite tuples from $J_c$. This uses
-Lemma~\ref{lem:list} and requires no enumeration parameter. Every
-individual family has a definition from an ordinal, $X,J_c$ and a
-finite tuple from $J_c$. Every old universally Baire set is recovered
-by tracing a member of $J_c$ on $\bigcup X$, and old reals are recovered
-from singleton traces. The remaining hereditary constituents are covered
-by the same coding. For $Z\subseteq X$ in $K^E$, use a finite construction
-description from these parameters and ordinals. The construction of
-$L(\A^E)$ is absolute in $D^{E[c]}$ once $\A^E$ has been recovered.
-Substitution gives exactly the definition required for $Z\in\A^E$.
-The other inclusion is immediate. Internally the three generators
-are consequently the reals and their first two powersets, by
-Corollary~\ref{cor:ad}.
-\end{proof}
+Combining Corollary~\ref{cor:ad} with Lemma~\ref{lem:internal},
+the three generators are now the reals and their first two powersets
+in $K$. Every elementary map between these family models sends the
+three generators to their recomputations.
 
 \section{The range problem as a trace problem}\label{sec:codes}
 Keep $E\subseteq W$ small at height $\kappa$. The tower $j_W$ will
@@ -999,464 +2507,6 @@ $h_{ER}=h_{WR}\circ h_{EW}$. For the trivial extension the same
 trace calculation gives the identity.
 \end{proof}
 
-\section{Indiscernibles and the ordinary prescription}\label{sec:sharp}
-We give two checks on canonicity. The first uses only the ordinary
-model and its diagram. The second shows that the restriction on the
-index map is necessary for every lift.
-
-\subsection{The diagram and its ordinal positions}
-For a set $X$ (possibly an ordered tuple) put $P=L(X)$ and name
-the entire transitive
-base $B=\tc(\{X\})$. Let $I$ be the critical sequence of the iterates
-of a normal measure above the rank of this base \cite[Chapter 19]{Jech}.
-This is a closed unbounded class of order indiscernibles for $P$ over
-$B$. Indeed the iterates have the same $L(X)$ and the comparison maps
-fix the base. To compare an initial finite block to a prescribed
-increasing tuple, first send its first point to the desired point,
-carrying the remaining consecutive block along. Repeat starting at the
-next point, fixing the previously placed points. Direct limits give
-continuity.
-
-Write $q_X$ for the set of all true instances of formulas with finite
-tuples from $B$ and placeholders for a finite increasing tuple from
-$I$. For fixed parameters and a fixed formula one can evaluate it in
-the level at the next marker. Some later marker is a reflecting level
-by club intersection, and the assertion about truth at that level
-transfers to the next marker by indiscernibility. Thus the first
-$\omega$ markers suffice to define the entire set by set satisfaction.
-Two choices give the same diagram by club intersection. The same
-argument compares diagrams in a common outer model with the same
-ordinals and $X$, provided the two clubs can be computed there.
-In our applications the grounds are definable with parameters, and a
-tower ultrapower is computed in its forcing extension from the ground
-and the generic. Their iteration classes are consequently available in
-the common extension. Closure of a class of ordinals is absolute here,
-since being unbounded below a given ordinal is absolute.
-
-A term is a formula for a unique object, with value $0$ in the case
-of failure of uniqueness. The diagram computes equality, membership
-and all first-order tests on terms. Use marker indices from $\Ord$.
-The true term values are an elementary hull by the witness argument
-of Lemma~\ref{lem:hull}, now using all unique definitions. It is a
-definable class since a level at a fresh marker computes a term with
-a unique value, by reflection and indiscernibility. For the latter
-assertion one may also test equality of the level value with the unique
-full-model value, a single formula for each fixed term. Its collapse
-is $P$, as in that lemma. Write $i^X_\alpha$ for the position of
-marker $\alpha$ in the ordering of ordinal terms modulo equality.
-These are the images of the original markers in the collapse. They
-generate $P$ by terms over the base. This is the Silver class for a
-set parameter in \cite[Theorem 3.4.25]{Martin}. The argument below
-also records how to recover positions in inner models without Choice.
-
-\begin{lem}\label{lem:tail}
-Positions $i^X_\alpha$ are uniformly computable from $X,q_X,\alpha$
-in any transitive model of ZF containing these sets. They form a closed
-unbounded class, and
-\[
-              |i^X_\alpha|\leq |B|+|\alpha|+\aleph_0
-\]
-in the ambient universe.
-\end{lem}
-\begin{proof}
-Suppose an ordinal term on a prefix and a nonempty tail lies below
-the first tail marker. Its value is unchanged by replacing the tail by
-any increasing tuple of the same length above the prefix. Here is a
-proof using only a closed unbounded class of indiscernibles. Fix the
-prefix. By indiscernibility the comparison of the values on any two
-successive disjoint blocks of tail length $m$ has constant sign.
-Strict decrease is impossible. For strict increase, write
-$\eta\mapsto \xi_\eta$ for the continuous enumeration of the class
-and start the blocks at indices $\zeta+m\cdot\beta$, with $\zeta$
-above the prefix. Their values would be a strictly increasing
-ordinal function of $\beta$, hence at least $\beta$. But the normal
-function $\beta\mapsto\xi_{\zeta+m\cdot\beta}$ has a fixed point.
-At that point the value is strictly below $\beta$, a contradiction.
-Equality for separated blocks gives equality for arbitrary replacements
-by comparison through a common later block.
-
-For a predecessor of marker $\alpha$, retain its indices below $\alpha$
-and insert $\alpha$ as a dummy first tail index if needed. Replace the
-tail by a block in $[\alpha,\alpha+\omega)$. Hence the order of all
-predecessors can be calculated on a set of terms with indices below
-$\alpha+\omega$. Taking the order type of the quotient gives an
-absolute set computation and the cardinal bound. At a nonzero limit
-$\alpha$ the replacement block can instead start above the finite
-prefix and end below $\alpha$. The term is below the new first tail
-point by indiscernibility. This proves continuity. Strict increase gives
-unboundedness.
-\end{proof}
-
-\begin{proof}[Completion of Theorem~\ref{main:ord}]
-Work with $X=\Gamma$ and abbreviate $i^{\Gamma^E}_\alpha$ by $i^E_\alpha$.
-Enlarge the ordinary construction to
-\[
-                   P^E=L(\Gamma^E,\R^E,q_{\Gamma^E}).
-\]
-This uses no families or range assertion. In a companion,
-$j_E(q_{\Gamma^E})=q_{\Gamma^U}$ by elementarity of the measure
-construction and the common-club comparison above, since
-$\Gamma^{M_E}=\Gamma^U$. The transitive constituents added to the
-base are the diagram and finite codes from the old base and syntax.
-The same transfer as in Lemma~\ref{lem:D} holds for $P$, because the
-new diagram is uniformly definable in the collapse. In particular the
-comparison for uniquely defined ordinals holds as well.
-
-Apply Lemma~\ref{lem:hull} to $P$. The restriction of the resulting
-map to $D$ must be $d^\kappa_{EW}$ by its ordinal and base actions.
-Applying the map to the position calculation of Lemma~\ref{lem:tail}
-therefore gives
-\begin{equation}\label{eq:move}
-             d^\kappa_{EW}(i^E_\alpha)=i^W_{s_{EW}(\alpha)} .
-\end{equation}
-In particular the ordinary prescription sends the full generating
-class of indiscernibles into the corresponding class in increasing order.
-\end{proof}
-
-\subsection{The ordinary sharp from ordinary Sealing alone}
-Through Theorem~\ref{thm:bounded} we drop the tower hypotheses. Work in ZFC
-with ordinary Sealing. We use its determinacy clause in the collapse
-and its ordinary interpretation clause for the definition of $\A$.
-In particular $K$ contains the ambient reals and $\Gamma$. Indeed each
-singleton family $\{B\}$ is recovered by tracing $B^{E[c]}$ on
-$\bigcup\Gamma^E$ in the defining collapse. Thus $\bigcup\A=\Gamma$
-and $\bigcup\Gamma=\R$. No assertion of $\AD^+$ for $K$ is needed.
-
-\begin{lem}\label{lem:sharp}
-The full generating diagram $q_{\Gamma^E}$ exists in $E$ and belongs
-to $K^E$. The same is true of the diagram for
-$L(\Gamma^E,q_{\Gamma^E})$ with both generators named.
-\end{lem}
-\begin{proof}
-Put $X=\Gamma^E$ and first work in a collapse $E[c]$ of $|X|$ to
-$\omega$ as in Section~\ref{sec:lists}. The old base is hereditarily
-countable there. Choose a real $r$ coding it with its named generator.
-Every analytic game in $E[c]$ has its payoff in $D^{E[c]}$, and
-a winning strategy in that model wins in $E[c]$ since the two have
-the same reals. Thus analytic determinacy holds in the ZFC universe
-$E[c]$. Harrington's theorem \cite{Har} gives $r^\#$.
-By the relativized Silver indiscernible theorem
-\cite[Chapter 18]{Jech} there is a closed unbounded class of order
-indiscernibles for $L[r]$ with $r$ named. The generator $X$ and each
-individual member of its transitive base are definable in $L[r]$
-from $r$ and natural numbers by decoding. Relativizing formulas to
-$L(X)$ gives indiscernibles over the entire base for that model.
-Consequently the diagram and the collapsed generating class above
-exist in $E[c]$. The term and tail arguments use only the club of
-indiscernibles once it is available.
-
-\titlepart{Recognition without the real parameter}
-Use the club characterization of the sharp for an arbitrary set
-\cite[pp.~176--177, Theorem 3.4.25]{Martin}. We give the details
-for our hierarchy, which starts with the transitive base. Put
-$\theta=\omega_1^{E[c]}$. Then
-\[
-      i^X_\theta=\theta,\qquad L_\theta(X)\prec L(X).
-\]
-The first equality follows from Lemma~\ref{lem:tail}, since the base
-is now countable. For the second, each parameter of the level has
-a finite description using base elements and ordinals below $\theta$.
-The tail replacement at this limit expresses each such ordinal by
-a term on markers below $\theta$. Fix these terms and a formula.
-At a later reflecting marker the level computes the terms and formula
-correctly. This comparison of the full definitions with their
-relativizations to the level is itself a formula. Indiscernibility
-with the term arguments fixed transfers it to marker $\theta$.
-
-The crucial point is that $D^{E[c]}$ contains a witnessing club.
-It has the correct $\theta$ and contains $q_X$ by a real code, since
-all potential entries together are hereditarily countable.
-From $X,q_X$ it computes the actual positions for all indices below
-$\theta$ by Lemma~\ref{lem:tail}. Their range is a club in $\theta$
-of indiscernibles for $L_\theta(X)$ over the entire base. Thus in
-$D^{E[c]}$ one can define $q_X$ from $X$ alone by taking the diagram
-on \emph{any} such club. This uses set satisfaction. All candidates
-give the same answer since their clubs intersect in arbitrarily long
-tuples in $E[c]$, and the level and its satisfaction are absolute.
-The real code proves existence inside the model and is absent from
-the definition.
-
-\titlepart{Descent and coding}
-Each potential entry of the diagram is an old finite tuple with syntax.
-Weak homogeneity of $\Col(\omega,|X|)$ decides every membership bit
-of the unique diagram defined from $\check X$ in the new ordinary
-model. Separation in $E$ gives one set $q_X$ working in every such
-collapse. Its marker positions computed by Lemma~\ref{lem:tail} are
-the same in $E$ and $E[c]$. They generate $L(X)$ already in $E$.
-Each element has a term description in the collapse, the finitely
-many parameters and indices are old, and the truth of each fixed
-formula relativized to the unchanged $L(X)$ agrees. The argument
-also identifies this diagram with the measure construction whenever
-both are available.
-
-Code $q_X$ by a subset of $X$ using tagged disjoint sums of finite
-tuples of universally Baire sets, singleton tags for reals, integer
-codes for syntax and hereditary constituents of reals, and a reserved
-symbol for $X$. The ground code is definable from $X$ in the ordinary
-model of every defining collapse. By \cite[Definition 1.15]{MS} it
-belongs to $\A^E$. Decoding in $K^E$ gives $q_X$.
-
-Repeat in the very same collapse for the ordered pair
-$X_1=\langle X,q_X\rangle$. It too is hereditarily countable there
-and definable from $X$ in $D^{E[c]}$. Each new base constituent is
-either a named object or has a finite description by syntax and old
-base entries, including the finite pieces of their pairing codes.
-Flatten these descriptions to finite tagged sums as before. More
-formally take all finite descriptions decoding to true instances,
-so no choice of representatives is needed. The identical homogeneity
-and coding argument puts $q_{X_1}$ in $K^E$.
-\end{proof}
-
-\begin{prop}[Index constraint]\label{prop:index}
-Suppose $\pi:K^E\to K^W$ is elementary and
-$\pi(\Gamma^E)=\Gamma^W$. Then
-\begin{equation}\label{eq:necessity}
-       \pi(q_{\Gamma^E})=q_{\Gamma^W},\qquad
-       \pi(i^E_\alpha)=i^W_{\pi(\alpha)}\quad(\alpha\in\Ord).
-\end{equation}
-\end{prop}
-\begin{proof}
-By Lemmas~\ref{lem:tail} and \ref{lem:sharp} the position function
-is definable in $K^E$ from the indicated parameters. It gives a club
-realizing the diagram over the full base. The latter is a scheme of
-statements, one for each formula, relativizing to $D^E$ and quantifying
-over \emph{all} finite base tuples of the relevant length. Transfer
-this scheme to $K^W$. The resulting class is club in $W$ by absoluteness
-of the position calculation. Its intersection with the actual club for
-$D^W$ supplies tuples of every finite length. Thus the image diagram
-is the full target diagram. Apply the position calculation once more.
-\end{proof}
-
-
-\subsection{The order isomorphism and its first disagreement}
-Let $\tau$ range over terms with base parameters. When the diagrams
-agree on transported base tuples, each strictly increasing
-$r:\Ord\to\Ord$ induces an elementary term map
-\begin{equation}\label{eq:term}
- d_r\big(\tau(b,\vec i^{\,E}_{\vec\alpha})\big)
-    =\tau\big(b^W,\vec i^{\,W}_{r(\vec\alpha)}\big).
-\end{equation}
-Here $b^W$ denotes the entire prescribed substitution on the finite
-base tuple. Equality of terms and the truth of each formula of their
-values are themselves diagram tests. This proves well-definedness and
-elementarity. Conversely, any map with those base and marker values
-is this term map. The full generating club is unambiguous. Two such
-clubs have the same diagram by intersection and their generating
-property identifies the actual markers with the same ordinal term
-positions. A proper subclub need not generate.
-
-\begin{prop}[Characterizations of index matching]\label{prop:least}
-Among the maps \eqref{eq:term}, $\iota_{EW}=d_{\mathrm{id}}$ is
-pointwise least on ordinals. It is also the unique one intertwining
-every simultaneous increasing reindexing of the source and target
-ordinary term structures. Equivalently, it is the unique choice for
-which the range and the full target base generate $D^W$ by unique
-definitions with finitely many parameters.
-\end{prop}
-\begin{proof}
-In a single target diagram consider an ordinal term with fixed base
-parameters. Increasing one marker coordinate while keeping the tuple
-strictly increasing cannot decrease the value. Otherwise the comparison
-of two such tuples, a finite diagram test, would give the same strict
-decrease for any realization of the pattern. Realize that pattern
-with infinitely many successive choices for the varying coordinate,
-placing the fixed suffix above them. This gives an infinite descent.
-Since $r(\alpha)\geq\alpha$, changing coordinates from last to first
-proves the claimed inequality. A nonidentity $r$ is strictly larger
-on some marker.
-
-Let $u_f^E,u_f^W$ be the two self-maps reindexing by an increasing
-$f:\Ord\to\Ord$ and fixing the respective bases. The equation
-$d_r u_f^E=u_f^W d_r$ on markers says $rf=fr$. If $r(\alpha)>\alpha$,
-take $f$ fixing every index at most $\alpha$ and sending each larger
-index $\beta$ to $\beta+1$. The two compositions differ at $\alpha$.
-The identity index map commutes with every such substitution.
-
-For the last characterization the bijection plainly suffices. If
-$\beta$ is omitted from the range of $r$, any proposed definition of
-$i^W_\beta$ from the target base and the range of $d_r$ can be expanded
-into a term using a finite tuple of target markers omitting $\beta$.
-The assertion equating the term with the omitted marker is a diagram
-test. Realize the same order pattern twice, fixing the argument markers
-and leaving room for two different choices in the omitted position.
-Indiscernibility gives two different values for the same term, a
-contradiction. Thus $r$ must be onto and hence the identity.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{main:negative}]
-Apply Proposition~\ref{prop:index}. The diagram equality there and
-elementarity of $\pi$ on finite entries give the required agreement
-of diagrams on transported tuples. Thus \eqref{eq:term} applies and
-\[
-                 \pi\res D^E=d_{\pi\res\Ord}.
-\]
-Both family models contain all their ambient reals. Each ordinal
-below $\nu=\omega_1^E$ has a real code for a well-order. Such codes
-are fixed and the order types are absolute. Moreover the two models
-compute their respective first uncountable ordinals correctly, so
-$\pi(\nu)=\omega_1^W>\nu$. Substitution gives the two different
-images of $i^E_\nu$ in the statement.
-
-For exactness take any $\gamma<i^E_\nu$. Express it by a term.
-If the term uses marker indices at least $\nu$, insert $\nu$ as a
-dummy first tail index if necessary. The value is below this first
-tail marker. By Lemma~\ref{lem:tail} the tail can be moved above the
-finite prefix but entirely below $\nu$, since $\nu$ is a limit.
-The two substitutions agree on all those indices. Thus they agree
-on $\gamma$, and by finite construction descriptions they agree on
-the entire indicated constructible level. Finally take
-$W=E[H]$ by $\Col(\omega,(2^{2^{\aleph_0}})^E)$.
-This pair qualifies already in \cite[Definition 1.17(3)]{MS},
-and collapses $\nu$. A lift with \eqref{eq:iso} would contradict the
-displayed inequality of Theorem~\ref{main:negative}.
-\end{proof}
-
-\begin{cor}\label{cor:obstr}
-For any pair admitting a lift $\pi$ with the ordinary base action,
-$\pi\res D^E=\iota_{EW}$ if and only if $\pi$ fixes every ordinal.
-More generally, if $\delta$ is the first ordinal moved by $\pi$,
-then the first ordinal where the ordinary maps disagree is $i^E_\delta$.
-\end{cor}
-\begin{proof}
-Use \eqref{eq:necessity} and uniqueness on terms. A first moved
-ordinal is a limit since successors are preserved. The same tail
-argument therefore applies.
-\end{proof}
-
-This gives an explicit comparison with the proposed tower lift.
-For the prescribed $\kappa$ the restriction equals $d_r$ precisely
-when $r=s_{EW}$, by \eqref{eq:move} and strict increase of the
-marker enumeration. In particular it differs from \eqref{eq:iso}
-in every weak comparison collapsing the old $\omega_1$. It is also
-impossible for an elementary family lift in the last step of
-\cite[Section 10.3]{MS} to have restriction \eqref{eq:iso} on such
-a pair. The obstruction uses only ordinary Sealing. It does not
-contradict the existence of a family lift with an increasing
-restriction.
-
-\begin{prop}[Agreement of all lifts on an initial segment]\label{prop:agree}
-Suppose two elementary family lifts for the same pair agree on the
-ordinary base. If their ordinal actions differ, their first difference
-$\gamma$ satisfies $i_\gamma^E=\gamma$. In particular their ordinary
-restrictions agree below the first fixed point of $\alpha\mapsto
-i_\alpha^E$ and on the fixed point itself.
-\end{prop}
-\begin{proof}
-The index substitutions of the two ordinary maps first differ at
-$\gamma$ by \eqref{eq:necessity}. Since $\gamma$ is a limit, the tail
-argument proves that their ordinal actions first differ at $i_\gamma^E$.
-These are the very same ordinal actions, giving the equality. The least
-fixed point is definable from $\Gamma^E,q_{\Gamma^E}$ in $K^E$ by the
-absolute position calculation, and both lifts send these parameters to
-the same target objects. Thus they also agree at that fixed point.
-\end{proof}
-
-\begin{thm}[No set of values determines a lift]\label{thm:bounded}
-Assume only ZFC and ordinary Sealing. Suppose $\pi:K^E\to K^W$
-is an elementary lift with the ordinary base action. For any set $T$
-of elements of $K^E$ in $W$ there is another elementary lift agreeing
-with $\pi$ on $T$ and on every family, but differing on an ordinal
-of $D^E$. If $\pi$ fixes all sufficiently large common cardinals, the
-other lift can be chosen to do so as well.
-\end{thm}
-\begin{proof}
-The target $K^W=L(\A^W)$ has a generating club of indiscernibles
-in $W$. To see this, apply the existence and descent parts of
-Lemma~\ref{lem:sharp} in $W$ with $X=\A^W$, collapsing the size of
-its entire transitive base. Ordinary Sealing gives analytic determinacy
-in this further extension too. The diagram descends to $W$ by
-homogeneity. We do not need it to belong to $K^W$.
-
-Write $k_\xi=i^{\A^W}_\xi$. Enlarge $T$ to include the source base.
-Choose a limit $\delta$ so that each member of $\pi\im T$ has a
-term description using indices below $\delta$. Indeed, bound the
-construction levels of $\pi\im T$, take $\delta$ above that bound
-and apply tail replacement to the ordinals in construction descriptions. Choose $\beta=\pi(\alpha)>k_{\delta+\omega}$ by unboundedness
-and fix a term for $\beta$. Take an ordinal $\zeta>\beta$ and an
-uncountable cardinal $\eta$ above $\zeta$ and all the indices of this
-term. Define an increasing function $f$ on indices by
-\[
- f(\xi)=\zeta+\xi\quad(\delta\leq\xi<\eta),\qquad
- f(\xi)=\xi\quad\text{otherwise}.
-\]
-Indeed $\zeta+\xi<\eta$ on the indicated interval. Let $u$ be the
-elementary self-map of $K^W$ reindexing by $f$ and fixing the base.
-It fixes $\pi\im T$. If $u(\beta)=\beta$, the new term for $\beta$
-has a prefix below $\delta$ and all remaining markers above $\beta$.
-By Lemma~\ref{lem:tail} these remaining arguments can be moved into
-$[\delta,\delta+\omega)$. Every ordinal term with all arguments there
-or earlier is below $k_{\delta+\omega}$, by comparison with a fresh
-marker and indiscernibility. This contradicts the choice of $\beta$,
-also when the tail is empty. Hence $u\pi$ differs from $\pi$ at
-$\alpha$. High cardinals in $W$ are fixed by $u$, since they are
-markers at their own indices by Lemma~\ref{lem:tail}.
-\end{proof}
-
-In particular, if the restriction of a set-sized iteration comparison
-extends to a lift, that restriction alone cannot determine the full
-ordinary map. This assertion concerns a single pair. It neither
-changes a prescribed class of values nor asserts coherence of the
-modified maps across pairs.
-
-\subsection{Testing another specified ordinary embedding}
-We resume the ambient tower assumptions. We record an exact test
-that uses only maps between sets. It complements
-the test by definable operations in \cite{Cohen}. In particular it
-allows the family action to vary with the level. Write
-$K^E_\xi=L_\xi(\A^E)$, starting at the full transitive base.
-Let $d:D^E\to D^W$ be any given elementary map with the ordinary
-interpretations. As throughout, use classes definable with parameters
-in $W$, or work with class Replacement for the specified maps.
-
-\begin{thm}[A test on levels]\label{thm:local}
-An elementary extension of $d$ to the family models exists if and only
-if for unboundedly many limit ordinals $\lambda$ above the ranks of the
-source generators there is a $\Delta_0$-elementary map
-\[
-                 u:K^E_\lambda\longrightarrow K^W_{d(\lambda)}
-\]
-taking the generators to their recomputations, agreeing with $d$ on
-the ordinary base, and satisfying
-\[
-       u(\xi)=d(\xi),\qquad u(K^E_\xi)=K^W_{d(\xi)}
-                                  \qquad(\xi<\lambda).
-\]
-No agreement between the witnesses at different levels is required.
-If one prescribes a family action as well, the equivalence holds with
-that action required on both sides.
-\end{thm}
-\begin{proof}
-A global lift sends the generators correctly by
-Corollary~\ref{cor:ad} and Lemma~\ref{lem:internal}. Restrict it to
-a level and use definability of the hierarchy.
-
-Conversely the restrictions of possible $u$ to the full base are
-drawn from one set in $W$. Some restriction occurs at unboundedly
-many levels. Otherwise Replacement bounds the levels of occurrence
-simultaneously for all restrictions. Retain just this one base map.
-Any two retained maps agree wherever both are defined. Prove this
-by induction on the levels in the intersection. If a set first
-appears as a subset of $K^E_\xi$ defined over that level, its defining
-assertion, including that it has no other elements, is bounded with
-$K^E_\xi$ as an extra parameter. Relativize all quantifiers in the
-defining formula to that set. Both maps must therefore give the same
-subset of $K^W_{d(\xi)}$, since the images of the earlier parameters
-agree. Limit steps are unions.
-
-The resulting class map is $\Delta_0$-elementary by transitivity
-of the levels. It is cofinal in the membership sense, since its
-range includes $K^W_{d(\xi)}$ for every $\xi$. Gaifman's lemma
-\cite[Lemma 2]{HKP} gives full elementarity. Its restriction to $D$
-equals $d$ by agreement on the ordinary base and all ordinals.
-\end{proof}
-
-Thus a failure for a particular map has a bound beyond which even
-these local witnesses fail. For Definition~\ref{def:ord} the preceding
-sections supply witnesses at every sufficiently large limit level,
-with the same family action. The index-matching map
-of Theorem~\ref{main:negative} fails in the collapse case even when
-the family action is left free.
-
 \section{A coherent choice over all extensions}\label{sec:global}
 The choice in Definition~\ref{def:ord} was made without access to the
 larger model. We give a second normalization, using the larger
@@ -1510,7 +2560,6 @@ The fixed indices in this last theorem are those for $K$. On $D$ the
 index map is $\widehat\pi_{EW}\res\Ord$. In particular the common
 cardinal parameters used in \cite[Lemma 9.3]{MS} can be taken
 arbitrarily high and fixed. The next comparison distinguishes this system from the fixed-height one.
-
 
 \subsection{Coherence does not settle the choice}
 For a base $X$ put $X^+=\langle X,q_X\rangle$ and write
@@ -1701,28 +2750,36 @@ the two target pointclasses. The enumeration in \eqref{eq:ord}
 avoids assuming this range inclusion.
 
 \section{Conclusion}\label{sec:conclusion}
-The bijection convention has explicit precedent for an ordinary
-Sealing map in \cite[Section 5]{PT}. The calculation separates three
-questions about the ordinary map.
+For Question 1.20 one must distinguish existence from a prescribed
+restriction. We obtain the following conclusions.
 \begin{enumerate}
-\item For the unique order isomorphism of the full ordinary
-indiscernible classes, the answer is negative in every model of
-ordinary Sealing. The first disagreement for a collapse occurs at
-$i^E_{\omega_1^E}$. This conclusion uses no tower conjecture or
-large cardinal assumption in addition to ordinary Sealing.
-\item For existence of an increasing ordinary map fixed before the
-family lift, the tower argument gives a positive answer in the
-alternative model allowed by Question 1.20. It covers every pair.
-A universal assertion about \emph{all} increasing choices is false,
-even with the additional conditions in Corollary~\ref{cor:intermediate}.
-\item For equality with a particular author-selected system, the
-published finite tests and interpretation clauses do not specify its
-ordinal action. Theorem~\ref{main:two} exhibits different choices
-even when the maps lift, compose and agree on all families. To identify
-one of them as the intended system would require a further prescription.
-We have not proved equality with a separately chosen iteration
-map. Even a full set-sized restriction, if extendible, leaves different
-possible ordinary maps by Theorem~\ref{thm:bounded}.
+\item If an ordinary witness may be chosen subject to the stated
+interpretations and increasing indiscernible action, Theorems~\ref{main:ord}--\ref{main:lift}
+give a relative positive answer in the alternative model. The height
+is chosen above the forcing, so this covers every consecutive pair.
+Theorem~\ref{main:two} supplies different coherent choices.
+\item If the ordinary map is the order isomorphism on the full
+generating indiscernibles, Theorem~\ref{main:negative} rules out
+even weak lifting. Consequently the universal assertion about all
+increasing choices fails too.
+\item For a specified ordinary map, Theorem~\ref{test} is an exact
+criterion. For a coherent system already lifting on weak pairs,
+Theorem~\ref{weak} reduces it to one level. Theorem~\ref{cancel}
+settles the case of compatible family actions. If only coherent
+weak maps are given, Corollary~\ref{cor:weakonly} isolates the range
+inclusion. Theorem~\ref{thm:baseonly} treats the case where only
+weak base actions have been prescribed.
+Theorem~\ref{thm:lists} gives a separate sufficient test.
+\item For the particular proof of \cite[Theorem 1.19]{MS},
+Proposition~\ref{prop:type} distinguishes composition on names
+from a system of full maps. Theorem~\ref{thm:literal} rules out
+the literal enumeration together with the specified capture
+calculation. It does not rule out a construction with interpreted
+entries or refute the statement of Theorem 1.19. For that reading
+the passage to a coherent full system and the comparison on
+individual families remain to be proved. We claim neither an
+identification with a particular completion of the iteration maps
+nor a resolution under the original hypotheses alone.
 \end{enumerate}
 
 \titlepart{Preparation}
@@ -1736,7 +2793,6 @@ undergone independent expert review or proof-assistant verification.
 \emph{A canonical model of set theory},
 \href{https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf}{manuscript},
 December 27, 2026.
-
 
 \bibitem{Har} L. Harrington, \emph{Analytic determinacy and $0^\#$},
 J. Symbolic Logic \textbf{43} (1978), no.~4, 685--693,
@@ -1756,7 +2812,6 @@ Univ. Lecture Ser. \textbf{32}, Amer. Math. Soc., Providence, RI, 2004.
 \bibitem{Laver} R. Laver, \emph{Certain very large cardinals are not
 created in small forcing extensions}, Ann. Pure Appl. Logic
 \textbf{149} (2007), 1--6.
-
 
 \bibitem{Martin} D. A. Martin, \emph{Determinacy of infinitely long games},
 \href{https://www.math.ucla.edu/~dam/booketc/D.A._Martin,_Determinacy_of_Infinitely_Long_Games.pdf}{September 2018 draft},
@@ -1786,6 +2841,11 @@ in \emph{Logic Colloquium 2006}, Lect. Notes Log. \textbf{32},
 Cambridge Univ. Press, Cambridge, 2009, 280--327.
 Numbering in the \href{https://math.berkeley.edu/~steel/papers/dm.pdf}{author's manuscript}.
 
+\bibitem{Welch} P. Welch, answer to \emph{Characterizing elementary embeddings
+of $L$ and $L_\alpha$ under $0^\#$}, MathOverflow, June 2, 2014,
+\href{https://mathoverflow.net/a/168826}{answer 168826}. We use the class-model
+argument only.
+
 \bibitem{Cohen} \emph{Sealing for Cohen extensions and products},
 earlier project draft, December 25, 2026,
 \href{https://github.com/vltanh/lean4-continuum-hypothesis/pull/4}{project archive}.
@@ -1795,4 +2855,3 @@ earlier project draft, December 27, 2026.
 
 \end{thebibliography}
 \end{document}
-

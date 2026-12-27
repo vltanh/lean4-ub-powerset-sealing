@@ -1,30 +1,37 @@
 # Which Sealing embedding lifts to the uB-powerset?
 
-[Paper (PDF)](paper/FullSealing.pdf) · [AMS LaTeX source](paper/FullSealing.tex)
+[FullSealing.pdf](paper/FullSealing.pdf) · [FullSealing.tex](paper/FullSealing.tex)
 
-This research preprint studies [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). The answer depends on how the ordinary embedding is specified.
+This 35-page research preprint combines the tower construction and the lift classification in one paper. Theorem C is the compatible weak lifts theorem of the former supplement. The earlier tower results are now Theorems E–H.
 
-**Which map?** Footnote 49 on p. 53 requires order preservation on indiscernibles. The strongest evidence for matching indices is the explicit bijection convention for the ordinary map in [Sargsyan and Trang, §5, p. 13](https://arxiv.org/pdf/2512.06323#page=13). Müller and Sargsyan do not explicitly require surjectivity there. Section 1.1 of the paper separates that evidence from the claims proved below.
+The problem is [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). It asks for lifts on every pair of consecutive generic extensions. The answer depends on the ordinary embedding to be extended.
 
-**Matching each external index gives a negative answer.** Assuming ordinary Sealing, collapse the old first uncountable ordinal ν. Every elementary family lift must send the ordinary indiscernible of index ν to the one indexed by the new first uncountable ordinal. The order isomorphism sends it to the one still indexed by ν. This is the first ordinal disagreement. Even the weak clause fails with that prescription.
-
-**Allowing a choice of increasing map gives a relative positive answer.** The argument assumes a proper class of supercompact cardinals and the stated results of the [Berkeley manuscript](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf). It specifies an ordinary embedding before constructing its lift for every pair of successive set extensions. Two coherent liftable choices agree on all families and differ on ordinals. Equality with a separately chosen iteration map remains unproved.
-
-## Proof guide
-
-| Question | Where to look |
+| Prescription | What the paper proves |
 | --- | --- |
-| How is the ordinary map prescribed before lifting? | Definition 1.1, Theorem A, §3 |
-| Why does the trace have the full required image, including new universally Baire sets? | Theorem B, Lemma 6.1, Proposition 6.2 |
-| Why does the lift agree on the whole ordinary model? | Theorem C, §7 |
-| How does the family model recover the ordinary sharp? | Lemmas 8.1–8.2 |
-| Where does index matching first fail, and what agreement is forced? | Theorem D, Proposition 8.3 through Proposition 8.6 |
-| Can a single set-sized comparison determine the whole map? | Theorem 8.7 |
-| Can one test a separately supplied map? | Theorem 8.8, §9.3 |
-| Why do composition, agreement on families and restriction tests leave a choice? | Theorem E, Theorem 9.1 through Proposition 9.4 |
+| A choice of ordinary map acting by canonical interpretations and increasing on indiscernibles | A relative positive result for the alternative model, assuming a proper class of supercompact cardinals and the specified [Berkeley tower results](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf). |
+| Matching the external indices of all ordinary indiscernibles | A negative result even for weak pairs. Collapsing the old first uncountable ordinal forces a disagreement. |
+| Coherent ordinary maps with prescribed coherent family actions on every pair | Weak lifts with those actions imply unique coherent full lifts. |
+| A particular completion of the iterations in §10.3 of Müller–Sargsyan | Open. The displayed lifts compose along a single chain and have set-sized domains. They do not by themselves specify a coherent system on all ordinals and families. |
 
-The positive argument addresses the alternative-model part of Question 1.20. It does not establish the result from the assumptions of Theorem 1.19 alone. The negative argument uses only ZFC and ordinary Sealing. The paper was developed with AI assistance and awaits independent expert review. There is no Lean formalization.
+## Where to check the proofs
+
+| Topic | Location |
+| --- | --- |
+| Interpretation of footnote 49 and statements of Theorems A–H | §1 |
+| Ordinary sharp, first disagreement, and nonuniqueness on bounded data | §2, Theorem D |
+| Preservation of indiscernibles, classification, and a nonliftable map passing bounded tests | §§3–4, Theorem A, Proposition 4.2 |
+| Single-level test and proof of compatible weak lifting | §5, Theorems B and C |
+| Exact range and descent test, product forcing, and weak family values alone | Proposition 5.1, Corollary 5.2, Theorem 5.3 |
+| Auxiliary iteration maps and the literal enumeration in footnote 58 | §6, especially Lemmas 6.2–6.3 and Theorem 6.4 |
+| How to test compatibility using ordered definitions | §7, Theorem 7.3 |
+| An ordinary map specified before the family lift | §§8–9, Theorem E |
+| Uniform collapse values, the full family range identity, and composition | §§10–13, Theorems F and G |
+| Two different coherent systems with identical family actions | §14, Theorem H |
+
+Theorem 6.4 tests the literal old pointclass as the first block of the later enumeration. Under the stated capture and comparison hypotheses, the old set of all reals has a well-order rank that falls in a forbidden interval. Enumerating canonical interpretations avoids that contradiction. This argument does not disprove Theorem 1.19 or settle the corrected iteration reading of Question 1.20.
+
+The paper was developed with AI assistance. It has not undergone independent expert review or Lean verification.
 
 ## Build
 
-Run `make` with pdfLaTeX, the AMS classes, Latin Modern, geometry, microtype, xcolor and hyperref installed. The build writes `paper/FullSealing.pdf`. Use `make clean` to remove auxiliary files.
+Run `make` with pdfLaTeX, the AMS classes, Latin Modern, geometry, microtype, xcolor and hyperref installed. The build writes `paper/FullSealing.pdf`. Run `make clean` to remove auxiliary files.

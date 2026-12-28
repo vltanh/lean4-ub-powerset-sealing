@@ -1,30 +1,32 @@
-# Lifting Sealing embeddings to the uB-powerset
+# Full Sealing for the uB-powerset
 
 [FullSealing.pdf](paper/FullSealing.pdf) · [FullSealing.tex](paper/FullSealing.tex) · [Müller and Sargsyan, Question 1.20](https://doi.org/10.1016/j.aim.2025.110357)
 
-An ordinary Sealing embedding tells us how to interpret each old universally Baire set after forcing. A lift also has to decide which **new** sets belong to the images of definable families. Does it matter which ordinary embedding we start with?
+**Theorem 1.1 gives a proposed affirmative solution to Question 1.20 under the order-preserving convention of footnote 49.** Assume one supercompact cardinal and a proper class of Woodin cardinals. The argument covers all successive set-generic extensions, including those of the model of Theorem 1.19. It removes the restriction on the later forcing in weak Sealing.
 
-## Two readings
+For $D=L(\Gamma,\mathbb R)$ and $K=L(\mathcal A)$, where $\mathcal A$ is the uB-powerset, the paper constructs coherent elementary embeddings
 
-| Requirement | Conclusion |
-| --- | --- |
-| Match the entire generating class of ordinary Silver indiscernibles in order. | **Theorem 1.1** (formerly D) rules out a lift under ordinary Sealing whenever the old $\omega_1$ becomes countable. This includes every weak pair. |
-| Choose the ordinary witness and the lift together. | **Theorem 1.2** (formerly I) proposes coherent lifts for all successive set-generic extensions from one supercompact cardinal and a proper class of Woodin cardinals. |
+$$
+\pi_{EW}:K^E\longrightarrow K^W,\qquad
+\pi_{EW}\upharpoonright D^E=d_{EW}.
+$$
 
-The two readings impose the same restriction equation on the entire ordinary model. Only the first prescribes the indices in advance. The paper finds no explicit requirement of surjectivity in Müller–Sargsyan’s Definition 1.17 or footnote 49. The negative result therefore gives no unconditional refutation of their Theorem 1.19.
+The ordinary rule $d_{EW}$ acts by canonical interpretation on universally Baire sets and sends generating ordinary indiscernibles into the corresponding class in strictly increasing order. It matches the distinguished subclubs given by the family indiscernibles bijectively. The construction also gives $K\models\mathsf{AD}^{+}$ and $\mathcal P(\mathbb R)\cap K=\Gamma$ in each extension.
 
-**Corollary Z.3** makes the distinction for entire coherent systems. Both systems preserve order on ordinary indiscernibles, act by canonical interpretation on every old universally Baire set, and fix all sufficiently large common cardinals on each pair. One lifts coherently everywhere. The other fails on every pair collapsing the old $\omega_1$. Identifying a particular independently prescribed iteration system remains open.
+## Where the proof lies
 
-## Reading the paper
+- **§2 specifies the ordinary map first.** An ordinal action $s$ determines an ordinary map $d_s^0$. Shifting the target family indiscernibles by $s$ gives a self-embedding $U_s$. The rule for $d_{EW}(x)$ is the unique ordinary $y$ satisfying $U_s(y)=d_s^0(x)$. It uses no images of old families.
+- **Proposition 3.2 recovers a family.** Two trees decide membership on all codes in the comparison model, including new sequences of old labels. Transferring both decisions through a second tower proves the range identity.
+- **Theorem 1.2 constructs the coherent lifts.** The family substitutions are independent of the closed ultrapowers used to compute them. Matching the indices of the family indiscernibles gives the normalized maps.
+- **Lemma 4.2 proves the factorization on ordinals.** Applying it to construction descriptions proves $U_s(\pi_{EW}(x))=d_s^0(x)$ for every ordinary object. This gives totality, independence and the full restriction equation required by Definition 1.17. The initial ordinary choice $d_s^0$ also lifts on each pair.
 
-The main text occupies pages 1–8. The linked guide on page 9 groups the appendices by argument.
+The main argument occupies pages 1–8. The guide on page 9 links to the detailed proofs. Appendices O–P treat the one-supercompact argument. Lemma O.7 verifies the two hull and marker calculations used in Lemma 4.2.
 
-- **§1** gives the two formulations and states the main results on page 2.
-- **§2** proves the discontinuity and locates the first disagreement.
-- **§3** proves the range identity for the image of a family, including membership tests outside the pointwise image.
-- **§4** constructs the coherent maps. Corollary 4.2 shows that, on a collapse pair admitting any lift, two ordinary witnesses can agree below the first disagreement and fix all sufficiently large common cardinals while only one lifts.
+## Stronger requirements
 
-For the technical inputs see Appendices B–C for the obstruction and O–P for coherent existence. Corollary P.2 gives the second coherent system. Appendices V–X treat the separate comparison of independently constructed iterations. Earlier Theorems 19.2 and 19.6 are now V.2 and W.1. The stationary criterion for arbitrary functions remains open.
+Theorem B.12 (formerly D) shows that requiring an order isomorphism on the **entire generating classes** rules out a lift when the old first uncountable ordinal becomes countable. Corollary Z.3 separates two coherent ordinary systems. The order condition alone does not characterize a unique map.
+
+Section 10.3 of Müller–Sargsyan constructs weak witnesses using auxiliary iterations. The published question does not specify a particular such iteration. Agreement between independent iteration constructions remains a separate problem, treated in Appendices F, Q–S and V–X. The stationary criterion for arbitrary functions remains open.
 
 ## What follows from the sources?
 
@@ -38,10 +40,14 @@ Under the latter hypothesis, **Proposition Z.1** extends the range calculation t
 
 ## Verification and build
 
-This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean checks conditional versions of Theorems 1.1 and 1.2 and Proposition 3.2. Appendix U states the precise scope. A proof from the large cardinal hypotheses alone would also need the set-theoretic constructions, the forcing and inner-model semantics, and the determinacy arguments.
+This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean checks conditional versions of Theorems 1.1, 1.2 and B.12 and Proposition 3.2. The clean build runs 23 jobs and the audit reports 46 declarations. Appendix U states the precise scope. A proof from the large cardinal hypotheses alone would also need the set-theoretic constructions, the forcing and inner-model semantics, and the determinacy arguments.
 
 | Lean declaration in `Sealing.Positive` | Checked deduction |
 | --- | --- |
+| [`question1_20`](Sealing/Question.lean) | Full graph equality for every auxiliary choice, ordinary elementarity, interpretation, increasing marker action, determinacy and both composition laws under the explicit inputs. |
+| [`Successive.range` and `HullComparison.factor`](Sealing/Normalization.lean) | Construct the ordinal rule from the cuts and derive the factorization on ordinals from the two one-universe hull tests, common marker computations and comparison data. |
+| [`System.unnormalized`](Sealing/Question.lean) | Pairwise lift of the ordinary rule before the target shift is removed. |
+| [`subclub`](Sealing/Subclub.lean) | Fixed-point propagation from one meeting point and exact image of the distinguished subclass. |
 | [`proposition3_2`](Sealing/Range.lean) | Admissibility, simultaneous range equality, and uniqueness from tower and coding data. |
 | [`CrossRank.same`](Sealing/Branches.lean) and [`Overlap.equal`](Sealing/Range.lean) | Comparison of signs and family values after recoding. |
 | [`Span.diagram`](Sealing/Diagrams.lean) | Agreement on finite tests, followed by term substitution and the two marker laws. |

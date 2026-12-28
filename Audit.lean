@@ -38,3 +38,14 @@ import Sealing
 #print axioms Sealing.Positive.GameCodes.transfer
 #print axioms Sealing.Positive.simultaneous_lifts
 #print axioms Sealing.Positive.Approximation.projection
+
+#print axioms Sealing.Positive.Successive.range
+#print axioms Sealing.Positive.Model.shift_elementary
+#print axioms Sealing.Positive.HullComparison.transport
+#print axioms Sealing.Positive.HullComparison.factor
+#print axioms Sealing.Positive.HullComparison.graph
+#print axioms Sealing.Positive.System.unnormalized
+#print axioms Sealing.Positive.System.prescribed_iff
+#print axioms Sealing.Positive.question1_20
+#print axioms Sealing.Positive.Model.fixed
+#print axioms Sealing.Positive.subclub

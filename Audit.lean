@@ -49,3 +49,8 @@ import Sealing
 #print axioms Sealing.Positive.question1_20
 #print axioms Sealing.Positive.Model.fixed
 #print axioms Sealing.Positive.subclub
+#print axioms Sealing.enumerate_from
+#print axioms Sealing.ordinal_rank
+#print axioms Sealing.Positive.Chain.thread_wf
+#print axioms Sealing.Positive.Chain.failure
+#print axioms Sealing.Positive.Decisions.concentrate

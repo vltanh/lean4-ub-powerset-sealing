@@ -24,7 +24,7 @@ The main argument occupies pages 1–8. The guide on page 9 links to the detaile
 
 ## Stronger requirements
 
-Theorem B.12 (formerly D) shows that requiring an order isomorphism on the **entire generating classes** rules out a lift when the old first uncountable ordinal becomes countable. Corollary Z.3 separates two coherent ordinary systems. The order condition alone does not characterize a unique map.
+Theorem B.12 shows that requiring an order isomorphism on the **entire generating classes** rules out a lift when the old first uncountable ordinal becomes countable. Corollary Z.3 separates two coherent ordinary systems. The order condition alone does not characterize a unique map.
 
 Section 10.3 of Müller–Sargsyan constructs weak witnesses using auxiliary iterations. The published question does not specify a particular such iteration. Agreement between independent iteration constructions remains a separate problem, treated in Appendices F, Q–S and V–X. The stationary criterion for arbitrary functions remains open.
 
@@ -32,7 +32,7 @@ Section 10.3 of Müller–Sargsyan constructs weak witnesses using auxiliary ite
 
 [Poveda](https://arxiv.org/abs/2612.36019v1) identifies the tower image of the pointclass and computes the sets of reals in the ordinary model in Theorems 3.4 and 3.7. Proposition 3.2 asks for a preimage of a **specified family** under a second tower. The distinction is real. For a new real $x$, the family consisting just of the singleton $\{x\}$ is definable in the target and outside the tower range (Proposition Y.1).
 
-The proposed argument uses the ordered lists, two trees deciding membership, and the Woodin–Steel comparison on new sequences of old measures. Lemma Y.2 compares finite formulas at common fixed cardinals. Together with the comparisons across closed ultrapowers, this yields the normalized choice in Theorem 1.2. These deductions require extra arguments beyond the pointclass equality. The paper makes no priority or independence claim.
+The argument uses the ordered lists, two trees deciding membership, and the Woodin–Steel comparison on new sequences of old measures. Lemma Y.2 compares finite formulas at common fixed cardinals. Together with the comparisons across closed ultrapowers, this yields the normalized choice in Theorem 1.2. These deductions require extra arguments beyond the pointclass equality. The comparison concerns the statements and proofs of these results.
 
 The [Berkeley manuscript](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf) of December 27, 2026 proves in Theorem 2.10 that every set of reals in its model $N$ is universally Baire. Its proof supplies the small-extension test and a way to produce trees. Appendix Z compares that argument with Proposition 3.2 and traces the local inputs to Theorem 1.2. In particular, the one-supercompact argument uses the ordinal calculation at a single height. The Berkeley manuscript assumes a proper class of supercompacts throughout.
 
@@ -40,7 +40,7 @@ Under the latter hypothesis, **Proposition Z.1** extends the range calculation t
 
 ## Verification and build
 
-This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean checks conditional versions of Theorems 1.1, 1.2 and B.12 and Proposition 3.2. The clean build runs 23 jobs and the audit reports 46 declarations. Appendix U states the precise scope. A proof from the large cardinal hypotheses alone would also need the set-theoretic constructions, the forcing and inner-model semantics, and the determinacy arguments.
+This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean checks conditional versions of Theorems 1.1, 1.2 and B.12 and Proposition 3.2. The audit lists the axiom dependencies of the main declarations. Appendix U states the precise scope. A proof from the large cardinal hypotheses alone would also need the set-theoretic constructions, the forcing and inner-model semantics, and the determinacy arguments.
 
 | Lean declaration in `Sealing.Positive` | Checked deduction |
 | --- | --- |
@@ -51,7 +51,8 @@ This research preprint was developed with substantial AI assistance and has not 
 | [`proposition3_2`](Sealing/Range.lean) | Admissibility, simultaneous range equality, and uniqueness from tower and coding data. |
 | [`CrossRank.same`](Sealing/Branches.lean) and [`Overlap.equal`](Sealing/Range.lean) | Comparison of signs and family values after recoding. |
 | [`Span.diagram`](Sealing/Diagrams.lean) | Agreement on finite tests, followed by term substitution and the two marker laws. |
-| [`ChainCopy.correct`](Sealing/Homogeneity.lean) and [`DecodeData.agree`](Sealing/Range.lean) | Agreement of branch tests and decoded sets on new sequences of old labels, given the measure and rank data. |
+| [`ordinal_rank`](Sealing/Enumeration.lean), [`Chain.failure` and `Decisions.concentrate`](Sealing/Homogeneity.lean) | Produce a decreasing rank from a failed thread test and a large fiber for the deciding partition from ultrafilter completeness. |
+| [`ChainCopy.correct`](Sealing/Homogeneity.lean) and [`DecodeData.agree`](Sealing/Range.lean) | Agreement of branch tests and decoded sets on new sequences of old labels, given the measure data, size bound and elementary transfer. |
 | [`invariant_ordinals`](Sealing/TowerCut.lean) | Equality of the two ordinal actions from the auxiliary forcing and seed hypotheses. |
 | [`Approximation.ordered_lists`](Sealing/Lists.lean) and [`Approximation.projection`](Sealing/Projection.lean) | Agreement of domain and membership tests, and both directions of club projection along an arbitrary surjection. |
 | [`GameCodes.transfer`](Sealing/Games.lean) | Transfer of determinacy given common codes and their interpretation. |
@@ -62,4 +63,4 @@ This research preprint was developed with substantial AI assistance and has not 
 - Run `make` to build the PDF with pdfLaTeX, the AMS classes, Latin Modern, geometry, microtype, xcolor and hyperref. Run `make clean` to remove auxiliary files.
 - Run `make lean` with Lean 4.24.0. This runs `lake build` and `lake env lean Audit.lean`. The project uses only Lean’s standard library.
 
-[Sealing.lean](Sealing.lean) exports `Sealing.no_lift` and `Sealing.theoremD`. The name of the latter retains the earlier lettering. [Sealing/Gap.lean](Sealing/Gap.lean) gives the discontinuity proof. [Sealing/Exact.lean](Sealing/Exact.lean) and [Sealing/Terms.lean](Sealing/Terms.lean) compute the omitted interval and construct the term map. [Audit.lean](Audit.lean) reports axiom dependencies.
+[Sealing.lean](Sealing.lean) exports `Sealing.no_lift` and `Sealing.theoremD`. [Sealing/Gap.lean](Sealing/Gap.lean) gives the discontinuity proof. [Sealing/Exact.lean](Sealing/Exact.lean) and [Sealing/Terms.lean](Sealing/Terms.lean) compute the omitted interval and construct the term map. [Audit.lean](Audit.lean) reports axiom dependencies.

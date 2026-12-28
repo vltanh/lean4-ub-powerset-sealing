@@ -1,4 +1,4 @@
-import Std
+import Sealing.Enumeration
 
 /-! Branch calculation for K.1 and O.3. The universes of finite nodes
 may differ. All old functions on a level can be transported separately,
@@ -50,16 +50,101 @@ theorem Chain.incompatible {c : Chain X} {lt : O → O → Prop} {r : Nat → X 
     intro n he
     exact ih _ (he ▸ drop n) (n+1) rfl
 
+namespace Chain
+variable (c : Chain X) (A : Nat → X → Prop)
+
+/-- Pull the earlier requirements back to each level. -/
+def closedAt : Nat → X → Prop
+  | 0 => A 0
+  | n+1 => fun x => A (n+1) x ∧ closedAt n (c.pred n x)
+
+theorem large_closed (h : ∀ n, c.large n (A n)) (n) :
+    c.large n (c.closedAt A n) := by
+  induction n with
+  | zero => exact h 0
+  | succ n ih => exact c.inter _ _ _ (h (n+1)) (c.pull n _ ih)
+
+def step (q p : Nat × X) : Prop :=
+  q.1 = p.1+1 ∧ c.closedAt A q.1 q.2 ∧ c.pred p.1 q.2 = p.2
+
+private theorem successor {n x} (h : ¬ Acc (c.step A) (n,x)) :
+    ∃ y, c.closedAt A (n+1) y ∧ c.pred n y = x ∧ ¬ Acc (c.step A) (n+1,y) := by
+  apply Classical.byContradiction
+  intro bad
+  apply h
+  refine Acc.intro _ ?_
+  rintro ⟨m,y⟩ ⟨e,ok,pr⟩
+  change m = n+1 at e
+  subst m
+  exact Classical.byContradiction (fun a => bad ⟨y,ok,pr,a⟩)
+
+private theorem valid {n x} (h : ¬ Acc (c.step A) (n,x)) : c.closedAt A n x := by
+  obtain ⟨y,ok,e,_⟩ := c.successor A h
+  rw [← e]
+  exact ok.2
+
+private theorem root {n x} (h : ¬ Acc (c.step A) (n,x)) :
+    ∃ y, ¬ Acc (c.step A) (0,y) := by
+  induction n generalizing x with
+  | zero => exact ⟨x,h⟩
+  | succ n ih =>
+    exact ih (x := c.pred n x) (fun a => h (a.inv ⟨rfl,c.valid A h,rfl⟩))
+
+theorem thread_wf (bad : ¬ ∃ t : Nat → X,
+    (∀ n, c.pred n (t (n+1)) = t n) ∧ ∀ n, A n (t n)) :
+    WellFounded (c.step A) := by
+  classical
+  refine WellFounded.intro ?_
+  rintro ⟨n,x⟩
+  apply Classical.byContradiction
+  intro h
+  obtain ⟨z,hz⟩ := c.root A h
+  let Live := fun m => {v : X // ¬ Acc (c.step A) (m,v)}
+  have move (m) (v : Live m) : ∃ y : Live (m+1), c.pred m y.val = v.val := by
+    obtain ⟨y,_,e,hy⟩ := c.successor A v.property
+    exact ⟨⟨y,hy⟩,e⟩
+  let t (m) : Live m := Nat.rec (motive := Live) ⟨z,hz⟩
+    (fun i v => Classical.choose (move i v)) m
+  refine bad ⟨fun m => (t m).val, fun m => Classical.choose_spec (move m (t m)), ?_⟩
+  intro m
+  have ok := c.valid A (t m).property
+  cases m with
+  | zero => exact ok
+  | succ m => exact ok.1
+
+theorem failure [LT O] [OrdinalOrder O] (large : ∀ f : O → Nat × X, ¬ Function.Injective f)
+    (bad : ¬ c.good) : ∃ r : Nat → X → O, c.falls (· < ·) r := by
+  obtain ⟨B,h⟩ := Classical.not_forall.mp bad
+  obtain ⟨hb,hno⟩ := Classical.not_imp.mp h
+  obtain ⟨rank,drop⟩ := ordinal_rank (c.thread_wf B hno) large
+  refine ⟨fun n x => rank (n,x), ?_⟩
+  intro n
+  exact c.mono _ _ _ (c.large_closed B hb (n+1))
+    (fun x hx => drop (n,c.pred n x) (n+1,x) ⟨rfl,hx,rfl⟩)
+
+end Chain
+
 /-- Small forcing: for every node a condition in the generic
 decides a value. For each fixed condition its partial function,
 extended by a default, belongs to the ground. -/
 structure Decisions (c : Chain X) (old : Nat → (X → O) → Prop) where
   Condition : Type u
-  concentrate : ∀ n (f : X → Condition), ∃ p, c.large n (fun x => f x = p)
+  proper : ∀ n, ¬ c.large n (fun _ => False)
+  ultra : ∀ n A, ¬ c.large n A → c.large n (fun x => ¬ A x)
+  complete : ∀ n (A : Condition → X → Prop), (∀ p, c.large n (A p)) →
+    c.large n (fun x => ∀ p, A p x)
   decide : ∀ n (r : X → O), ∃ (which : X → Condition) (read : Condition → X → O),
     (∀ p, old n (read p)) ∧ ∀ x, read (which x) x = r x
 
 variable {c : Chain X} {d : Chain Y} {old : Nat → (X → O) → Prop}
+
+theorem Decisions.concentrate (D : Decisions c old) (n) (q : X → D.Condition) :
+    ∃ p, c.large n (fun x => q x = p) := by
+  apply Classical.byContradiction
+  intro bad
+  have h := D.complete n (fun p x => q x ≠ p)
+    (fun p => D.ultra n _ (fun u => bad ⟨p,u⟩))
+  exact D.proper n (c.mono _ _ _ h (fun x hx => hx (q x) rfl))
 
 theorem Decisions.approx (D : Decisions c old) (n) (r : X → O) :
     ∃ s, old n s ∧ c.large n (fun x => s x = r x) := by
@@ -82,7 +167,7 @@ theorem Decisions.approx_falls (D : Decisions c old) (lt : O → O → Prop)
   change lt (s (n+1) x) (s n (c.pred n x))
   rwa [h1,h2]
 
-/-- Rank extraction from a failed thread test, cofinality on
+/-- An ordinal bound larger than the nodes, cofinality on
 measure-one sets, and transfer of individual ground inequalities.
 O and P can be bounded ordinal segments in a metatheory. -/
 structure ChainCopy (c : Chain X) (d : Chain Y) where
@@ -94,7 +179,8 @@ structure ChainCopy (c : Chain X) (d : Chain Y) where
   embed : Nat → X → Y
   commutes : ∀ n x, d.pred n (embed (n+1) x) = embed n (c.pred n x)
   shrink : ∀ n A, d.large n A → c.large n (fun x => A (embed n x))
-  failure : ¬ c.good → ∃ r, c.falls lt r
+  order : @OrdinalOrder O ⟨lt⟩
+  bound : ∀ f : O → Nat × X, ¬ Function.Injective f
   oldFn : Nat → (X → O) → Prop
   decisions : Decisions c oldFn
   image : Nat → (X → O) → Y → P
@@ -110,7 +196,9 @@ theorem ChainCopy.correct (p : ChainCopy c d) : c.good ↔ d.good := by
   · intro h
     apply Classical.byContradiction
     intro bad
-    obtain ⟨r,hr⟩ := p.failure bad
+    letI : LT p.O := ⟨p.lt⟩
+    letI : OrdinalOrder p.O := p.order
+    obtain ⟨r,hr⟩ := c.failure p.bound bad
     obtain ⟨s,hs,fall⟩ := p.decisions.approx_falls _ r hr
     have down : d.falls p.rel (fun n => p.image n (s n)) :=
       fun n => p.elementary n _ _ (hs (n+1)) (hs n) (fall n)

@@ -2,35 +2,44 @@
 
 [FullSealing.pdf](paper/FullSealing.pdf) · [FullSealing.tex](paper/FullSealing.tex)
 
-This 35-page research preprint combines the tower construction and the lift classification in one paper. Theorem C is the compatible weak lifts theorem of the former supplement. The earlier tower results are now Theorems E–H.
+This 47-page research preprint studies [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). Full Sealing requires a lift on every pair of successive generic extensions. Clause (3) specifies the entire ordinary embedding to be extended.
 
-The problem is [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). It asks for lifts on every pair of consecutive generic extensions. The answer depends on the ordinary embedding to be extended.
+**Status.** Theorem I gives a proposed affirmative answer when the ordinary witnesses can be chosen. The question of extending all the independently constructed iteration maps with their prescribed ordinal values remains open. The paper was developed with substantial AI assistance and has not undergone independent expert review or Lean verification.
 
-| Prescription | What the paper proves |
+## What changes with the choice of embedding?
+
+| Prescription | Result in the paper |
 | --- | --- |
-| A choice of ordinary map acting by canonical interpretations and increasing on indiscernibles | A relative positive result for the alternative model, assuming a proper class of supercompact cardinals and the specified [Berkeley tower results](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf). |
-| Matching the external indices of all ordinary indiscernibles | A negative result even for weak pairs. Collapsing the old first uncountable ordinal forces a disagreement. |
-| Coherent ordinary maps with prescribed coherent family actions on every pair | Weak lifts with those actions imply unique coherent full lifts. |
-| A particular completion of the iterations in §10.3 of Müller–Sargsyan | Open. The displayed lifts compose along a single chain and have set-sized domains. They do not by themselves specify a coherent system on all ordinals and families. |
+| Choose ordinary witnesses acting by canonical interpretation and increasing on generating indiscernibles | Theorem I proposes coherent lifts from one supercompact and a proper class of Woodin cardinals. These hypotheses cover the ground of Theorem 1.19 and its preliminary collapse. |
+| Match the external indices of every ordinary indiscernible | Theorem D rules out lifting even on weak pairs. |
+| Prescribe coherent ordinary and family actions on all pairs | Theorem C proves that compatible weak lifts give unique coherent full lifts. |
+| Keep the corrected iteration on one commuting diagram | Theorem 17.4 gives completions preserving all specified ordinal values in the comparison universe under the endpoint and copy hypotheses. |
+| Use the same rule for independently chosen iterations | Two issues remain for the two countable blocks. The specified graph must belong to the target universe, and different comparisons must agree on overlaps and compose. |
 
-## Where to check the proofs
+## The two arguments
+
+**Existence.** Sections 8–14 give the earlier proof under the stronger hypotheses of Theorems E–H, including results attributed to the [Berkeley manuscript](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf). Sections 15–16 and Appendix A give the one-supercompact argument. It uses [Poveda's Theorem 3.4](https://arxiv.org/abs/2612.36019), [Larson's collapse comparison](https://paulblarson.github.io/toronto_tower.pdf) and the ordinal argument given in the appendix. Section 16 compares trees on the same measure labels to prove that the family action is independent of the closed ultrapower. Coherent ordinal actions need not be unique.
+
+**Footnote 58.** Section 6 identifies an obstruction to enumerating the literal old sets under the capture hypotheses. Using their canonical interpretations removes that obstruction. Proposition 17.1 verifies the image of each old universally Baire set from shared capture data. Proposition 17.2 gives agreement on families for sets continuously reducible to those images.
+
+Theorem 17.5 proves descent when the auxiliary forcing adds no countable ordinal sequences. For the collapse on p. 59 it gives a lift approximated on each finite set by possible iteration values. A single generic realizing all those values is not supplied. Theorem 17.6 separates the prescribed iteration from both coherent choices in Theorem I and from the analogous choices at every fixed countable stage of the diagram construction, subject to the stated copy hypotheses. This does not refute the published weak theorem.
+
+## Proof guide
 
 | Topic | Location |
 | --- | --- |
-| Interpretation of footnote 49 and statements of Theorems A–H | §1 |
-| Ordinary sharp, first disagreement, and nonuniqueness on bounded data | §2, Theorem D |
-| Preservation of indiscernibles, classification, and a nonliftable map passing bounded tests | §§3–4, Theorem A, Proposition 4.2 |
-| Single-level test and proof of compatible weak lifting | §5, Theorems B and C |
-| Exact range and descent test, product forcing, and weak family values alone | Proposition 5.1, Corollary 5.2, Theorem 5.3 |
-| Auxiliary iteration maps and the literal enumeration in footnote 58 | §6, especially Lemmas 6.2–6.3 and Theorem 6.4 |
-| How to test compatibility using ordered definitions | §7, Theorem 7.3 |
-| An ordinary map specified before the family lift | §§8–9, Theorem E |
-| Uniform collapse values, the full family range identity, and composition | §§10–13, Theorems F and G |
-| Two different coherent systems with identical family actions | §14, Theorem H |
-
-Theorem 6.4 tests the literal old pointclass as the first block of the later enumeration. Under the stated capture and comparison hypotheses, the old set of all reals has a well-order rank that falls in a forbidden interval. Enumerating canonical interpretations avoids that contradiction. This argument does not disprove Theorem 1.19 or settle the corrected iteration reading of Question 1.20.
-
-The paper was developed with AI assistance. It has not undergone independent expert review or Lean verification.
+| Interpretation of footnote 49 and statements of Theorems A–I | §1 |
+| Ordinary diagram, first disagreement and nonuniqueness from bounded data | §2, Theorem D |
+| Classification of lifts and a nonliftable map passing bounded tests | §§3–4, Theorem A |
+| Single-level test, compatible weak lifting, descent by product forcing | §5, Theorems B and C |
+| Auxiliary iteration maps and the literal enumeration | §6 |
+| Compatibility using ordered definitions | §7 |
+| Ordinary map specified before the family lift | §§8–9, Theorem E |
+| Uniform collapse values, the family range identity and composition | §§10–13, Theorems F and G |
+| Two coherent systems with identical family actions | §14, Theorem H |
+| Local comparison, independence and the ordinal calculation | §§15–16 and Appendix A, Theorem I |
+| Corrected enumeration, copies, completion, descent and separation | §17 |
+| Scope of the conclusions | §18 |
 
 ## Build
 

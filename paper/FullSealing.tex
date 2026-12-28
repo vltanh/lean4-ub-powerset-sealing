@@ -51,24 +51,21 @@
 \raggedbottom
 \begin{document}
 \begin{abstract}
-We give a proposed proof of the existential version of
-M\"uller--Sargsyan Question 1.20 from a supercompact cardinal and a
-proper class of Woodin cardinals. For every successive pair of
-set-generic extensions the ordinary Sealing embedding can be chosen
-to lift to the definable powerset of the universally Baire sets.
-The choices can be made coherent. We move a finite diagram into
-a closed ultrapower and prove independence of the family action by
-comparing trees on a common alphabet of measures. The argument
-uses Poveda's Tower Sealing theorem. We classify possible lifts and
-prove that matching the external indices of ordinary indiscernibles
-fails even on weak pairs. For the iteration construction with
-interpreted entries in footnote 58, we prove a completion theorem
-on common diagrams under explicit copy hypotheses. We separate
-these maps from the coherent systems obtained by retaining indices
-at any fixed countable stage of an iteration of diagrams. We prove
-descent when the auxiliary forcing adds no countable sequences.
-For the two countable blocks, descent and agreement across
-independently chosen comparisons remain open.
+We give a proposed affirmative answer to the existential reading
+of M\"uller--Sargsyan Question 1.20 from one supercompact and a
+proper class of Woodin cardinals. The lifts are coherent. We
+check the tower pointclass comparison directly and prove that
+the family action is independent of the closed ultrapower.
+Matching external indices of ordinary indiscernibles fails even
+for weak pairs. With the interpreted enumeration in footnote 58,
+we exhibit disagreement and failure of descent for the auxiliary
+graphs, including a splitting argument before lifting. For a
+fixed transition the restriction to the family hierarchy is
+independent of the collapse generics under the stated hypotheses.
+Different transitions agree on an explicitly constructed initial
+segment of the ordinary hierarchy. The argument leaves open
+whether all their family restrictions admit a common coherent
+completion.
 \end{abstract}
 \maketitle
 
@@ -400,6 +397,8 @@ Section~\ref{sec:chain} proves a completion theorem for the corrected
 iterations on a common diagram. Theorem~\ref{thm:separate}
 shows how to distinguish such an iteration from all the systems
 obtained by retaining indices at a fixed countable stage.
+Section~\ref{sec:graphs} compares the auxiliary graphs, their
+restrictions and the effects of changing the extenders.
 
 \titlepart{Antecedents}
 This preprint presents proofs for review. Theorems~\ref{main:ord}--\ref{main:two} use
@@ -2820,7 +2819,7 @@ For the ordinal assertion see Appendix~\ref{app:ordinal}.
 Here $F=P[G]$, $M$ is the tower ultrapower and $U=P[H]$ for
 the collapse below $\lambda$. By tower closure, $M$ and $F$ have
 the same countable ordinal sequences. Poveda's tower theorem gives
-$\Gamma^M=\Gamma^F$. For stationary correctness one can use either
+$\Gamma^M=\Gamma^F$, also checked in Lemma~\ref{lem:directtower}. For stationary correctness one can use either
 the appendix or \cite[Theorem 2.1]{Pov}. With the stationary family
 and its support as parameters, the assertion that each sequence
 of finitary functions admits a closed member of the family is
@@ -2871,6 +2870,62 @@ thread. Upwards use complementing trees through the two-step forcing
 and the fact that there are no new reals. This argument applied on
 both sides of $T$ gives $\Gamma^F=\Gamma^U$. Finally the proof with
 branches and homogeneity in Lemma~\ref{lem:D} applies unchanged.
+\end{proof}
+
+\subsection{Checking the pointclass input directly}
+Here is a second verification of the part of Poveda's theorem used
+in Lemma~\ref{lem:oneord}. It is included to make clear the amount
+of correctness needed between the two universes. This verification
+uses the genericity argument in Appendix~\ref{app:ordinal} and the
+new-sequence argument of Woodin and Steel. It does not require a
+comparison between two different iteration constructions.
+
+\begin{lem}\label{lem:directtower}
+For the countable tower in the local ground $P$, with $j:P\to M$
+and $F=P[G]$, one has $j(\Gamma^P)=\Gamma^F$.
+\end{lem}
+\begin{proof}
+We first record a bounded consequence of Lemma~\ref{povgeneric}.
+Given any set $x\in F$, there is an intermediate transitive class
+\[
+                  M\subseteq M[H_*]\subseteq F
+\]
+containing $x$, where $H_*$ is generic for a countably closed
+forcing of $M$. Indeed take the parameter $\lambda$ of that appendix
+large enough for a name for $x$ and for the tower. The generators of
+$H_*$ are in $F$ and their union recovers the ground rank segment
+and the map on it. For a tower condition $a$ on support $Z$, membership
+in $G$ is the seed test $j\im Z\in j(a)$. Thus $G$ itself and the
+evaluation of the name are available. In particular one may take
+$x$ to be a set of names or a power set computed in $F$.
+
+Let $A\in\Gamma^M$ and fix a poset $Q\in F$. Choose $x$ to include
+$Q$ and the set of all nice $Q$-names for reals in $F$. The intermediate
+model still sees $A$ as universally Baire. This follows by using
+complementing trees in $M$ for the two-step forcing with second
+factor a name for the desired forcing, since the first step adds
+no reals \cite[Lemma 3.3]{Pov}. Its trees for $Q$ work in $F$.
+Indeed an $F$-generic filter is generic over the intermediate model
+and the shared names account for all reals in the extension.
+Existence of a branch in either section at each such real is absolute
+by the ordinal rank of a well-founded tree. This proves
+$\Gamma^M\subseteq\Gamma^F$. The intermediate model can depend on $Q$.
+
+Conversely, take $A\in\Gamma^F$ and any ordinal bound. Use a
+homogeneity system of regular completeness $\rho$ above this bound,
+the continuum of $F$ and the tower size, on finite powers of an
+ordinal. By \cite[Proposition 4.4]{Steel} the measures are generated
+by ground measures $m_s$. Their pointwise images $j(m_s)$ form a
+system in $M$ by countable closure in $F$, of completeness at least
+$j(\rho)$ there. The first equality in \eqref{eq:code} identifies
+its value with $A$. That equality uses only the support size of
+tower representatives, the decision argument and countable closure,
+as detailed in Lemma~\ref{lem:code}. In particular this use does not
+invoke the equality of pointclasses being proved. Since all the
+reals agree, the real set so obtained belongs to $M$. Increasing
+the original bound gives arbitrarily high completeness in $M$ for
+this same set. The homogeneity characterization gives $A\in\Gamma^M$.
+Now apply elementarity to the definition of the pointclass.
 \end{proof}
 
 \subsection{Moving a finite diagram into a closed ultrapower}
@@ -3157,6 +3212,61 @@ higher is available for each pair, and composes by the same
 independence on the base. The computation \eqref{eq:twolifts}
 distinguishes the two systems.
 \end{proof}
+
+\subsection{A direct check of the common-label comparison}
+For clarity, we give the set-level test for the independence step.
+This also checks how much uniformity in the choices of ultrapowers
+is needed.
+
+\begin{prop}\label{prop:intrinsic}
+In the setting of Theorem~\ref{main:one}, fix presentations of
+$E\subseteq W$ over $V$. For each $Y\in\A^E$ and all sufficiently
+large regular ground $\rho$ and sufficiently large supports $Z$
+(depending on $\rho$), there are two trees in $E$ on the ground
+measure alphabet of Section~\ref{sec:independent} with opposite
+signs, disjoint and covering in $E$ and $W$. They have the following
+properties.
+\begin{enumerate}
+\item In $E$ the positive sign is exactly $S_z^E\in Y$.
+\item For every pair of trees on this alphabet with the same coverage,
+disjointness and old sign, the positive sign in $W$ depends only
+on $S_z^W$. The family of positive values is the family action of
+Theorem~\ref{main:one} on $Y$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Fix one closed ultrapower as in Section~\ref{sec:independent}.
+Take $\rho$ above its index size and the sizes of the forcing
+presentations, and increase $Z$ as there. Pull back the trees
+constructed in the inner source extension. To check that the
+entire input test is transported, first take an arbitrary sequence
+of labels in $W$. Its substituted sequence is in the inner target
+extension, by closure there. Generation of the image measure in
+two steps gives the same measure as generation in one step. In
+particular the pullback defined in $E$ uses precisely the input
+alphabet of the inner trees after the second forcing. Each test on
+a finite input and witness is literal membership in the original
+tree. A putative extra witness in $W$ would contradict a rank in
+the inner extension. The same checks apply in $E$. Thus
+Lemma~\ref{lem:closed} and \eqref{eq:saturation} give respectively
+the old sign and the asserted target sign for this particular
+pair of trees.
+
+Now take any other such pair. In $E$ form the two products
+synchronizing the input and keeping opposite signs. Both trees
+have ordinal ranks. The ranks still work in $W$, where both pairs
+cover, so their signs coincide there on every sequence. Since the
+chosen alphabet represents every member of $\Gamma^W$, the set of
+positive values is determined. This also shows that no assumption
+of a comparison map between the two closed ultrapowers is implicit
+in the proof.
+\end{proof}
+
+In particular, to identify an independently given family action
+with this one by tree arguments, one must check coverage and the
+target sign on \emph{new} inputs. Agreement on the codes of $E$
+alone gives the disjoint products but does not show that the other
+action is represented by the proposed trees in $W$.
 
 \section{Completing the corrected comparison on a chain}\label{sec:chain}
 Return to the iteration in Section~\ref{sec:iteration}. We now use
@@ -3564,6 +3674,501 @@ the one used to complete a chain. The fixed-height prescription
 \eqref{eq:ord} is also distinct from a requirement of index matching
 at a specified stage.
 
+\section{Which graphs are independent of the construction?}\label{sec:graphs}
+We use the two countable blocks of Section~\ref{sec:iteration} with
+the interpreted prefix. There are three maps to distinguish:
+\[
+ j:M\to N,\qquad
+ v_G=j^+:M[G_\nu]\to N[G],\qquad
+ u_G=v_G\res L_{\theta_M}(\A^E).
+\]
+The middle arrow sends the initial generic to the full generic.
+Only the last arrow is a restriction to the family hierarchy.
+Even its domain is a set. We shall also consider a full class
+completion of that last arrow as in Theorem~\ref{thm:chain}.
+A graph on a set descends if it belongs to $W$.
+
+\subsection{Changing the collapse generic}
+We first prove a comparison that does not require lifting a
+realization into its ground. For a transitive set model $T$ of
+ZFC and an inaccessible $\zeta$ of $T$, use
+$T_i=T[H_i]$, $i=0,1$, for two $\Col(\omega,{<}\zeta)^T$
+extensions considered in a common outer universe. The generics
+need not be mutually generic.
+
+\begin{lem}[Equal reals over one collapse ground]\label{lem:sharedground}
+Suppose $\R^{T_0}=\R^{T_1}$ and the ground and its collapse
+extensions satisfy the homogeneity characterization with
+arbitrarily high completeness. Assume ordinary Sealing in the
+two extensions for the list assertion. Then
+\[
+       \Gamma^{T_0}=\Gamma^{T_1},\qquad
+       \ell^{T_0}=\ell^{T_1},\qquad
+       \A^{T_0}=\A^{T_1}.
+\]
+These are internal calculations with the same ordinal height.
+\end{lem}
+\begin{proof}
+Every bounded initial generic $h=H_0\res\rho$ for $\rho<\zeta$
+belongs to $T_1$, since it is hereditarily countable in $T_0$.
+By absorption both extensions are full collapse extensions of
+$T[h]$. For the second one, a nice name for $h$ in $T_1$ uses
+a bounded initial subcollapse, by regularity and the chain
+condition in $T$. Apply the intermediate model theorem there
+and absorb the small quotient in the tail as in
+Lemma~\ref{lem:absorb}. This argument works for set models.
+
+Any $B\in\Gamma^{T_0}$ has a definition in $T_0$ from ground
+parameters and one such $h$. Indeed use a system of completeness
+above $\zeta$ on an ordinal alphabet. Each measure is generated
+by a member of $T$ by \cite[Proposition 4.4]{Steel}. The countable
+sequence of ground labels is in a bounded subcollapse, by a ground
+well-order of the alphabet and the chain condition. Use the
+definition evaluating the generated measures. Denote its two
+evaluations by $B_i$. Homogeneity over $T[h]$ gives
+$B_1\in\Gamma^{T_1}$. To see $B_0=B_1$, fix a common real $x$
+and lengthen the bounded initial part of $H_0$ to include $x$ in
+the intermediate extension. This longer initial generic is also
+in $T_1$. Now $x\in B_i$ is decided by homogeneity over the
+larger intermediate ground. This proves equality, and switching
+sides gives equality of pointclasses.
+
+Use such definitions for a tuple $b$ and a test set $C$ in the
+common pointclass. A single bounded initial part of $H_0$ suffices.
+Over this intermediate ground the assertions that a given ordinal
+is in the list domain and that $C$ belongs to the family at that
+index are sentences with fixed parameters. The list is defined by
+the forcing relation for the further defining collapse, as in
+Lemma~\ref{lem:listbase}. Homogeneity therefore gives the very same
+answers. The pointclass and ordinal height agree, so the lists agree
+as sets. Taking their ranges gives the last equality.
+\end{proof}
+
+\begin{thm}[Independence of the generic for the restriction]\label{thm:generic}
+Fix the pre-collapse transition $j:M\to N$. Suppose two compatible
+choices of generics give the same respective reals and the endpoint
+identifications, with the hypotheses of Lemma~\ref{lem:sharedground}
+at each end. If both lifts act by canonical interpretation on the
+old pointclass, then $u_{G_0}=u_{G_1}$. The initial generics may
+also differ. The completions of Theorem~\ref{thm:chain}, when
+defined, agree.
+\end{thm}
+\begin{proof}
+Write $Y=\ell_b(\xi)$ in the first source using its internal list.
+The same presentation works in the second source. By elementarity
+the two target values are the respective internal list entries
+at $j(\xi)$ for $b^W$. These lists agree by the lemma. Thus every
+family value agrees, without identifying either internal list with
+the external one. The ordinal actions are $j$ on both sides.
+The finite construction descriptions over the transitive base now
+give equality on the entire level. The two heights are unchanged,
+so the completion rules also agree.
+\end{proof}
+
+\begin{cor}\label{cor:descj}
+With these hypotheses, if $M,N,j$ belong to $W$ and a forcing
+extension of $W$ realizes such a lift, then $u_G\in W$.
+\end{cor}
+\begin{proof}
+Fix a condition forcing the data of the comparison, with the bases,
+reals and interpretation function specified as ground sets. Work in
+the product of two copies below this condition. Theorem~\ref{thm:generic}
+gives equal restrictions in the two coordinates. No stronger
+conditions can force opposite membership decisions about a ground
+pair, since one could put them in the two coordinates. The forcing
+relation in $W$ therefore defines the restriction.
+\end{proof}
+
+The hypothesis about ordinary Sealing for the list argument is
+available, for instance, in the collapse extensions of rocks that
+internally have a supercompact and a proper class of Woodins before
+the collapse, by the ordinary argument of Section~\ref{sec:one}.
+For the application to a change of tail alone with a fixed first
+generic the ordinary action can also be checked directly. For an
+old $B$ use a bounded initial generic of the source giving its
+ground-label definition from the preceding proof. The lift fixes
+this initial generic by its size and takes the ground parameters
+by $j$. Both target definitions therefore have the same parameters.
+The common-real argument of the lemma identifies their values.
+
+\begin{thm}[Failure of descent for the whole lift]\label{thm:rawfailure}
+Suppose a comparison as above exists in $W[k]$ as on p.~59 of
+\cite{MS}, with the usual compatible initial segments. Keeping the
+iteration and $G_\nu$ fixed, one can obtain two lifts disagreeing
+on their common domain, at least one of whose full graphs does not
+belong to $W$. The two restrictions to the family hierarchy agree
+under the hypotheses of Theorem~\ref{thm:generic}. No assumption
+on the continuum of $W$ is needed.
+\end{thm}
+\begin{proof}
+In $W[k]$ choose a strictly increasing sequence
+$\langle\delta_n:n<\omega\rangle$ cofinal in $\mu$ above $\nu$.
+Use the finite-function presentation of the collapse with values at
+$(\alpha,m)$ below $\alpha$. In the union of $G$ change the value
+at each $(\delta_n,0)$ by a permutation of $\delta_n$ moving that
+value, leaving all other coordinates unchanged. Let $G'$ be the
+filter of finite restrictions. Every bounded part of this change
+is a finite coordinate automorphism in $N$, since the finitely
+many ordinals specifying the transpositions are in $N$. Thus the
+two bounded extensions at every cutoff agree. Every maximal
+antichain in $N$ is bounded by the $\mu$-chain condition and
+regularity there. Consequently $G'$ is generic over $N$. The same
+bounded argument applies at each proper later stage of the
+iteration. The lift exists since the initial generic is unchanged.
+
+Every real occurs at a bounded stage, so the reals still agree.
+Lemma~\ref{lem:sharedground} preserves the endpoint identifications.
+The preceding observation preserves the ordinary action.
+But the canonical name for the generic gives
+\[
+                  v_G(G_\nu)=G,\qquad v_{G'}(G_\nu)=G'.
+\]
+If both graphs belonged to $W$, both generics would belong to
+$W$. The set of first coordinates at which their unions differ
+would then be in $W$. It has order type $\omega$ and supremum
+$\mu$, two absolute facts about a set of ordinals. This contradicts
+$\mu=\omega_1^W$. The assertion about the restrictions follows from
+Theorem~\ref{thm:generic}.
+\end{proof}
+
+\begin{prop}[A size obstruction]\label{prop:size}
+If $M[G_\nu]$ is countable in $W$ and the full lift belongs to $W$,
+then $W$ satisfies CH and $|\Gamma^W|=|\A^W|=\mu$ in $W$.
+\end{prop}
+\begin{proof}
+Each element of $N$ is an evaluation $j(f)(a)$ at a finite tuple
+of ordinals below $\mu$, with $f\in M$. This follows inductively
+by substituting earlier representations into the next extender
+ultrapower representation, using that all earlier support entries
+are below the next critical point. At the limit every element has
+a finite-stage representative. In particular every name in $N$
+has such a description. If the full graph is in $W$, we have
+$j=v_G\res M$ and $G=v_G(G_\nu)$ in $W$ (the first rock is in
+$W$). The evaluations and then all interpretations of names can
+be collected in $W$ with at most $\mu$ choices. Hence
+$|N[G]|\leq\mu$ there. By the endpoint identifications this bounds
+the reals, the pointclass and the family set, and singletons give
+the reverse bounds.
+\end{proof}
+
+\subsection{Varying the sealing extenders}
+The last obstruction could be attributed to the choice of a
+generic. We next vary the transition before lifting. We use
+the one-step construction of \cite[Theorem 5.21 and Definitions
+5.22, 6.1]{MS}, in which the intermediate rock is obtained first
+and the sealing extender is then chosen as in their Lemma 5.15.
+The freedom needed is to use any nice well-foundedness-preserving
+extender in that lemma, subject to its length requirement. We are
+not analyzing a procedure with a further fixed tie-breaking rule.
+
+\begin{lem}[Two permissible successors]\label{lem:split}
+Let $a$ be a stage with distinguished supercompact $\tau$ and
+$L:\tau\to V_\tau$ a Laver function in $M_a$. In the one-step
+construction at $a$, keep the next set to capture, the earlier
+captures and the intermediate rock $b$ fixed. Suppose the comparison
+$d:M_a\to M_b$ is elementary and fixes the critical power set
+pointwise with $\tau=\kappa_b$, as in the proof of Theorem 5.21.
+Let
+\[
+                  A=\{\gamma<\tau:L(\gamma)=1\}.
+\]
+There are permitted choices of the sealing extender giving
+transitions $w_0,w_1$ with
+\[
+                \tau\notin w_0(A),\qquad \tau\in w_1(A).
+\]
+\end{lem}
+\begin{proof}
+Work first in $M_b$. There $d(L)$ is a Laver function for $\tau$,
+and $d(A)=A$. Write $\mathcal Y$ for the system to be preserved.
+Choose an inaccessible $\zeta$ above its rank plus $\omega$ and
+the required lower bounds on the length. By the Laver function
+theorem \cite[Theorem 1]{LaverDiamond}, for $\varepsilon=0,1$
+we can choose a supercompactness embedding $i$ with target closed
+at least through $\zeta$, $i(\tau)>\zeta$ and
+$i(d(L))(\tau)=\varepsilon$. Use the short $(\tau,\zeta)$-extender
+$F$ derived from $i$.
+
+Here we use the construction in the proof of \cite[Lemma 3.6]{MS},
+rather than just its existential conclusion. In that proof one takes
+a supercompactness embedding at a sufficiently high strong limit
+and factors the derived extender ultrapower into its target.
+The map on the measure labels obtained by restricting the embedding
+is available there by closure. It preserves the tests in the small
+extensions by the flip and the descent argument of
+\cite[Lemma 2.11]{MS}. The factor fixes the low system and sends its
+ultrapower image to $i(\mathcal Y)$, so existence of a preserving map
+reflects to the extender ultrapower. The proof uses no specified
+value of the embedding on $d(L)$ at $\tau$. The length may be
+chosen inaccessible, as required in \cite[Definition 5.1]{MS}.
+Indeed the factor fixes ordinals below $\zeta$, and the ultrapower
+contains $V_\zeta$ by the usual strong extender calculation:
+for each $\alpha<\zeta$ the elements of $V_\alpha$ are enumerated
+in the target by the image of a ground sequence of enumerations
+at stages below $\tau$, evaluated at $\alpha$, with indices below
+$\zeta$. Induction on rank gives pointwise agreement there.
+The strength does not pass $\zeta$: subsets of $\zeta$ in the
+ultrapower can be represented using functions into
+$\PP(\tau)$ and finite supports below $\zeta$, by first extending
+a subset to a subset of the image of $\tau$. There are at most
+$\zeta$ such representations. These size calculations are internal
+to $M_b$.
+
+Since the factor fixes $\tau$, the extender test at the one-point
+support $\tau$ gives
+\[
+               \tau\in\pi_F^{M_b}(A)
+                  \quad\Longleftrightarrow\quad \varepsilon=1 .
+\]
+The same test with $A$ in $M_a$ has the identical answer, using
+the shared critical power set. Apply \cite[Lemmas 5.15 and 5.16]{MS}
+for the successor and preservation of earlier captures. This gives
+the required two choices for the same task.
+\end{proof}
+
+\begin{thm}[Disagreement and non-descent before lifting]\label{thm:branchsplit}
+Fix a corrected first block in $W$, ending at $M$ with distinguished
+supercompact $\nu$. Suppose the hypotheses of the one-step
+construction just used hold at every finite continuation in $W$.
+In the collapse extension enumerating $\Gamma^W$ there are
+second blocks for the same enumeration such that the pre-collapse
+transitions disagree on a single $A\subseteq\nu$ of $M$. One can
+also obtain a second block with $j(A)\notin W$. Every compatible
+lift of this last transition has full graph outside $W$.
+\end{thm}
+\begin{proof}
+Choose $L$ in $M$ and $A$ as in Lemma~\ref{lem:split} for $\nu$.
+Use a fixed enumeration on the second block. At its first step the
+lemma gives the two alternatives for membership of $\nu$. Every
+later critical point is strictly greater than $\nu$, so this
+difference survives to the limit and through every lift.
+
+For the second assertion first collapse the size bound of $W$ as
+in \cite[p.~59]{MS}, obtaining an enumeration in $W[k_0]$. Work
+there to construct a binary tree of finite continuations. At node
+$s$ use the next task in the enumeration, the current image of $L$
+and its associated subset of the current distinguished cardinal
+$\tau_s$. The two successors are the ones just constructed. Every
+individual finite continuation belongs to $W$: the enumeration
+prefix is finite beyond the given first block and all successor
+choices can be made in $W$ by the one-step theorem. The whole tree
+is needed only in $W[k_0]$. In the hull presentation of
+\cite[Theorem 5.21]{MS} the successor range is generated by the
+preceding range and the realized finite extender supports. Indeed
+the ultrapower terms are evaluations on these supports. The new
+parameters are below the realization image of the distinguished
+cardinal and are bounded there by countability and regularity in
+$W$. Thus the same hull form is retained for the next application. One may fix choice functions in $W$
+on the set of possible stage data. On a branch $c$ the limiting
+map satisfies
+\[
+               \tau_{c\res n}\in j_c(A)
+                    \quad\Longleftrightarrow\quad c(n)=1.
+\]
+All tasks are met, and each proper initial segment is in $W$.
+The commuting realizations into the common well-founded target
+give the direct limit as in \cite[Definition 6.1]{MS}.
+
+Take $c$ Cohen generic over $W[k_0]$. If $j_c(A)$ belonged even to
+$W[k_0]$, the tree and this set would compute $c$ recursively there.
+The extra Cohen step is absorbed by the collapse: equivalently split
+the generic enumeration on an infinite alphabet into a collapse
+coordinate and a binary coordinate by a ground bijection of that
+alphabet with its product with $2$. Thus this is a single auxiliary
+collapse of the specified size. Since $A\in W$, a graph in $W$
+would have its value at $A$ in $W$. This proves the assertion.
+\end{proof}
+
+This argument uses the supercompactness of the distinguished
+cardinal \emph{inside the rocks}. For the initial collapse of an
+elementary substructure of $V_\chi$ in \cite[Section 10.3]{MS},
+supercompactness below $\chi$ holds there by the ground
+supercompactness and inaccessibility of $\chi$. The statement
+passes along the elementary iterations and to the intermediate
+rock. The application concerns the pre-collapse transitions.
+The assertions about their lifts require the usual compatible
+generics and endpoint identifications. No equality of internally
+and externally computed family lists is used to split the
+transitions.
+
+\begin{prop}[Why the splitting set does not settle the restriction]
+\label{prop:splitoutside}
+Suppose both lifts have the prescribed interpretation action and
+the indicated family bases, and $\PP(\R)\cap K^E=\Gamma^E$.
+For every $A_0\subseteq\nu$ in $K^E$ belonging to both
+source extensions, the two lifts agree on $A_0$ and its common
+image belongs to $W$. In particular the splitting set of
+Theorem~\ref{thm:branchsplit} is outside $K^E$.
+\end{prop}
+\begin{proof}
+Code $A_0$ by the set of reals coding well-orders of types in
+$A_0$. This code belongs to $\Gamma^E$. Its interpreted value
+determines the image of $A_0$ by testing a real code for each
+ordinal below $\mu$. Both endpoint extensions have the requisite
+reals, and order types are absolute. This works even for a new
+real and gives a set calculation in $W$. The source computation
+uses just $A_0$ and the common source reals.
+\end{proof}
+
+\subsection{A common ordinal segment for different iterations}
+We now compare the restrictions even when the extenders and
+initial rocks differ. We use only ordinary parameters in the
+following recursion, so there is no assumption about agreement
+on the images of individual families.
+
+In each underlying universe let $T_0=\Gamma$,
+$T_{\beta+1}=\langle T_\beta,q_{T_\beta}\rangle$, and let
+$T_\gamma=\langle T_\beta:\beta<\gamma\rangle$ at nonzero limits.
+Write $\eta$ for the local $\omega_1$, and set
+\[
+ F(\beta,\gamma)=i^{T_\beta}_\gamma,\qquad
+ \Delta=\min\{\xi>\eta:(\forall\beta,\gamma<\xi)\ F(\beta,\gamma)\leq\xi\}.
+\]
+The superscript on $\Delta$ below specifies the universe. We
+assume the diagrams exist uniformly as in Theorem~\ref{thm:separate}.
+Write $\lambda=|\Gamma|$. For $\beta<\lambda^+$ each base has
+size at most $\lambda$ by induction, since a diagram uses only
+finite tuples. By Lemma~\ref{lem:tail} we have $F(\beta,\gamma)<\lambda^+$ whenever $\gamma<\lambda^+$.
+Hence $\Delta<\lambda^+$: start at $\eta+1$, close by taking the
+supremum of the values at smaller arguments together with the
+current bound, and take the supremum after $\omega$ steps.
+
+\begin{lem}\label{lem:recursioncopy}
+Suppose the copy hypothesis of Lemma~\ref{lem:copy} holds for
+$\Gamma$, with a large copy of regular height above the external
+base size. Assume the recursion is available inside the endpoint
+and its copy, and externally. Then $\Delta$ computed in the
+endpoint is the external $\Delta$. All stages through this bound,
+their diagrams and their marker positions through the bound
+are correct.
+\end{lem}
+\begin{proof}
+Write $r:S\to C$ for the copy. It fixes the entire transitive
+base of $\Gamma$ pointwise. For any ordinal $\alpha$ below
+$(|\Gamma|^+)^S$ there is in $S$ a surjection from $\Gamma$
+onto $\alpha$ when $\alpha>0$. Its image under $r$ has the same
+domain pointwise and has range $r\im\alpha=r(\alpha)$. Thus $r$
+fixes every such ordinal. More generally it fixes pointwise the
+transitive closure of any object of hereditary size at most
+$|\Gamma|$ inside $S$, by using these surjections onto the
+transitive closure and then membership induction. Also $S$
+computes the correct $\omega_1$ by the common reals.
+
+Through the internal bound, all the bases and diagrams have this
+hereditary size in $S$. Their external sizes are at most the
+external base size by the same surjections. Apply
+Lemma~\ref{lem:copy} to each successive base to get the true
+diagram. At limits the entries and indices agree by induction.
+The indicated positions are absolute by Lemma~\ref{lem:tail}.
+The closure test and its minimality now agree through the internal
+answer, proving the assertion.
+\end{proof}
+
+\begin{thm}[Agreement and descent below $\Delta$]\label{thm:delta}
+Let two independently constructed corrected arrows for the same
+pair satisfy the endpoint conditions of Lemma~\ref{lem:recursioncopy}
+and act by interpretation on $\Gamma^E$. Suppose they are elementary
+between the endpoint extensions with the recomputed generators.
+Then their ordinal actions agree through $\Delta^E$, sending
+$\Delta^E$ to $\Delta^W$. Their common restriction to
+$L_{\Delta^E}(\Gamma^E)$ belongs to $W$. The computation of this
+restriction uses only the two true recursions and the ordinary
+base action. It applies also to one arrow computed only in a
+further extension.
+\end{thm}
+\begin{proof}
+Both maps fix ordinals below $\nu$ by real codes and send $\nu$
+to $\mu$. Suppose $\nu<\xi<\Delta^E$ and the images of all
+smaller ordinals have been computed. By minimality there are
+$\beta,\gamma<\xi$ with $\xi<F^E(\beta,\gamma)$. Use the
+lexicographically least such pair.
+The image of $T_\beta^E$ is $T_{v(\beta)}^W$ for either arrow $v$,
+by uniform definition and the copy lemma, since
+$v(\Delta^E)=\Delta^W$. The action on the transitive base of
+$T_\beta^E$ is already determined. At a successor one substitutes
+on syntax and the earlier base tuples, sending the entire diagram
+to the recomputed diagram. At a limit one sends the whole sequence
+to the target sequence and its individual entries using the
+previously computed ordinal images. This induction uses indices
+only up to $\beta$.
+
+Use the ordinal terms of $L(T_\beta^E)$ below marker $\gamma$.
+By Lemma~\ref{lem:tail} one representing $\xi$ can be taken with
+indices below $\gamma+\omega$. These indices are either below
+$\gamma$ or of the form $\gamma+n$ for $n<\omega$. Even if
+$\gamma+n\ge\xi$ the image is known: it is $v(\gamma)+n$.
+The transported term has its true position below marker
+$v(\gamma)$ in the target by the same tail calculation. More
+explicitly, the source has a set of predecessor terms ordered
+modulo equality by the diagram. The arrow transports this whole
+ordered quotient, including the definition of the position by
+order type. The target computation includes all its own predecessor
+terms, even ones outside the pointwise range. Thus the value of
+$v(\xi)$ is determined. In particular no
+truth predicate for the whole endpoint is needed. These are set
+computations in $W$, including when a term is selected by a
+well-order there. Independence of the term follows by comparison
+with the given arrow in the outer universe. This proves the
+induction. At $\Delta^E$ itself use its uniform definition.
+
+Finally use finite level descriptions over $\Gamma^E$ and
+ordinals below $\Delta^E$ to evaluate the map on the level in
+$W$. The constructions in the endpoint and outside agree.
+\end{proof}
+
+The starting segment here goes beyond the ordinary marker
+$i^{\Gamma^E}_\nu$. Indeed that marker is definable from
+$\Gamma^E,q_{\Gamma^E}$ and the first uncountable ordinal in
+$L(T_1^E)$, which has all reals. Every ordinal uniquely definable
+from this base is below its first generating marker, by
+indiscernibility and unboundedness. Thus $F^E(1,\nu)>F^E(0,\nu)$ and
+$\Delta^E\ge F^E(1,\nu)$.
+
+\begin{prop}[Cofinality at a first ordinal disagreement]\label{prop:cf}
+For short extender transitions as in Proposition~\ref{prop:size},
+if the ordinal actions first differ at $\alpha$ in their common
+domain, then $\alpha$ has cofinality $\nu$ in at least one of
+the pre-collapse source rocks. With the hypotheses of
+Theorem~\ref{thm:delta} we also have $\alpha>\Delta^E$.
+\end{prop}
+\begin{proof}
+A first difference cannot occur at a successor. At cofinality
+less than $\nu$ the map is continuous by applying it to a short
+cofinal sequence. At cofinality greater than $\nu$, represent
+any predecessor of $j(\alpha)$ by $j(f)(a)$ as in
+Proposition~\ref{prop:size}. Take $f$ ordinal-valued below
+$\alpha$, by truncation with a default, on a finite power of
+$\nu$. Its range is bounded in $\alpha$ inside the source.
+Hence the map is continuous also in this case. If both maps were
+continuous at the first difference, both values would be the
+supremum of the same earlier images. The last assertion follows
+from Theorem~\ref{thm:delta}.
+\end{proof}
+
+\begin{cor}\label{cor:listbelow}
+Assume additionally that the internal ordered lists at the
+respective endpoints agree with the external ones. On the set
+of families
+\[
+  \{\ell_b^E(\xi): b\in(\Gamma^E)^{<\omega},\
+          \xi\in\dom\ell_b^E,\ \xi\le\Delta^E\}
+\]
+the maps agree and their common graph belongs to $W$.
+The argument only requires correctness at the indicated entries
+and their images.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{thm:delta} to compute $v(\xi)$ in $W$ and
+return $\ell_{b^W}^W(v(\xi))$. This is the value of either
+arrow by internal elementarity, so it is independent of the
+presentation.
+\end{proof}
+
+The size estimate of Lemma~\ref{lem:listbase} is insufficient
+to remove the bound in this corollary. Both the list lengths
+and $\Delta^E$ are strictly below $(|\Gamma^E|^+)^E$, and a
+shared upper bound gives no inequality between them.
+
 \section{Conclusion}\label{sec:conclusion}
 \begin{enumerate}
 \item For an existential ordinary witness with the interpretation
@@ -3576,20 +4181,28 @@ of the comparison in Section~\ref{sec:independent}.
 weak lifting, by Theorem~\ref{main:negative}. Theorems~\ref{test},
 \ref{weak} and~\ref{cancel} address a given ordinary prescription.
 Theorem~\ref{thm:baseonly} treats weak base values alone.
-\item Theorem~\ref{thm:literal} concerns the literal reading of
-footnote 58 and does not refute the published weak theorem. With
-interpreted entries, Proposition~\ref{prop:prefix} verifies the
-ordinary set action from shared capture data.
-Theorem~\ref{thm:chain} continues all the indicated restrictions on
-one diagram, with their actual ordinal values. Theorem~\ref{thm:descent}
-proves descent in the absence of new countable sequences and
-finite agreement for the collapse used on p.~59. For the latter
-it remains to prove descent of the prescribed restrictions and
-agreement on overlaps for independent choices.
-Theorem~\ref{thm:separate} rules out agreement with the two
-index prescriptions of Theorem~\ref{main:one} under the indicated
-copy hypotheses. It leaves open whether a different coherent
-system can extend all the corrected arrows.
+\item The literal enumeration obstruction in
+Theorem~\ref{thm:literal} does not refute the published weak
+theorem. With interpreted entries, Proposition~\ref{prop:prefix}
+verifies the ordinary set action from shared capture data.
+Theorems~\ref{thm:rawfailure} and~\ref{thm:branchsplit} show
+that the whole auxiliary graphs need not agree or descend.
+The first result changes the tail generic. The second varies
+the sealing extenders at the one-step construction.
+\item For the restriction actually relevant to the lifting clause,
+Theorem~\ref{thm:generic} removes the choice of generic for a
+fixed transition. Theorem~\ref{thm:delta} gives a common descending
+restriction for different transitions on the ordinary hierarchy.
+Theorem~\ref{thm:chain} preserves all specified values on a
+single commuting diagram. Theorem~\ref{thm:descent} proves
+descent in the absence of new countable sequences and finite
+agreement for the collapse used on p.~59. Under the copy
+hypotheses Theorem~\ref{thm:separate} excludes the stated
+index prescriptions. For different transitions we have not proved
+agreement or descent of the entire prescribed family restrictions
+for the two countable blocks, nor produced a disagreement on those
+restrictions. This stronger demand should be distinguished from
+the existence of a choice of ordinary witnesses in the first item.
 \end{enumerate}
 
 \titlepart{Preparation}
@@ -3605,7 +4218,7 @@ Fix $\lambda>\delta$ large, $B=V_{\lambda+\omega}$, $B_n=V_{\lambda+n}$, and a n
 \begin{enumerate}
 \item For $s\in\mathcal P_\delta(B_n)$, put $d_s=\sup(s\cap\delta)$ when $s\cap\delta$ is a limit ordinal. Code functions from $s^m$ to $d_s+1$ by ordinals below a fixed cardinal $b(s,m)<\delta$, with bounds, coding and decoding as operations. Such bounds exist by inaccessibility.
 \item For every term $t(\vec z,\vec y)$ include the operation sending $(\vec z,s)$ to its table on $\vec y\in s^m$ with values outside $d_s$ replaced by $d_s$. This table belongs to $B$ by its bounded domain and range.
-\item For each term $t(\vec x,s_0,\dots,s_n)$ and $\beta<\delta$ include the operation returning the unique $\xi<\beta$, if any, such that
+\item For each term $t(\vec x,s_0,\dots,s_n)$ include one operation on $(\vec x,\beta)$, with $\beta<\delta$ a variable input, returning the unique $\xi<\beta$, if any, such that
 \[
   \{s\in\mathcal P_\delta(B_n):t(\vec x,s\cap B_0,\ldots,s\cap B_n)=\xi\}\in D_n.
 \]
@@ -3682,6 +4295,10 @@ Univ. Lecture Ser. \textbf{32}, Amer. Math. Soc., Providence, RI, 2004.
 \bibitem{Laver} R. Laver, \emph{Certain very large cardinals are not
 created in small forcing extensions}, Ann. Pure Appl. Logic
 \textbf{149} (2007), 1--6.
+
+\bibitem{LaverDiamond} J. D. Hamkins,
+\href{https://users.math.cas.cz/~jech/library/hamkins/LaverDiamond.pdf}{\emph{A class of strong diamond principles}},
+Theorem 1 (Laver).
 
 \bibitem{Martin} D. A. Martin, \emph{Determinacy of infinitely long games},
 \href{https://www.math.ucla.edu/~dam/booketc/D.A._Martin,_Determinacy_of_Infinitely_Long_Games.pdf}{September 2018 draft},

@@ -3,6 +3,7 @@ import Sealing.Fragments
 import Sealing.Projection
 import Sealing.TowerCut
 import Sealing.Subclub
+import Sealing.Support
 
 /-!
 Public statements for the negative result and imports of the positive proofs. The first uses

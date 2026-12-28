@@ -2,7 +2,7 @@
 
 [FullSealing.pdf](paper/FullSealing.pdf) · [FullSealing.tex](paper/FullSealing.tex) · [Müller and Sargsyan, Question 1.20](https://doi.org/10.1016/j.aim.2025.110357)
 
-**Theorem 1.1 gives a proposed affirmative solution to Question 1.20 under the order-preserving convention of footnote 49.** Assume one supercompact cardinal and a proper class of Woodin cardinals. The argument covers all successive set-generic extensions, including those of the model of Theorem 1.19. It removes the restriction on the later forcing in weak Sealing.
+**Theorem 1.1 gives a proposed affirmative solution to Question 1.20 under the order-preserving convention of footnote 49.** Assume one supercompact cardinal and a proper class of Woodin cardinals. The argument covers all successive set-generic extensions, including those of the model of Theorem 1.19. The later forcing can have arbitrary size.
 
 For $D=L(\Gamma,\mathbb R)$ and $K=L(\mathcal A)$, where $\mathcal A$ is the uB-powerset, the paper constructs coherent elementary embeddings
 
@@ -44,6 +44,8 @@ This research preprint was developed with substantial AI assistance and has not 
 
 | Lean declaration in `Sealing.Positive` | Checked deduction |
 | --- | --- |
+| [`question_from_support`](Sealing/Support.lean) | Derive the two hull equations and the full conditional conclusion using three elementary tests on ordinal terms, common points, marker comparisons and the model data. |
+| [`Vertex.supported` and `Vertex.hull`](Sealing/Support.lean) | Choose the least possible index successively to represent each ordinal in the cut. Identify the shift on ordinals with the increasing enumeration of the cut. |
 | [`question1_20`](Sealing/Question.lean) | Full graph equality for every auxiliary choice, ordinary elementarity, interpretation, increasing marker action, determinacy and both composition laws under the explicit inputs. |
 | [`Successive.range` and `HullComparison.factor`](Sealing/Normalization.lean) | Construct the ordinal rule from the cuts and derive the factorization on ordinals from the two one-universe hull tests, common marker computations and comparison data. |
 | [`System.unnormalized`](Sealing/Question.lean) | Pairwise lift of the ordinary rule before the target shift is removed. |

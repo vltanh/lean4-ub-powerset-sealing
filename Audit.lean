@@ -54,3 +54,11 @@ import Sealing
 #print axioms Sealing.Positive.Chain.thread_wf
 #print axioms Sealing.Positive.Chain.failure
 #print axioms Sealing.Positive.Decisions.concentrate
+
+#print axioms Sealing.Positive.Vertex.closed
+#print axioms Sealing.Positive.Vertex.supported
+#print axioms Sealing.Positive.Vertex.enumeration
+#print axioms Sealing.Positive.Vertex.range
+#print axioms Sealing.Positive.Vertex.shift_ord
+#print axioms Sealing.Positive.Vertex.hull
+#print axioms Sealing.Positive.question_from_support

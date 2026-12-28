@@ -5557,8 +5557,68 @@ target shift is constructed on term representatives and proved
 elementary. \texttt{HullComparison.factor} derives
 Lemma~\ref{lem:ordfactor} from the two individual hull tests
 \eqref{eq:hulltest}, the two common marker computations in
-Lemma~\ref{lem:unary}, and the comparison data above. The
-hulls and the common marker from the tower are inputs.
+Lemma~\ref{lem:unary}, and the comparison data above.
+
+\titlepart{Finite supports for the hull equations}
+Here is a direct proof of the hull test at either vertex $P$.
+Write $S=S_P$, $a=a_P$, $J=J_P$. For a term $t$ with fixed
+base parameters, let $F(p,b)$ mean that $t$ evaluated on the
+family markers with index tuple $p$ has ordinal value $b$.
+We take the graph to be empty at an incorrect arity. Define
+\[
+ T_n(p,b)\ \longleftrightarrow\
+ \exists r\in\Ord^n\ F(p^\frown r,b).
+\]
+For each small extension $R$ with ordinal action $L=J_R$,
+use the corresponding term with transported base parameters
+at $R$. The two graphs map to a common functional graph in
+the collapse. The three tests on either side are
+\[
+ \exists b\,F(p,b),\qquad T_n(p,b),\qquad
+ \exists x<z\ T_n(p^\frown\langle x\rangle,b).
+\]
+Each test agrees with its image, with all ordinal arguments
+mapped by the corresponding action. These are fixed formulas
+over the expanded models of Lemma~\ref{lem:unary}. The diagram
+defines the marker at an arbitrary index. On each side the tower
+transfers a test with its own ordinal arguments, and homogeneity
+gives its value in the common collapse. The range identity and
+the diagram comparison identify the base parameters there.
+
+Suppose $p$ has entries in $S$ and $F(p,b)$. For each $R$
+choose $q$ with $L(q)=J(p)$, using coordinatewise notation.
+The first test gives an ordinal value $c$ on $q$ at $R$.
+The test $T_0$ and functionality give $J(b)=L(c)$.
+Thus $b\in S$.
+
+Conversely let $b\in S$. By generation, some $t$ and $n$
+satisfy $T_n(\varnothing,b)$. Given $T_{m+1}(p,b)$ with $p$
+in $S^{<\omega}$, choose the least $x$ with
+$T_m(p^\frown\langle x\rangle,b)$. For each $R$ take $q,c$
+with $L(q)=J(p)$ and $L(c)=J(b)$. The second test supplies a
+completion of $q$ at $R$ with value $c$. Let $y$ be its least
+possible next entry. Both $J(x)$ and $L(y)$ admit completions
+in the common graph. The third test excludes a smaller next
+entry in each case. Thus $J(x)=L(y)$, so $x\in S$. Finite
+induction gives a representation of $b$ on indices in $S$.
+
+By Lemma~\ref{lem:S} common fixed cardinals supply an increasing
+sequence of length $\Ord$ in $S$. Enumerating by least available
+elements therefore gives $a$. By indiscernibility the shift on
+indices by $a$ is elementary. Its range consists of the values
+of terms supported on $S$. Since it reflects ordinalhood, the
+two preceding paragraphs identify the range of its ordinal
+action with $S$. The unique increasing enumeration of $S$ is
+$a$ itself. Injectivity gives \eqref{eq:hulltest}.
+
+In \texttt{Support.lean}, \texttt{Vertex.closed} and
+\texttt{Vertex.supported} prove the two inclusions, and
+\texttt{Vertex.hull} proves the equation. The theorem
+\texttt{question\_from\_support} applies this argument at both
+vertices to obtain the hypotheses of \texttt{question1\_20}.
+The input includes the elementary tests, the supply of common
+points and the common marker computations. Their realization
+by stationary towers is a set-theoretic argument.
 
 In \texttt{Question.lean}, the ordinary domain is a subtype.
 The additional syntax data say that ordinal order is a formula

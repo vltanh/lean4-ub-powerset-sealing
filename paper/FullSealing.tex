@@ -51,24 +51,21 @@
 \raggedbottom
 \begin{document}
 \begin{abstract}
-We give a proposed affirmative answer to the existential reading
-of M\"uller--Sargsyan Question 1.20 from one supercompact and a
-proper class of Woodin cardinals. The lifts are coherent. We
-check the tower pointclass comparison directly and prove that
-the family action is independent of the closed ultrapower.
-Matching external indices of ordinary indiscernibles fails even
-for weak pairs. With the interpreted enumeration in footnote 58,
-we exhibit disagreement and failure of descent for the auxiliary
-graphs, including a splitting argument before lifting. For a
-fixed transition the restriction to the family hierarchy is
-independent of the collapse generics under the stated hypotheses.
-Different transitions agree on an explicitly constructed initial
-segment of the ordinary hierarchy. We prove agreement on all
-target tests for families defined using countable sequences of
-tower images under explicit realization hypotheses. We also
-prove descent on each collection indexed by the pointclass in
-the family model. Coverage of all families by the comparison
-remains open.
+We study which ordinary Sealing maps lift to the definable
+powerset of the universally Baire sets. From one supercompact and
+a proper class of Woodin cardinals we propose coherent lifts when
+the ordinary witnesses may be chosen. Matching all ordinary
+indiscernible indices fails even for weak pairs. For the corrected
+two-block construction we compare whole family values on an
+explicit domain. Its coverage is equivalent to a stationary-set
+test. We prove that arbitrary enlargements of the support give
+the same test as small ones, and characterize the test with finite
+ranges of ordinal parameters by an external countable cover.
+If the cover fails, a single rule separates the two tests.
+We show that any failure of the countable-parameter test
+persists for a choice of list indices even after adjoining every
+smaller ordinal to the available parameters. The unrestricted
+test with countable ordinal parameters remains open.
 \end{abstract}
 \maketitle
 
@@ -79,7 +76,7 @@ Write $\R=\omega^\omega$. In each universe $E$ of ZFC put
  \A^E=\PP_{\ub}^E(\Gamma^E),\quad K^E=L(\A^E).
 \]
 Here $\Gamma^E$ is the set of all universally Baire subsets of $\R^E$.
-The definition of $\PP_{\ub}$ is recalled in Section~\ref{sec:lists}.
+The definition of $\PP_{\ub}$ is recalled in Appendix~\ref{sec:lists}.
 For set extensions $E\subseteq W$, let $B^W$ denote the canonical
 interpretation of $B\in\Gamma^E$, using an adequately complementing
 pair of trees in $E$. We suppress the source of an interpretation when it is clear.
@@ -93,7 +90,935 @@ The comparison must agree on \emph{all} of $D^E$ with the named
 ordinary Sealing embedding. One must therefore specify which ordinary
 embedding is being extended.
 
-\subsection{What the sources prescribe}\label{sec:text}
+
+Here and throughout, equality with a named ordinary map means
+equality on ordinals as well. The explicit action in
+\cite[p.~9]{MS} is on the members of $\Gamma$. We first allow
+the ordinary witnesses to be chosen simultaneously with their
+lifts. We then consider a fixed order isomorphism on the ordinary
+indiscernibles, and finally the separate problem of preserving
+the outputs of particular auxiliary iterations. Appendix~\ref{sec:text}
+discusses the source conventions. The letter designations of
+the earlier main theorems are retained.
+
+\subsection{Coherent existence}
+Use $i^E_\alpha$ for the increasing enumeration of the generating
+indiscernibles of $D^E$ over its transitive base, and $k^E_\alpha$
+for those of $K^E$, as constructed in Appendix~\ref{sec:sharp}.
+For class embeddings use definitions with set parameters in
+the comparison universe, or classes admitting the corresponding
+separation and replacement. Coherence means identity on trivial
+pairs and composition along successive extensions, retaining
+the maps in further extensions.
+
+\setcounter{main}{8}
+\begin{main}[One supercompact]\label{main:one}
+Assume ZFC, a supercompact cardinal and a proper class of Woodin
+cardinals. Then in every set-generic extension, including the
+ground, ordinary Sealing holds and
+\[
+      \PP(\R)\cap K=\Gamma,\qquad K\models\AD^+ .
+\]
+For all successive extensions there are coherent elementary maps
+of the family models whose ordinary restrictions take each old
+universally Baire set to its canonical interpretation and send the
+ordinary generating indiscernibles in increasing order.
+The family actions can be chosen independently of the closed
+ultrapower used to construct them. There are two such coherent
+systems with identical family actions, differing on every pair
+collapsing the old $\omega_1$. For each pair one can also specify
+an ordinary map by \eqref{eq:ord} in a sufficiently closed ultrapower
+before constructing its lift.
+\end{main}
+
+This gives a proposed affirmative answer in the very model of
+\cite[Theorem 1.19]{MS} if the ordinary witnesses may be chosen with
+the properties specified in Definition 1.8. Indeed the assumptions
+there imply the hypotheses of Theorem~\ref{main:one} in the
+pre-collapse universe. No claim of a surviving supercompact in
+the final model is involved. Theorem~\ref{main:negative} below
+applies to the more restrictive order-isomorphism prescription.
+
+
+\titlepart{Construction of the family action}
+Write $h_{EW}$ for the family part of the proposed system.
+For a local ground, meaning a ZFC universe with a specified
+supercompact $\tau$ and a proper class of Woodin cardinals,
+first take small extensions, obtained by forcing of size below
+$\tau$. A companion is a collapse below $\tau$ sharing the
+countable ordinal sequences of a countable stationary tower
+extension in a common outer universe. The tower acts on ordinals
+by a function $J$ independent of its generic. We use the
+following steps in the proof.
+\begin{enumerate}
+\item The local comparison in Appendix~\ref{sec:one} identifies the
+pointclasses and the ordered lists at the tower target and its
+companion. The ordinal argument is in Appendix~\ref{app:ordinal}.
+For the tower inputs see \cite{Pov,Toronto}. The direct argument
+in Lemma~\ref{lem:directtower} also checks the pointclass equality.
+\item An old family given by the list entry $\ell_b(\xi)$ has
+collapse value $\ell_{b^U}^U(J(\xi))$ in a companion $U$.
+The lists enumerate ordinal definitions without repetition
+as specified in Appendix~\ref{sec:lists}. In an intermediate
+extension keep precisely the sets whose interpretations are
+forced to belong to that value. Propositions~\ref{prop:range}
+and~\ref{prop:onelocal} prove that the next tower sends this
+trace to the entire prescribed family. The second check in
+Proposition~\ref{prop:range} deals with sets outside the image
+of the first pointclass.
+\item For arbitrary forcing sizes work in a sufficiently closed
+supercompactness ultrapower of the original ground. Its small
+extensions compute the actual family models by
+Lemma~\ref{lem:closed}. Appendix~\ref{sec:independent} finishes
+the proof by comparing trees on a common alphabet and normalizing
+the ordinal maps. The results about $\N$ used for the older
+large cardinal version in the appendices are unnecessary for
+this route.
+\end{enumerate}
+
+\subsection{The obstruction for a fixed prescription}
+Consider the ordinary term map specified by
+\begin{equation}\label{eq:iso}
+       \iota_{EW}(B)=B^W,\qquad \iota_{EW}(i^E_\alpha)=i^W_\alpha .
+\end{equation}
+Here $B$ ranges over $\Gamma^E$, and the named generators go
+to their recomputations. This rule matches the two enumerations
+index by index.
+\setcounter{main}{3}
+\begin{main}[First disagreement]\label{main:negative}
+Assume ZFC and ordinary Sealing. Suppose $W$ collapses $\omega_1^E$
+and $\pi:K^E\to K^W$ is elementary with the ordinary base action,
+including $\pi(\Gamma^E)=\Gamma^W$.
+Then \eqref{eq:iso} defines an elementary map and, for
+$\nu=\omega_1^E$,
+\[
+ \pi\res i^E_\nu=\iota_{EW}\res i^E_\nu,\qquad
+ \iota_{EW}(i^E_\nu)=i^W_\nu
+        < i^W_{\omega_1^W}=\pi(i^E_\nu).
+\]
+In fact the two agree on $L_{i^E_\nu}(\Gamma^E)$.
+Consequently no model of ordinary Sealing satisfies even the weak
+clause with \eqref{eq:iso} prescribed.
+\end{main}
+
+The generator condition is automatic for a lift in Definition 1.17.
+The ordinary models compute their powersets of the reals as their
+respective pointclasses by ordinary Sealing, so any elementary ordinary
+restriction takes one generator to the other.
+
+
+The proof in Appendix~\ref{sec:sharp} uses the ordinary generating
+diagram inside the family model. Its ordinal position calculation
+forces the image index of $i^E_\alpha$ to be $\pi(\alpha)$.
+Real codes fix the indices below $\omega_1^E$, and the image
+of $\omega_1^E$ is $\omega_1^W$. Theorem~\ref{classification}
+gives the test for any other prescribed map.
+
+\subsection{What remains for the iterations}
+We distinguish the action $p$ on $\A^E$, the action on a
+bounded constructible hierarchy over $\A^E$, and the full graph
+of an auxiliary lift. Failure of descent for the last graph
+does not decide the first question. Sections~\ref{sec:coordinates}
+and~\ref{sec:ground} give revised proofs of the previous
+Theorems 19.2 and 19.6, respectively. Section~\ref{sec:stationarynew}
+analyzes the stationary condition. The results for particular
+iterations assume the stated capture, realization and endpoint
+data. These data are not consequences of a bare enumeration of
+the pointclass.
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Comparing whole families by their definitions}\label{sec:coordinates}
+
+We give a comparison that tests every member of the target
+pointclass. It imposes a restriction on the \emph{source definition}
+of the family. In particular it has a different scope from
+Proposition~\ref{prop:wedge}, which allows every source family
+but tests only part of the target pointclass. We use
+Theorem~\ref{main:one} and its local tower inputs. No correctness of the ordered lists of a countable endpoint
+relative to the external lists will be required.
+
+\subsection{A class of parameters in a collapse}
+Let $T$ be a local ground with distinguished supercompact $\tau$,
+and write $J_T$ for its countable tower action at $\tau$.
+Let $U=T[H]$ be a collapse below $\tau$. Use the following set
+in any universe $R$ where the lists are available.
+\[
+        B^R=(\R^R,\Gamma^R,\A^R,\ell^R).
+\]
+Here $\ell$ is the function of all finite tuples, with values
+the ordered lists of Appendix~\ref{sec:lists}.
+In brief, collapse the size of $\Gamma^R$ to $\omega$ and in
+the resulting ordinary model list the subsets of the old
+pointclass ordinal definable from that pointclass, the set of
+its interpretations, and the interpreted tuple. Use least
+definition codes. Lemma~\ref{lem:listbase} gives lists in $R$
+whose ranges cover $\A^R$. A rule $d$ consists
+of a formula for a unique value over
+\[
+      L_{\lambda+\omega}(B^R,b,u),\qquad
+      b\in(\Gamma^R)^\omega,\quad u\in\Ord^\omega .
+\]
+The only named parameters are $B^R,b,u,\lambda$.
+In particular an arbitrary member of $\A^R$ cannot be named. A failed uniqueness test has value $\varnothing$.
+All these operations have a single set satisfaction definition,
+with the syntax as an argument. Finite tuples can be padded.
+
+Define $\mathcal H(T,H)$ to consist of the values in $U$ of these
+rules with
+\begin{equation}\label{eq:support}
+          \lambda=J_T(\zeta),\qquad
+          u(n)=J_T(a(n)),\qquad a\in(\Ord^\omega)^U .
+\end{equation}
+We use the tower function in the \emph{ground}. There is no
+requirement that $a$ belong to $T$. Set
+\[
+    \mathcal F(T,H)=\A^U\cap\mathcal H(T,H).
+\]
+For example, an entry $\ell_b^U(J_T(\alpha))$ belongs to
+$\mathcal F(T,H)$ whenever it is defined. The definition also
+allows indices computed from the parameters in \eqref{eq:support}.
+When the ground and its collapse are transitive set models all
+of this is an external set calculation on those models.
+
+\begin{lem}[Simultaneous tests with ordinal parameters]\label{lem:uniformsign}
+In $T$ fix a bound $\gamma>0$ for the entries of $a$, an ordinal
+$\zeta$, and a rule $d$. Use a ground alphabet $L$ of measures
+of completeness above $\tau$, as in Appendix~\ref{sec:codes}.
+A code is an $\omega$-sequence of tagged measures, read as
+a system on finite strings. Its decoded set $S_z$ consists of
+the reals on whose branches the system is well-founded. The
+dictionary uses the generated filters in an extension, with
+the empty set as default for malformed systems. There is a pair of trees in $T$ on inputs
+$(a,\mathbf y,z)$, where $\mathbf y$ is a sequence of codes
+and $z$ is a single code on $L$. They are disjoint and cover
+in small extensions and in the full collapse. In every full
+collapse the positive sign means
+\begin{equation}\label{eq:rule}
+ S_z\in d\big(B,(S_{\mathbf y_n})_{n<\omega},
+                  (J_T(a(n)))_{n<\omega},J_T(\zeta)\big).
+\end{equation}
+Use the empty family if the tuple is invalid or the value is
+not a member of $\A$. Codes and sequences are evaluated in
+the indicated extension.
+\end{lem}
+\begin{proof}
+Interleave the tracks on a disjoint union alphabet using a
+fixed recursive schedule. On a track of the wrong sort use a
+negative answer on both sides of the comparison. In $T$ form the predicate on the same
+inputs using $a$ itself and $\zeta$ in place of their images,
+and the ground decoding dictionary. For the collapse formula
+use \eqref{eq:rule}, with the \emph{set} $J_T\res\gamma$ and
+the ordinal $J_T(\zeta)$ among its ground parameters.
+
+Let $j:T\to Q$ be a tower and $U$ a companion. For a possibly
+new input in $U$, the image of its individual letters gives a
+sequence in $Q$. Its ordinal track is exactly the sequence in
+\eqref{eq:rule}. Lemma~\ref{lem:code} identifies each decoded set,
+using the image dictionary in $Q$. The tuples are equal as
+sequences. Lemmas~\ref{lem:oneord} and~\ref{lem:onelist} give
+$B^Q=B^U$. Therefore the two set levels, their satisfaction
+relations, the validity tests and the values agree. This proves
+\eqref{eq:corr} for the indicated ground predicate. Apply
+Lemma~\ref{lem:two}. In particular the proof does not apply
+$j$ to a new sequence as a single object.
+\end{proof}
+
+\subsection{The realization comparison}
+Here are the precise assumptions for the application. Use the two
+blocks of Appendix~\ref{sec:iteration} with Proposition~\ref{prop:prefix},
+the endpoint identifications, and the compatible lifts to both
+limits, including from proper stages. Write
+\[
+ S=M[G_\nu],\qquad S'=N[G],\qquad v=j^+:S\to S',\qquad
+                    p=v\res\A^E.
+\]
+The first $\omega$ stages capture the old pointclass. The
+prefix for the target comparison uses its canonical interpretations.
+The second block captures the target pointclass. Capturing a set
+means giving a measure code in a small extension of a proper
+stage whose entrywise realization decodes to that set. We use
+Lemma~\ref{lem:captured} for the equality at the end of a block.
+In particular $\nu=\omega_1^E$, $\mu=\omega_1^W$, $G_\nu$ is
+the initial part of $G$, and the transition sends $\nu$ to
+$\mu$. The following are local hypotheses.
+\begin{enumerate}
+\item The pre-collapse rocks and the realization target $T$ are
+local grounds at their distinguished cardinals. The maps into
+$T$ are elementary and commute, taking these cardinals to $\eta$.
+The two ambient stages are represented by successive small
+extensions $T_E,T_W$ of $T$ at $\eta$. They have the indicated
+pointclasses, family sets and ordinary interpretations. Their
+local family action is the action $h_{EW}$ of
+Theorem~\ref{main:one}.
+\item Use a measure alphabet in the realization ranges containing
+the capture labels, of completeness above $\eta$. We can enlarge
+the support and tag the different arities. The alphabet and the
+decoding convention pull back coherently to the rocks. Use
+the flip and capture calculation of Lemma~\ref{lem:captured}
+for both blocks. Proper stages, their realizations and the
+bounded generics used in a block are available in the corresponding
+ambient extension $T_E$ or $T_W$.
+\end{enumerate}
+In the first item the comparison can be made inside the closed
+ultrapower used for the pair in Lemma~\ref{lem:closed}.
+If the realizations land in a rank segment of it, one needs the
+local computations there. For the assertion about $h$ it suffices
+that the segment and the closed ultrapower agree on the two
+small-extension pointclasses and family sets, with a common
+sufficiently large measure alphabet and the same countable
+sequences on it. Indeed the two local pairs of trees for a given
+family then have identical old signs, and the opposite products
+remain well-founded in the larger target. The alphabet represents
+every target member, so \eqref{eq:saturation} identifies the
+actions. These hypotheses specify the use of a realization target.
+The four identifications on pp.~59--60 of \cite{MS} alone are
+not a statement about its tower computations.
+
+\begin{thm}[Agreement on all tests for a supported family]\label{thm:supported}
+Under the preceding assumptions, for every
+$Y\in\mathcal F(M,G_\nu)$,
+\[
+                         v(Y)=h_{EW}(Y).
+\]
+Consequently, independently constructed comparisons agree on
+the intersection of their indicated domains, even with different
+first blocks. If $M,G_\nu\in W$, the graph on this domain belongs
+to $W$. All these partial actions extend simultaneously to the
+coherent maps of Theorem~\ref{main:one} when its hypotheses hold.
+The assertion specifies the family values only.
+\end{thm}
+\begin{proof}
+Fix a description \eqref{eq:support} of $Y$ in $S$. We give the
+details of the three transfers involved.
+
+\titlepart{Freezing the parameters at a proper stage}
+A single tagged sum codes the entire tuple $b$ in $\Gamma^E$.
+Capture this sum on the first block, and take a sufficiently late
+finite stage $t$ so that its extension contains a real code for
+the small capture generic. Use the sum as a single parameter
+in Lemma~\ref{lem:uniformsign}, recovering the tuple by its clopen
+sections. This variant of the lemma has the identical proof, since
+the reals in the two companion models agree. Write $y_t$ for
+the transported measure sequence there and $y^*$ for its pointwise
+realization in $T_E$. Its decoded value in $T_E$ is the sum.
+At the first limit its internal value is the same sum, by the
+first-block proof of Proposition~\ref{prop:prefix}.
+
+Increase $t$ to have representatives $\zeta_t,\gamma_t,a_t$
+for $\zeta$, a bound $\gamma$ on $a$, and $a$ itself.
+The first two are ordinals of the rock. For the sequence take
+a name at a stage of the direct limit and evaluate it by the
+compatible generic. All its entries are ordinals of that rock.
+The sequence
+\[
+                  a^*(n)=\sigma_t(a_t(n))
+\]
+is in $T_E$. Both $y^*$ and $a^*$ remain unchanged on taking
+later stages, by commutation on individual entries. The tower
+ordinal function is uniformly defined by its forcing calculation
+in each pre-collapse rock. Thus its restriction to $\gamma_t$
+and its value at $\zeta_t$ transport by elementarity, both along
+the chain and into $T$. This does not require absoluteness of
+that function between a rock and the external universe.
+
+Take the pair of trees of Lemma~\ref{lem:uniformsign} at $t$
+for these bounds and the fixed rule. Its image in $T$ satisfies
+that lemma's collapse specification by elementarity of the
+forcing statement. In $T_E$ specialize the two parameter tracks
+to $a^*,y^*$, leaving the test track $z$ free. Call the resulting
+trees $D_+,D_-$. They cover in $T_E,T_W$ by the lemma, and
+their opposite signs are disjoint.
+
+\titlepart{What a caught test says}
+For $R=E$ or $W$ and $C\in\Gamma^R$, take a capture on the
+corresponding block. At a late proper stage $s$ after $t$ the
+small generic for it is available by a real code. The transported
+sequence $z_s$ has a pointwise realization $z^*$ in $T_R$ with
+$S_{z^*}^{T_R}=C$. The argument of Lemma~\ref{lem:captured},
+starting at the capture stage, identifies the decoded value
+at the corresponding limit with $C$. Only later stages on that
+block are needed for this argument.
+
+The pair transported from $t$ to $s$ classifies the input there.
+Its positive answer is equivalent to $C\in Y$ for the first
+block and $C\in v(Y)$ for the second. Indeed one can carry the
+test to the limit by the compatible lift, with the ordinal
+function fragments just described. The rule at the second
+limit defines $v(Y)$ by elementarity. A witnessing branch at $s$
+can be realized entry by entry in $T_R$. Use trees on ground
+letters with ground witness labels, coding the latter by ordinals
+if necessary. Every finite node is carried to a node by
+$\sigma_s$ and the sequence of images exists in $T_R$. The
+realized tree is the same one obtained at $t$. Consequently
+\begin{equation}\label{eq:onesign}
+ z^*\in\pr[D_+]^{T_R}
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ C\in Y & (R=E),\\
+ C\in v(Y) & (R=W).
+ \end{cases}
+\end{equation}
+For a negative answer the branch through $D_-$ and disjointness
+give the reverse implication. We have obtained one correctly
+signed code per set. No generic for the full realization target
+has been extracted from a rock generic.
+
+\titlepart{From one code to all old codes}
+Let $z$ be any sequence of the test labels in $T_E$. Take a
+tower over $T_E$ at $\eta$ and a companion $U$. It is a full
+collapse over $T$ by absorption. In $U$ the sign of $z$ persists
+and tests membership of $S_z^U$ in a \emph{single} family
+defined by \eqref{eq:rule} with the two fixed tracks. By
+Lemma~\ref{lem:code}, writing $k$ for this tower embedding,
+\[
+                   k(S_z^{T_E})=S_z^U .
+\]
+Here one uses the dictionary of regenerated labels in $T_E$.
+In particular, if $S_z^{T_E}\notin\Gamma^{T_E}$, the answer
+is negative since $k(\Gamma^{T_E})=\Gamma^U$. If $S_z^{T_E}=C$
+is in the pointclass, compare $z$ with the first-block $z^*$
+for $C$ in the very same companion. Their values there are both
+$k(C)$. Since each old branch remains a branch and the full collapse
+still has disjoint signs, the two signs in $T_E$ must coincide.
+By \eqref{eq:onesign} we have proved
+\[
+             z\in\pr[D_+]^{T_E}\quad\Longleftrightarrow\quad
+                              S_z^{T_E}\in Y
+                   \qquad\text{for every old }z.
+\]
+
+Finally take the local trees of Proposition~\ref{prop:range}
+over $T_E$ for $Y$, using the same labels with the regenerated
+dictionary. Apply Lemma~\ref{lem:two} on these
+labels with the uniform value \eqref{eq:star}. The first check
+of Proposition~\ref{prop:range} proves \eqref{eq:saturation}
+on them without any lower bound on the number of labels.
+The opposite products with $D_\pm$ now have ranks in $T_E$.
+Thus in $T_W$ the signs of $D_\pm$ on \emph{every} new sequence
+are those for $h_{EW}(Y)$. Apply the second-block part of
+\eqref{eq:onesign} to each $C\in\Gamma^W$. This proves equality
+of the two families.
+
+For descent, the domain is computed in $W$ from the two set
+models $M,S$ by satisfaction, using the forcing definition of
+$J_M$ in $M$. Restrict the graph of $h_{EW}$ there. Intersection
+and simultaneous extension follow from the same equality and
+the coherence of that system.
+\end{proof}
+
+\section{The stationary test in the uncollapsed source}\label{sec:ground}
+For a set $X$ write $\pw(X)$ for its countable subsets.
+A set is stationary here if it meets every club of sets closed
+under specified finitary functions.
+Allow supports consisting of sets of
+ordinals of size less than $\tau$, using bijections to reindex
+the usual countable tower. For $y$ a countable set of ordinals
+in $T$, let $D_T(y)$ be the set of families obtainable by the
+rules above in $T$ with arbitrary $b\in(\Gamma^T)^\omega$,
+$u\in y^\omega$ and height parameter $\lambda\in y$.
+The rule uses actual ordinals in $y$. In particular $D_T(y)$
+is defined without a generic embedding and is monotone in $y$.
+
+\begin{thm}[Ground criterion for coverage]\label{thm:groundtest}
+For a local ground $T$ the following are equivalent.
+\begin{enumerate}
+\item In the collapse below $\tau$, every family belongs to
+$\mathcal F(T,H)$.
+\item For every support $X$, stationary $a\subseteq\pw(X)$
+and $f:a\to\A^T$, there is a support $Z\supseteq X$ such that
+the following set is stationary in $\pw(Z)$ in $T$:
+\[
+ \{y:y\cap X\in a,\quad f(y\cap X)\in D_T(y)\}.
+\]
+\end{enumerate}
+Thus one may enlarge the support but only use ordinal parameters
+from the countable sample. The assertion in (2) is a statement
+in $T$ about its own families, without generic embeddings as
+parameters.
+\end{thm}
+\begin{proof}
+Let $j:T\to Q$ be a tower embedding, with full forcing extension
+$F$ and companion $U$. In their common extension we have
+\begin{equation}\label{eq:seedunion}
+          \mathcal F(T,H)
+              =\bigcup_{Z\in T,\ |Z|^T<\tau,\ Z\subseteq\Ord}
+                           D_Q(j\im Z).
+\end{equation}
+This notation ranges over ground supports. Each seed is countable
+in $Q$. The evaluations in $Q$ and $U$ agree by equality of $B$
+and absoluteness of the set levels. In detail, countable ordinal
+sequences are shared, and countable tuples from the common
+pointclass are shared by tagged sums. Each ordinal in a seed
+is a $J_T$-value. Its unique preimage, for a sequence of such
+values, can be recovered in $U$ from the ground tower function.
+This proves inclusion from right to left.
+
+Conversely a sequence $a$ from \eqref{eq:support} in $U$ has
+range included in a ground set of size below $\tau$. Take a
+name and collect the possible values on countably many deciding
+antichains, using the chain condition and regularity. Adjoin
+$\zeta$ to this ground set. The resulting seed supplies the
+entire ordinal track and height in $Q$, proving the other
+inclusion. All comparisons here concern existing set values
+in the respective models. The notation in \eqref{eq:seedunion}
+does not require forming a set of all supports.
+
+The seed test used below is the following. A ground set
+$c\subseteq\pw(Z)$ belongs to the generic tower filter exactly
+when $j\im Z\in j(c)$, with supports reindexed by ground
+bijections. In particular, given $Z\supseteq X$, projection
+from $j\im Z$ to $j(X)$ gives exactly $j\im X$.
+
+Assume (1), and take a tower generic containing $a$. The family
+$j(f)(j\im X)$ belongs to $\A^Q=\A^U$. Choose a support $Z$
+in \eqref{eq:seedunion} witnessing its membership, enlarging it
+to contain $X$. The seed $j\im Z$ then belongs to the image of
+the set in (2), since $(j\im Z)\cap j(X)=j\im X$. A ground
+nonstationary set cannot have this property, by applying $j$ to
+closure functions witnessing nonstationarity. This gives (2).
+
+Conversely take a tower name for a family in the ultrapower.
+Below any condition forcing this, refine to a stationary $a$
+on a support $X$ where the name is $j(f)(j\im X)$, with
+$f:a\to\A^T$, by the ultrapower representation and the seed
+test. Apply (2). The displayed stationary set is a stronger
+condition forcing membership in $D_Q(j\im Z)$. This proves
+density for each name. Hence every member of $\A^Q$ is on the
+right of \eqref{eq:seedunion}. The companion satisfies (1).
+The assertion in the collapse is a sentence with fixed ground
+parameters, using ground definability for the function $J_T$.
+Weak homogeneity gives (1) in every collapse.
+\end{proof}
+
+For instance (2) holds for an individual $f$ if there is a
+stationary part on which all its values have descriptions with
+ordinal parameters drawn from $x$ together with a fixed
+\emph{countable} ground set $c$. Enlarge the support by $c$
+and intersect with the club of samples including $c$.
+The same argument with an uncountable $c$ fails, even when
+$|c|<\tau$. The theorem does not establish (2) for arbitrary
+$f$. Nor would failure of this sufficient method for comparing
+iterations by itself exhibit conflicting family values.
+
+\section{How the choice of support affects the stationary test}\label{sec:stationarynew}
+All computations in this section are in $T$ unless indicated
+otherwise. The support of a countable tower condition is allowed
+to have arbitrarily high rank. Its cardinality is restricted.
+The distinction matters when trying to refute the test by first
+diagonalizing on $X$ itself.
+
+\begin{thm}[Reflection of a successful enlargement]\label{thm:enlargement}
+Fix $X,a,f$ as in Theorem~\ref{thm:groundtest}.
+If the test succeeds on any set $Z\supseteq X$ of ordinals,
+with no cardinality restriction on $Z$, it succeeds on a support
+of cardinality less than $\tau$. In particular failure for one
+triple implies that on \emph{every} set of ordinals $Z\supseteq X$
+there is a club of $y$ for which
+\[
+      y\cap X\in a\quad\Longrightarrow\quad
+                         f(y\cap X)\notin D_T(y).
+\]
+\end{thm}
+\begin{proof}
+Write $S$ for the stationary set on $Z$ in the test. Take a
+supercompactness embedding $i:T\to P$ with $i(\tau)>|Z|$ and
+$P$ closed under sequences of length $|Z|+\aleph_0$.
+Then $Z'=i\im Z$ and the bijection $r=i\res Z$ belong to $P$.
+We have $i(X)=i\im X\subseteq Z'$ because $|X|<\tau$.
+For each $y\in S$, $i(y)=r\im y$ by countability. Elementarity
+gives
+\[
+ P\models \big((r\im y)\cap i(X)\in i(a)\ \land
+       i(f)((r\im y)\cap i(X))\in D_P(r\im y)\big).
+\]
+The rule defining $D$ uses the named objects
+computed in its own universe.
+
+Any closure functions on $Z'$ in $P$ pull back by $r$ to closure
+functions on $Z$ in $T$. A member of $S$ closed under the latter
+therefore gives a witness in $P$ for the former. This proves
+stationarity in $P$ on $Z'$, which there has size below $i(\tau)$.
+Reflect the existential assertion with the parameters
+$i(X),i(a),i(f),i(\tau)$ to $T$. This uses neither
+$i(Z)=Z'$ nor stationarity of the full image of a stationary
+set on $i(Z)$.
+\end{proof}
+
+\begin{thm}[Simultaneous choices above a fixed trace]\label{thm:uniformZ}
+The criterion of Theorem~\ref{thm:groundtest} is equivalent
+to the following statement without a function $f$. For each
+support $X$ there is one support $Z\supseteq X$ such that for
+every club $C$ on $\pw(Z)$ there is a club $C_0$ on $\pw(X)$
+with the following property. For every $x\in C_0$ and every
+sequence $(Y_n:n<\omega)$ of members of $\A^T$ there is
+\emph{one} $y\in C$ satisfying
+\[
+              y\cap X=x,\qquad
+              \{Y_n:n<\omega\}\subseteq D_T(y).
+\]
+The sequence can be chosen after $x$.
+\end{thm}
+\begin{proof}
+Assume the criterion. Its collapse equivalent gives a
+strengthening of \eqref{eq:seedunion}. Every countable sequence
+of members of $\A^Q$ in $Q$ is covered by \emph{one} term of
+that union. To check this, pass the sequence to $U$. A
+countable sequence of families is a countable sequence of list
+entries. Choose presentations in $Q$ and transfer the ordinal
+indices by the common countable sequences and the pointclass
+parameters by a tagged sum. The same lists in $U$ recover the
+sequence. There choose supported descriptions simultaneously,
+using Collection and Choice. Interleaving their height preimages
+and ordinal tracks gives a countable sequence of ordinals in
+$U$. By the collapse chain condition one ground support includes
+its range. The proof of \eqref{eq:seedunion} now gives the
+assertion for the whole sequence. In particular we have not
+assumed that an arbitrary countable list of supports chosen
+in the tower extension belongs to $T$.
+
+Repeat the forward seed argument of Theorem~\ref{thm:groundtest}
+for functions on stationary subsets of $\pw(X)$ taking values
+in $(\A^T)^\omega$. For each pair $(a,f)$ we obtain a support
+on which the simultaneous membership test for all entries of
+$f(y\cap X)$ is stationary. There are fewer than $\tau$ such
+pairs by inaccessibility and $\A^T\subseteq\PP(\PP(\R^T))$.
+Take the union $Z$ of their witnessing supports. It still has
+size less than $\tau$ and works for each pair by inverse
+projection of stationarity and monotonicity of $D_T$.
+
+Fix $C$. If stationarily many $x$ miss even one sequence among
+all their extensions in $C$, choose a missed sequence at each
+such $x$. The resulting function on that stationary domain
+contradicts the choice of $Z$. Thus a club $C_0$ as stated exists.
+Conversely, given $a,f$ in the original test and a club $C$,
+choose $x\in a\cap C_0$ and request the constant sequence with
+value $f(x)$. This meets $C$, proving stationarity.
+\end{proof}
+
+\subsection{What finite ordinal parameters can accomplish}
+Let $D_T^{\rm fin}(y)$ use the same rules as $D_T(y)$, with the
+extra requirement that the ordinal sequence have finite range.
+The sequence of pointclass parameters is still arbitrary.
+For $Z\in\A^T$ write
+\[
+        Z[C]=\{A\in\Gamma^T:C\oplus A\in Z\},\qquad
+        \mathcal R_Z=\{Z[C]:C\in\Gamma^T\}.
+\]
+The join uses the two clopen tags $0,1$. All the sections belong
+to $\A^T$ by Lemma~\ref{lem:internal}.
+
+\begin{thm}[Exact finite-range criterion]\label{thm:finitetracks}
+For a given $X,a,f$, the test with $D_T^{\rm fin}$ succeeds
+if and only if $f^{-1}(\mathcal R_Z)$ is stationary on $X$
+for some $Z\in\A^T$. Moreover the following conditions on $T$
+are equivalent.
+\begin{enumerate}
+\item The stationary test holds for arbitrary $X,a,f$ with
+$D_T^{\rm fin}$ in place of $D_T$.
+\item There is a sequence $(Z_n:n<\omega)$ in $T$, each
+$Z_n\in\A^T$, such that $\A^T=\bigcup_n\mathcal R_{Z_n}$.
+\end{enumerate}
+If (2) fails, some function on all of $\pw(X)$ for a suitable
+$X$ passes the original test on a club \emph{without enlargement},
+using a single rule and a single height, yet fails the finite-range
+test on every enlarged support. Thus (2) is also necessary and
+sufficient for the two tests to agree on each individual function.
+In particular (2) suffices for the original criterion, including
+for arbitrary functions outside the family model.
+\end{thm}
+\begin{proof}
+First fix a rule, its height and a finite ordered set of allowed
+ordinal parameters. All the resulting family values lie in a
+single $\mathcal R_Z$. Indeed a real codes the sequence of
+choices from the finite set. A tagged sum encodes that real
+and the entire tuple of pointclass parameters in one member of
+$\Gamma$. Decode the parameter, apply the rule and return the
+empty family on failure. The resulting function $F$ belongs
+to $L(B^T)$ by set satisfaction. This model has all the
+pointclass sequences by tagged sums, and
+\[
+                     \PP(\Gamma^T)\cap L(B^T)=\A^T .
+\]
+For the latter equality repeat the proof of
+Lemma~\ref{lem:internal}. In the defining collapse the whole
+list function is definable from the old pointclass and its set
+of interpretations. To see the pairing, trace each interpretation
+on the old reals. The lists have their specified order by
+Lemma~\ref{lem:listbase}. Every constituent of $B^T$ is therefore
+definable from the allowed parameters, including finitely many
+individual interpretations and ordinals when needed. A finite
+construction description in $L(B^T)$ uses only such parameters.
+Consequently $Z=\{C\oplus A:A\in F(C)\}$ belongs to $\A^T$,
+as claimed.
+
+Suppose the finite-range test succeeds on $Z'\supseteq X$.
+On a stationary subset fix the rule number and the size of
+the finite range by countable completeness of the nonstationary
+ideal. Press down on the height and successively on the
+increasing enumeration of that finite range. Each selected
+ordinal is in the sample. The preceding paragraph puts the
+values there in one $\mathcal R_Z$. Projecting gives the desired
+stationary subset of $a$. Conversely write $Z$ as an ordered
+list entry. A rule with the index as constant ordinal track,
+the tuple and a further pointclass argument computes any section
+of $Z$. Add the index and one sufficient height to the support
+and require them in the sample. This proves the individual test.
+Countable completeness now gives (1) from (2).
+
+Suppose (2) fails. Take a set $X$ of ordinals of size below
+$\tau$ containing $\omega$ as an element and all indices of all
+lists, with a surjection $e:X\to\A^T$. This is possible by
+Lemma~\ref{lem:listbase} and inaccessibility. Fix presentations
+$e(\alpha)=\ell_{b_\alpha}^T(\xi_\alpha)$.
+For each $x\in\pw(X)$ some list contains an entry outside
+\[
+                      \bigcup_{\alpha\in x}\mathcal R_{e(\alpha)} .
+\]
+Choose one such list and let $f(x)$ be its \emph{first} entry
+outside the union. For every $Z\in\A^T$, choosing
+$\alpha$ with $e(\alpha)=Z$ shows that $f$ avoids $\mathcal R_Z$
+on the club of $x$ containing $\alpha$. The individual test
+therefore fails on every enlargement.
+
+On the club of $x$ containing $\omega$ and closed under
+$\alpha\mapsto\xi_\alpha$, enumerate $x$ with repetitions as
+$(\alpha_n:n<\omega)$. Use the ordinal track
+$(\xi_{\alpha_n}:n<\omega)$, which lies in $x^\omega$.
+Supply the chosen list tuple and the tuples $b_{\alpha_n}$ on
+the pointclass track, coding each finite tuple by a tagged sum
+with its length. One rule now recovers the sequence of $e(\alpha_n)$
+and searches the chosen list for the first entry outside the
+displayed union. To test whether $Y$ is a section of $Z$ it
+suffices to test
+\[
+    \exists C\in\Gamma\ \forall A\in\Gamma\
+                     (A\in Y\ \longleftrightarrow\ C\oplus A\in Z).
+\]
+The join can be checked by quantifying over the given pointclass
+and reals. List evaluation and the least-index search are likewise
+bounded by the given data, so height parameter $\omega$ suffices
+over the transitive base. Neither $e$ nor $x$ is a named
+parameter. This proves $f(x)\in D_T(x)$ on the stated club and
+completes all the implications.
+\end{proof}
+
+The location of the covering sequence matters. If it belonged to
+$K^T$, coding a natural number and a pointclass argument together
+would give a surjection there from $\Gamma^T$ onto its own
+powerset. Theorem~\ref{thm:finitetracks} asks for the sequence in
+the ambient universe $T$.
+
+\subsection{An obstruction to reducing countable tracks to finite ones}
+Use $\vartheta$ for the least positive ordinal which is not a
+surjective image of $\Gamma$ in $K^T$. This is a different
+definition from the ordinal of \cite[Definition 1.25]{MS}.
+A prewellordering on $\Gamma$ in $K^T$ is coded by a member of
+$\A^T$ using $\oplus$, and every such code for a prewellordering
+has length below $\vartheta$. Every positive length below
+$\vartheta$ is realized this way. The ordinal is a limit,
+since one can code disjoint tagged copies of $\Gamma$ into
+$\Gamma$. These facts also give $\vartheta<(|\Gamma|^+)^T$
+by counting codes in $T$ and using regularity there.
+The cofinality in the next result is external to $K^T$.
+
+\begin{thm}[Rank bound for the cover]\label{thm:separationtracks}
+A countable cover as in Theorem~\ref{thm:finitetracks} implies
+$\cf^T(\vartheta)=\omega$. If $\cf^T(\vartheta)>\omega$,
+the two tests therefore differ on some function.
+\end{thm}
+\begin{proof}
+For fixed $Z\in\A^T$ the lengths of the prewellorderings coded
+by its sections are bounded below $\vartheta$. Otherwise in
+$K^T$ map $(C,A)$ to the rank of $A$ for the relation coded by
+$Z[C]$, using zero for an invalid code. This gives a surjection
+onto $\vartheta$, and pairs can be encoded in $\Gamma$.
+Prewellordering and lengths agree with the outside for the valid
+codes, by the internal rank functions. In the reverse direction
+an externally well-founded quotient admits the same internal
+rank computation. A countable cover therefore gives a countable
+cofinal sequence of bounds.
+\end{proof}
+
+Proposition~\ref{prop:supcase} gives an explicit example using
+$\sup(x)$ under the latter cofinality hypothesis.
+
+\subsection{A restriction on any failure of the full test}
+In this paragraph let $\vartheta^R$ denote the same ordinal
+formed in a universe $R$. It is recoverable from $B^R$ by
+taking the supremum of prewellordering lengths, using all
+families as codes.
+
+\begin{prop}\label{prop:prefixall}
+In the collapse $U=T[H]$, for each $\alpha\in\mathcal H(T,H)$
+with $\alpha<\vartheta^U$, every ordinal below $\alpha$ is in
+$\mathcal H(T,H)$. More precisely, every list whose length
+is below $\vartheta^U$ consists entirely of supported families.
+If some family is missing, there is a list of length at least
+$\vartheta^U$ and a first missing ordinal $\delta$ as in
+Proposition~\ref{prop:firstgap}. In fact $i_\delta^U=\delta$.
+Given any countable collection of pairs $(b,C)$ with
+$\delta\in\dom\ell_b^U$ and $C\in\Gamma^U$, cofinally many
+$\xi<\delta$ satisfy simultaneously
+\[
+                 C\in\ell_b^U(\xi)\quad\Longleftrightarrow\quad
+                 C\in\ell_b^U(\delta)
+\]
+for every pair in the collection.
+\end{prop}
+\begin{proof}
+For a positive $\alpha$ choose a tuple whose list contains a
+prewellordering of length $\alpha$. The first such entry on
+that list is available from the tuple, $\alpha$ and $B^U$.
+Use the rank calculation of Theorem~\ref{thm:separationtracks}
+and the closure under combined descriptions in
+Proposition~\ref{prop:firstgap}. Each smaller ordinal is a rank
+of an individual pointclass element and is therefore available.
+List lengths themselves are available from their tuples. This
+proves the list assertion.
+
+By Proposition~\ref{prop:firstgap}, $\delta=i_\alpha^U$ for
+some $\alpha\le\delta$. The ordinary diagram is available.
+Indeed take an increasing $\omega$-sequence of the large markers
+in $\mathcal H(T,H)$ used in that proposition. Their sequence
+is available by countable closure, and set satisfaction at a
+fresh marker computes the diagram as in Appendix~\ref{sec:sharp}.
+If $\alpha<\delta$, the position calculation of
+Lemma~\ref{lem:tail} from this diagram and $\alpha$ would give
+$\delta$ in $\mathcal H(T,H)$, a contradiction.
+
+For the last claim fix $\beta<\delta$. Enumerate the pairs and
+record their answers at $\delta$ by a real. Both parameters
+are available, by tagged sums and real coding. The least index
+strictly above $\beta$ on all the indicated lists giving all
+the recorded answers exists and is at most $\delta$. It belongs
+to the class of available ordinals, so is strictly below
+$\delta$. For the empty collection take $\beta+1$.
+\end{proof}
+
+There is necessarily a long list. Otherwise for every tuple
+one could choose a prewellordering of the length of its nonempty
+list. A uniform surjection can be defined in $L(B)$ without
+making all these choices there. Given tuples $b,c$ and $A\in\Gamma$,
+use the first code on the $c$-list of length $\dom\ell_b$ and
+return the entry of $\ell_b$ indexed by the rank of $A$.
+Use an empty family on failure. All finite tuples and the final
+argument can be coded in $\Gamma$. The output ranges over
+$\A$, contradicting $\PP(\Gamma)\cap L(B)=\A$ by diagonalization.
+Thus the short-list argument alone cannot prove full coverage.
+
+\subsection{A normal form for a counterexample with countable parameters}
+
+For a set $w$ of ordinals of any size use $D_T(w)$ with the
+same definition as before, allowing $u\in w^\omega$ and
+$\lambda\in w$. Write $D_T^{\Ord}(w)$ for the ordinal values of
+the same rules. Both sets are defined by set satisfaction.
+Put
+\[
+        E_T(d)=\{\ell_b^T(d):b\in(\Gamma^T)^{<\omega},\
+                                      d\in\dom\ell_b^T\}.
+\]
+
+\begin{thm}[Simultaneous omission on every list]\label{thm:criticalfailure}
+The countable-parameter test fails if and only if there are a
+support $X$, a stationary $a\subseteq\pw(X)$ and a function
+$x\mapsto d_x$ on $a$ satisfying the following conditions.
+\begin{enumerate}
+\item $d_x>\omega_1^T$ has uncountable cofinality in $T$,
+$i_{d_x}^T=d_x$, and $E_T(d_x)\ne\varnothing$.
+\item For every $b$ whose list reaches $d_x$,
+$\dom\ell_b^T\ge\vartheta^T$. For any countable collection of
+pairs of such lists and tests in $\Gamma^T$, cofinally many
+indices below $d_x$ give all the same answers as $d_x$,
+simultaneously as in Proposition~\ref{prop:prefixall}.
+\item For \emph{every} set of ordinals $Z\supseteq X$ there
+is a club of $y\in\pw(Z)$ on which, whenever $x=y\cap X\in a$,
+\[
+      d_x\notin D_T^{\Ord}(y\cup d_x),\qquad
+      E_T(d_x)\cap D_T(y\cup d_x)=\varnothing .
+\]
+Here $d_x$ in the union is the set of all its predecessors.
+The same club works for all tuples $b$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the reverse implication choose $f(x)\in E_T(d_x)$ in $T$.
+By (3) and monotonicity it fails the test on every enlargement.
+
+Conversely, Theorem~\ref{thm:groundtest} and
+Proposition~\ref{prop:firstgap} give a first missing ordinal
+$\delta$ in the collapse. Homogeneity fixes $\delta$ since
+its definition uses the fixed ground. For a tower $j:T\to Q$
+and companion $U$, conditions (1) and (2) hold at $\delta$ in
+$Q$ by Proposition~\ref{prop:prefixall}. Indeed $B^Q=B^U$,
+so the list and prewellordering calculations agree. The models
+share countable ordinal sequences and countable sequences of
+pointclass elements by tagged sums, giving the cofinality and
+simultaneous agreement assertions. The ordinary diagrams agree
+by club intersection as in Appendix~\ref{sec:ordinary}.
+
+For every ground support $Z$, put $w=(j\im Z)\cup\delta$.
+We claim
+\begin{equation}\label{eq:lowerpool}
+   \delta\notin D_Q^{\Ord}(w),\qquad E_Q(\delta)\cap D_Q(w)=\varnothing .
+\end{equation}
+All ordinals in $w$ belong to $\mathcal H(T,H)$ by minimality
+and the tower parameters. Any countable sequence of these in
+$Q$ belongs to $U$ and hence to $\mathcal H(T,H)$ by
+Proposition~\ref{prop:firstgap}. The rule computation is
+absolute between $Q$ and $U$ and folds into one description
+at a larger tower height by the same closure argument. This
+excludes $\delta$ as an output. Even one entry at $\delta$
+would recover it by searching the list, whose tuple is available.
+
+Represent $\delta$ in one generic ultrapower. Take a condition
+forcing that this representative equals the fixed ordinal
+$\delta$, with common support $X$. By the seed test intersect
+the condition with the truth set of (1) and (2) for the
+representative $x\mapsto d_x$. This gives a stationary $a$.
+The marker test uses the uniformly definable sharp diagram.
+
+If the exceptions in (3) were stationary on a small support $Z$,
+use them as a stronger condition. Its seed would give the ordinal
+or an entry for \emph{some} tuple in $Q$, contradicting
+\eqref{eq:lowerpool}. Thus one club suffices for all tuples.
+For arbitrary $Z$ apply the reflection proof of
+Theorem~\ref{thm:enlargement} to this disjunction of exceptions.
+The image of the pool is $(i\im y)\cup i(d_x)$ by countability
+of $y$. No enumeration of $d_x$ by the embedding is needed.
+\end{proof}
+
+\section{Consequences for Question 1.20}
+Theorem~\ref{main:one} proposes coherent lifts when the ordinary
+witnesses may be chosen under the hypotheses of
+\cite[Theorem 1.19]{MS}. Theorem~\ref{main:negative} rules out
+the fixed prescription \eqref{eq:iso}.
+
+For independent iterations satisfying the realization hypotheses,
+Theorems~\ref{thm:supported} and~\ref{thm:groundtest} give
+agreement with $h_{EW}$ on all families if the countable-parameter
+test holds in each source rock. This gives descent for first
+blocks in $W$ and simultaneous coherent extension on families.
+Prescribing a whole bounded hierarchy additionally requires
+agreement on its ordinals.
+
+Theorem~\ref{thm:criticalfailure} reduces the remaining coverage
+problem to simultaneous omission even with every smaller ordinal
+available. We have neither ruled this out for arbitrary functions
+nor constructed such an omission. Even an omission would leave
+open whether two extendible tests for one membership decision
+can conflict as in Proposition~\ref{prop:finitevote}.
+
+\titlepart{Status}
+This research preprint was developed with substantial AI
+assistance, including the arguments and their checking.
+It has not undergone independent expert review or proof-assistant
+verification.
+
+\clearpage
+\appendix
+\section{Source conventions and auxiliary theorems}\label{sec:text}
 Page numbers refer to the journal version of \cite{MS}.
 \begin{enumerate}
 \item Definition 1.8 is existential. Before Definition 1.17 on p.~9
@@ -111,7 +1036,7 @@ identity there and appeals to agreement of the interpretations. The
 ensuing parameter computation uses the pointwise image of the old
 pointclass. That image is indeed independent of the ordinal action.
 Equality of the full maps requires more, as the examples in
-Sections~\ref{sec:sharp} and~\ref{sec:global} show.
+Appendices~\ref{sec:sharp} and~\ref{sec:global} show.
 \item Section 7, assertion (a) on p.~41, compares sharp formulas with
 the same finite list of constant symbols. Lemma 9.3 on pp.~48--50
 uses common high cardinals and then arbitrary tuples of uniform
@@ -137,14 +1062,8 @@ It makes the bijection reading of footnote 49 especially natural.
 That paper does not identify $i$ with
 the map in \cite[Definition 1.17]{MS} for arbitrary pairs.
 
-We distinguish two readings. Theorem~\ref{main:one} below states the existence result at the original large cardinal strength. Write $i_\alpha^E$ for the increasing
-enumeration of the full generating indiscernibles for $D^E$ over its
-transitive base, constructed in Section~\ref{sec:sharp}. The unique
-order \emph{isomorphism} of the two full classes gives the term prescription
-\begin{equation}\label{eq:iso}
-       \iota_{EW}(B)=B^W,\qquad \iota_{EW}(i^E_\alpha)=i^W_\alpha .
-\end{equation}
-An order \emph{embedding} allows $i^W_{r(\alpha)}$ on the right for a
+Equation~\eqref{eq:iso} uses the unique order isomorphism.
+An order \emph{embedding} allows $i^W_{r(\alpha)}$ in \eqref{eq:iso} for a
 strictly increasing $r:\Ord\to\Ord$. We require the ordinary base action
 in both cases. The first prescription is the unique one commuting
 with all simultaneous reindexings of the two ordinary term models.
@@ -161,6 +1080,7 @@ trace on $\R^E$. Thus even this example requires deciding membership
 beyond old interpretations. This distinction is responsible
 for the range problem below.
 
+\setcounter{main}{0}
 \subsection{Classification and the weak-to-full comparison}
 Assume ZFC and ordinary Sealing \cite[Definition 1.8]{MS} for
 Theorems~\ref{classification}--\ref{cancel}. A prescribed ordinary map $d_{EW}:D^E\to D^W$ is elementary and sends each
@@ -182,7 +1102,7 @@ transitive bases. The two enumerations play different roles.
 A base substitution $e$ for the family models sends the generators
 to their recomputations, has the ordinary action on the ordinary
 base and preserves the diagram of formulas with base parameters and
-finitely many increasing family indiscernibles. Section~\ref{sec:normal}
+finitely many increasing family indiscernibles. Appendix~\ref{sec:normal}
 makes this a test on sets. Here and below $t$ is a unique definition
 with a default value and $b$ may be a tuple.
 
@@ -236,35 +1156,14 @@ action on all pairs. The resulting lifts compose.
 \end{main}
 
 We prove Theorem~\ref{cancel} by factoring through the common target
-in Section~\ref{sec:weak}. Proposition~\ref{prop:factor} also works
+in Appendix~\ref{sec:weak}. Proposition~\ref{prop:factor} also works
 when the intermediate family action has yet to be constructed.
-Section~\ref{sec:iteration} checks the type and scope of the maps
+Appendix~\ref{sec:iteration} checks the type and scope of the maps
 in the proof of \cite[Theorem 1.19]{MS}.
 
-\subsection{The obstruction for a bijection}
-\begin{main}[First disagreement]\label{main:negative}
-Assume ZFC and ordinary Sealing. Suppose $W$ collapses $\omega_1^E$
-and $\pi:K^E\to K^W$ is elementary with the ordinary base action,
-including $\pi(\Gamma^E)=\Gamma^W$.
-Then \eqref{eq:iso} defines an elementary map and, for
-$\nu=\omega_1^E$,
-\[
- \pi\res i^E_\nu=\iota_{EW}\res i^E_\nu,\qquad
- \iota_{EW}(i^E_\nu)=i^W_\nu
-        < i^W_{\omega_1^W}=\pi(i^E_\nu).
-\]
-In fact the two agree on $L_{i^E_\nu}(\Gamma^E)$.
-Consequently no model of ordinary Sealing satisfies even the weak
-clause with \eqref{eq:iso} prescribed.
-\end{main}
-
-The generator condition is automatic for a lift in Definition 1.17.
-The ordinary models compute their powersets of the reals as their
-respective pointclasses by ordinary Sealing, so any elementary ordinary
-restriction takes one generator to the other.
-
-\subsection{A positive construction in another model}
-We now add the tower hypotheses of Section~\ref{sec:tower}.
+\setcounter{main}{4}
+\subsection{The tower construction with stronger ambient hypotheses}
+We now add the tower hypotheses of Appendix~\ref{sec:tower}.
 The following prescription uses only ordinary data.
 
 Let $\N$ denote the model of \cite[Definition 2.2]{B}.
@@ -289,7 +1188,7 @@ For $W$ small over $E$ set
 The ordinary prescription sends every ordinal $\alpha$ to $s_{EW}(\alpha)$,
 every $B\in\Gamma^E$ to $B^W$, and the named generators to their
 recomputations. The unboundedness and well-definedness assertions are
-proved in Section~\ref{sec:ordinary}.
+proved in Appendix~\ref{sec:ordinary}.
 \end{defn}
 
 The class $S_E$ is maximal among classes of ordinal arguments whose
@@ -300,7 +1199,7 @@ neither $\A$ nor $K$ nor a lift. It is meaningful prior to defining
 the ordinary embedding on arbitrary elements.
 
 \begin{main}[Ordinary comparison]\label{main:ord}
-Under ZFC with a proper class of supercompacts and the tower inputs of Section~\ref{sec:tower}, \eqref{eq:ord} determines a unique
+Under ZFC with a proper class of supercompacts and the tower inputs of Appendix~\ref{sec:tower}, \eqref{eq:ord} determines a unique
 elementary map $d^\kappa_{EW}:D^E\to D^W$ with the prescribed generator and
 ordinal actions. It sends the generating indiscernibles for $D$ in increasing
 order. The maps compose along successive small extensions at the same height.
@@ -343,7 +1242,7 @@ One may also fix the height first for any bounded diagram of
 extensions. No size restriction on the forcing pairs remains, since set
 forcing preserves a tail of the supercompacts. We claim fixed-height
 composition for \eqref{eq:ord}, without claiming that independently
-minimizing the height for each pair respects composition. Section~\ref{sec:global}
+minimizing the height for each pair respects composition. Appendix~\ref{sec:global}
 also gives a globally composable system with a different normalization.
 
 \begin{main}[Nonuniqueness even with composition]\label{main:two}
@@ -356,70 +1255,14 @@ in increasing order. When $\omega_1^E$ is collapsed, the two ordinary
 restrictions are different.
 \end{main}
 
-\subsection{The existence question at one supercompact}
-The stronger ambient hypotheses in the preceding construction can be
-removed for the existence and coherence conclusions. The proof uses
-a different route to the equality of the two family models at a tower.
 
-\begin{main}[One supercompact]\label{main:one}
-Assume ZFC, a supercompact cardinal and a proper class of Woodin
-cardinals. Then in every set-generic extension, including the
-ground, ordinary Sealing holds and
-\[
-      \PP(\R)\cap K=\Gamma,\qquad K\models\AD^+ .
-\]
-For all successive extensions there are coherent elementary maps
-of the family models whose ordinary restrictions take each old
-universally Baire set to its canonical interpretation and send the
-ordinary generating indiscernibles in increasing order.
-The family actions can be chosen independently of the closed
-ultrapower used to construct them. There are two such coherent
-systems with identical family actions, differing on every pair
-collapsing the old $\omega_1$. For each pair one can also specify
-an ordinary map by \eqref{eq:ord} in a sufficiently closed ultrapower
-before constructing its lift.
-\end{main}
-
-This gives a proposed affirmative answer in the very model of
-\cite[Theorem 1.19]{MS} if the ordinary witnesses may be chosen with
-the properties specified in Definition 1.8. Indeed the assumptions
-there imply the hypotheses of Theorem~\ref{main:one} in the
-pre-collapse universe. No claim of a surviving supercompact in
-the final model is involved. Theorem~\ref{main:negative} still
-applies to the more restrictive order-isomorphism prescription.
-
-\titlepart{Scope and proof order}
-Sections~\ref{sec:sharp}--\ref{sec:weak} give the classification and
-weak comparison arguments. Sections~\ref{sec:iteration}--\ref{sec:lists}
-analyze the published comparison and ordered definitions.
-Sections~\ref{sec:tower}--\ref{sec:global} develop the tower construction
-and its connection with $\N$. Sections~\ref{sec:one}--\ref{sec:independent}
-and Appendix~\ref{app:ordinal} give the one-supercompact proof,
-reusing the range argument but avoiding the results about $\N$.
-Section~\ref{sec:chain} proves a completion theorem for the corrected
-iterations on a common diagram. Theorem~\ref{thm:separate}
-shows how to distinguish such an iteration from all the systems
-obtained by retaining indices at a fixed countable stage.
-Section~\ref{sec:graphs} compares the auxiliary graphs, their
-restrictions and the effects of changing the extenders.
-Section~\ref{sec:coordinates} compares the family values with
-Theorem~\ref{main:one} on a class of source definitions. It
-also gives a separate descent theorem and locates a possible
-disagreement at proper stages of the second block.
-
-\titlepart{Antecedents}
-This preprint presents proofs for review. Theorems~\ref{main:ord}--\ref{main:two} use
-the December 27 manuscript \cite{B} as an external input.
-For Theorem~\ref{main:one} we give the needed ordinal argument
-in Appendix~\ref{app:ordinal}. We draw on
-\cite{Steel,Pov,PT}, including the new-sequence result of Woodin and
-Steel \cite[Corollary 4.6]{Steel}. The list and club arguments build
-on the earlier drafts \cite{Cohen,Club}. We give the arguments needed
-from those drafts here. The classification and weak comparison
-results formerly circulated separately and are included with proofs.
-
-\setcounter{tocdepth}{1}
-\tableofcontents
+\titlepart{Dependencies}
+Theorems~\ref{main:ord}--\ref{main:two} use the December 27
+manuscript \cite{B} as an external input. The one-supercompact
+argument uses the local proofs in Appendices~\ref{sec:one},
+\ref{sec:independent} and~\ref{app:ordinal} and the common range
+argument. The list and club arguments build on \cite{Cohen,Club}.
+We give the necessary details here.
 
 \section{Indiscernibles and the ordinary prescription}\label{sec:sharp}
 We give two checks on canonicity. The first uses only the ordinary
@@ -588,7 +1431,7 @@ $q_{\A^E}$ exists in $E$.
 \end{lem}
 \begin{proof}
 Put $X=\Gamma^E$ and first work in a collapse $E[c]$ of $|X|$ to
-$\omega$ as in Section~\ref{sec:lists}. The old base is hereditarily
+$\omega$ as in Appendix~\ref{sec:lists}. The old base is hereditarily
 countable there. Choose a real $r$ coding it with its named generator.
 Every analytic game in $E[c]$ has its payoff in $D^{E[c]}$, and
 a winning strategy in that model wins in $E[c]$ since the two have
@@ -912,7 +1755,7 @@ equals $d$ by agreement on the ordinary base and all ordinals.
 \end{proof}
 
 Thus a failure for a particular map has a bound beyond which even
-these local witnesses fail. For Definition~\ref{def:ord} Sections~\ref{sec:tower}--\ref{sec:coh}
+these local witnesses fail. For Definition~\ref{def:ord} Appendices~\ref{sec:tower}--\ref{sec:coh}
 supply witnesses at every sufficiently large limit level,
 with the same family action. The index-matching map
 of Theorem~\ref{main:negative} fails in the collapse case even when
@@ -926,7 +1769,7 @@ since these inner models need not satisfy Choice. The following
 lemmas concern full class models in a common ambient universe.
 
 Here $M=L(X)$, and we use the witness argument in
-Section~\ref{sec:sharp} for its definable hulls.
+Appendix~\ref{sec:sharp} for its definable hulls.
 
 \begin{lem}\label{crit}
 If $v:M\to M$ is elementary, fixes $B_X$ pointwise and moves an
@@ -2117,7 +2960,7 @@ Enlarge the ordinary construction to
 \]
 This uses no families or range assertion. In a companion,
 $j_E(q_{\Gamma^E})=q_{\Gamma^U}$ by elementarity of the measure
-construction and the club comparison of Section~\ref{sec:sharp}, since
+construction and the club comparison of Appendix~\ref{sec:sharp}, since
 $\Gamma^{M_E}=\Gamma^U$. The transitive constituents added to the
 base are the diagram and finite codes from the old base and syntax.
 The same transfer as in Lemma~\ref{lem:D} holds for $P$, because the
@@ -2141,7 +2984,7 @@ Resume the notation $X=\Gamma^E$ and $\lambda=|X|^E$.
 \begin{lem}\label{lem:list}
 In every $\C_\kappa$-extension $U$ of $E$, the calculation with
 $X$ and the new interpretations in $D^U$ gives exactly the lists
-$\ell_b^E$ of Section~\ref{sec:lists}.
+$\ell_b^E$ of Appendix~\ref{sec:lists}.
 \end{lem}
 \begin{proof}
 Factor through the defining collapse by Lemma~\ref{lem:absorb}.
@@ -2150,7 +2993,7 @@ use of determinacy, integer determinacy for the countability step
 follows from Proposition~\ref{prop:converse} and determinacy in
 $\N$, since the strategies are coded by reals. For the comparison
 use Lemma~\ref{lem:D} at a larger supercompact height and the ordinary
-construction of Section~\ref{sec:ordinary} for the remaining set
+construction of Appendix~\ref{sec:ordinary} for the remaining set
 forcing. Neither step uses the family range theorem.
 \end{proof}
 
@@ -2430,7 +3273,7 @@ The forced trace of Definition~\ref{def:trace} satisfies
 \eqref{eq:range} and belongs to $\A^W$.
 \end{prop}
 \begin{proof}
-Apply Lemma~\ref{lem:two} to the alphabet from Section~\ref{sec:codes}
+Apply Lemma~\ref{lem:two} to the alphabet from Appendix~\ref{sec:codes}
 and
 \[
  R=\{z\in(L^\omega)^E:S_z^E\in Y\},\qquad
@@ -2571,7 +3414,7 @@ They fix every sufficiently large common cardinal. Their ordinary
 restrictions satisfy \eqref{eq:necessity}.
 \end{thm}
 \begin{proof}
-Use the transitive base substitution $e_{EW}$ of Section~\ref{sec:coh}.
+Use the transitive base substitution $e_{EW}$ of Appendix~\ref{sec:coh}.
 Choose any common admissible height. For any finite tuple of strong
 limits of cofinality greater than $\kappa$ in $E$, the two comparisons
 to the common collapse used in that section give the same truth values
@@ -2638,7 +3481,7 @@ For either kind of map $v$, the restriction to $L(X^E)$ satisfies
 In a companion for the tower over $E$ we have
 $j_E(X^E)=X^U$, by Lemmas~\ref{lem:D} and \ref{lem:club}.
 The measure construction and club intersection of
-Section~\ref{sec:sharp} give $j_E(q_{X^E})=q_{X^U}$. This assertion
+Appendix~\ref{sec:sharp} give $j_E(q_{X^E})=q_{X^U}$. This assertion
 concerns the diagram as a set. On its individual old entries the
 map substitutes on syntax and base parameters. In particular it does
 not require the diagram for $\A$ to belong to $K$.
@@ -2651,7 +3494,7 @@ which is a companion over $W$, the two substitutions coincide on the
 extended base by Proposition~\ref{prop:range}, ordinary interpretation,
 and equality of the new diagrams. The comparisons for
 \eqref{eq:transport} and uniquely defined ordinals now follow exactly
-as in Section~\ref{sec:coh}. Lemma~\ref{lem:hull} proves the first
+as in Appendix~\ref{sec:coh}. Lemma~\ref{lem:hull} proves the first
 assertion.
 
 For the second assertion use the same comparison on strong limits
@@ -2807,7 +3650,7 @@ Assume throughout these two sections that $V$ has a supercompact
 $\delta$ and a proper class of Woodin cardinals. Call a universe
 $P$ with these hypotheses at a specified supercompact $\lambda$
 a local ground. In a local calculation use $\lambda$ in place of
-the tower height $\kappa$ of Section~\ref{sec:tower}. In particular
+the tower height $\kappa$ of Appendix~\ref{sec:tower}. In particular
 the members of any finite diagram of extensions of $P$ by forcing
 small at $\lambda$ are themselves local grounds at that height.
 
@@ -3006,7 +3849,7 @@ measure-one descent inequality through $i$. The sequence of the
 image functions belongs to $P[g]$ and precludes a thread there.
 Arity and projection tests are preserved and reflected, so this
 calculation works also for arbitrary codes with the default value
-used in Section~\ref{sec:codes}. Unbounded completeness gives the
+used in Appendix~\ref{sec:codes}. Unbounded completeness gives the
 reverse inclusion by the characterization just used.
 
 The ordinary hierarchies are now identical. Applying the comparison
@@ -3020,7 +3863,7 @@ membership included in the bounds.
 Ordinary Sealing holds in $V$ and all its set extensions.
 \end{prop}
 \begin{proof}
-In a local ground the ordinary part of Section~\ref{sec:ordinary}
+In a local ground the ordinary part of Appendix~\ref{sec:ordinary}
 through the first proof for Theorem~\ref{main:ord} uses only
 Lemma~\ref{lem:oneord}, absorption and the synchronized collapse.
 It supplies an ordinary elementary map for each small pair
@@ -3096,14 +3939,14 @@ $\PP(\R)\cap K=\Gamma$ and $K\models\AD^+$.
 \begin{proof}
 The input to \eqref{eq:star} is now Lemma~\ref{lem:onelist}.
 The code comparison needs only closure, common countable sequences
-and high completeness. In particular Section~\ref{sec:codes} and
+and high completeness. In particular Appendix~\ref{sec:codes} and
 Lemma~\ref{lem:two} work in this local setting. The two checks of
 Proposition~\ref{prop:range} apply with this pointclass and these
 lists. They give the full equality, including membership on new
 codes. The synchronized collapse and composition proofs of
-Section~\ref{sec:coh} use no additional tower height. For the
+Appendix~\ref{sec:coh} use no additional tower height. For the
 ordinary marker statement use the second proof in
-Section~\ref{sec:ordinary}: the measure construction of the
+Appendix~\ref{sec:ordinary}: the measure construction of the
 diagram can use a measurable above the base rank by the proper
 class of Woodins. All club comparisons take place in a common
 outer universe. This proves the embedding assertions.
@@ -3162,7 +4005,7 @@ on the finite powers of $Z$. Choose $Z$ large enough that every
 member of $\Gamma^W$ is represented by a sequence of such labels
 regenerated in $W$. This uses high completeness and small-forcing
 restriction from $W$ to $V$. Also require $i_a(Z)$ large enough
-for the alphabet construction of Section~\ref{sec:codes} inside
+for the alphabet construction of Appendix~\ref{sec:codes} inside
 $P_a[g]$, at completeness $i_a(\rho)$ and height $i_a(\delta)$,
 for both choices. We can increase $Z$ above finitely many ordinal
 bounds, using $i_a(Z)\geq Z$. The completeness is regular internally
@@ -3230,7 +4073,7 @@ In the setting of Theorem~\ref{main:one}, fix presentations of
 $E\subseteq W$ over $V$. For each $Y\in\A^E$ and all sufficiently
 large regular ground $\rho$ and sufficiently large supports $Z$
 (depending on $\rho$), there are two trees in $E$ on the ground
-measure alphabet of Section~\ref{sec:independent} with opposite
+measure alphabet of Appendix~\ref{sec:independent} with opposite
 signs, disjoint and covering in $E$ and $W$. They have the following
 properties.
 \begin{enumerate}
@@ -3242,7 +4085,7 @@ Theorem~\ref{main:one} on $Y$.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-Fix one closed ultrapower as in Section~\ref{sec:independent}.
+Fix one closed ultrapower as in Appendix~\ref{sec:independent}.
 Take $\rho$ above its index size and the sizes of the forcing
 presentations, and increase $Z$ as there. Pull back the trees
 constructed in the inner source extension. To check that the
@@ -3276,7 +4119,7 @@ alone gives the disjoint products but does not show that the other
 action is represented by the proposed trees in $W$.
 
 \section{Completing the corrected comparison on a chain}\label{sec:chain}
-Return to the iteration in Section~\ref{sec:iteration}. We now use
+Return to the iteration in Appendix~\ref{sec:iteration}. We now use
 the initial list of canonical interpretations, and separate its
 consequences from any claim that independently chosen iterations
 give the same diagram. Two issues are important here. A shared
@@ -3286,7 +4129,7 @@ continued by terms.
 
 \subsection{Individual interpretations and their consequences}
 For the first issue take the two-block calculation of
-Section~\ref{sec:iteration} with a common realization ground and
+Appendix~\ref{sec:iteration} with a common realization ground and
 commuting realizations for the two limits. Assume each block has
 the indicated generics and reals, and the first block is a
 derived-model sequence for $E$. Assume that the ground flipping
@@ -3340,7 +4183,7 @@ $Y\in\A^E$ and $B\in\Gamma^E$,
 \]
 where $\leq_W$ denotes Wadge reducibility by a continuous function.
 The same comparison holds for a corrected iteration with the
-base identifications of Section~\ref{sec:iteration} and
+base identifications of Appendix~\ref{sec:iteration} and
 Proposition~\ref{prop:prefix}. In particular, for a weak pair these
 maps agree through every rank below the supremum of the interpreted
 old ranks.
@@ -3612,7 +4455,7 @@ neither choice in \eqref{eq:twolifts} does so.
 \begin{proof}
 In the two universes use stages $a_E,a_W$ equal to the same fixed
 $\gamma$, or to $\nu,\mu$ respectively. On the enlarged bases use
-the family action of Section~\ref{sec:independent} and transport
+the family action of Appendix~\ref{sec:independent} and transport
 the successive diagrams, substituting on their finite entries.
 At a limit send the sequence as a whole to the target sequence.
 Each individual earlier index is countable in the source, hence
@@ -3682,7 +4525,7 @@ the one used to complete a chain. The fixed-height prescription
 at a specified stage.
 
 \section{Which graphs are independent of the construction?}\label{sec:graphs}
-We use the two countable blocks of Section~\ref{sec:iteration} with
+We use the two countable blocks of Appendix~\ref{sec:iteration} with
 the interpreted prefix. There are three maps to distinguish:
 \[
  j:M\to N,\qquad
@@ -3789,7 +4632,7 @@ relation in $W$ therefore defines the restriction.
 The hypothesis about ordinary Sealing for the list argument is
 available, for instance, in the collapse extensions of rocks that
 internally have a supercompact and a proper class of Woodins before
-the collapse, by the ordinary argument of Section~\ref{sec:one}.
+the collapse, by the ordinary argument of Appendix~\ref{sec:one}.
 For the application to a change of tail alone with a fixed first
 generic the ordinary action can also be checked directly. For an
 old $B$ use a bounded initial generic of the source giving its
@@ -4176,270 +5019,7 @@ to remove the bound in this corollary. Both the list lengths
 and $\Delta^E$ are strictly below $(|\Gamma^E|^+)^E$, and a
 shared upper bound gives no inequality between them.
 
-\section{Comparing whole families by their definitions}\label{sec:coordinates}
-
-We give a comparison that tests every member of the target
-pointclass. It imposes a restriction on the \emph{source definition}
-of the family. In particular it has a different scope from
-Proposition~\ref{prop:wedge}, which allows every source family
-but tests only part of the target pointclass. We use the local
-tower results of Sections~\ref{sec:one}--\ref{sec:independent}.
-No correctness of the ordered lists of a countable endpoint
-relative to the external lists will be required.
-
-\subsection{A class of parameters in a collapse}
-Let $T$ be a local ground with distinguished supercompact $\tau$,
-and write $J_T$ for its countable tower action at $\tau$.
-Let $U=T[H]$ be a collapse below $\tau$. Use the following set
-in any universe $R$ where the lists are available.
-\[
-        B^R=(\R^R,\Gamma^R,\A^R,\ell^R).
-\]
-Here $\ell$ is the function of all finite tuples, with values
-the ordered lists of Section~\ref{sec:lists}. A rule $d$ consists
-of a formula for a unique value over
-\[
-      L_{\lambda+\omega}(B^R,b,u),\qquad
-      b\in(\Gamma^R)^\omega,\quad u\in\Ord^\omega .
-\]
-The only named parameters are $B^R,b,u,\lambda$.
-In particular an arbitrary member of $\A^R$ cannot be named. A failed uniqueness test has value $\varnothing$.
-All these operations have a single set satisfaction definition,
-with the syntax as an argument. Finite tuples can be padded.
-
-Define $\mathcal H(T,H)$ to consist of the values in $U$ of these
-rules with
-\begin{equation}\label{eq:support}
-          \lambda=J_T(\zeta),\qquad
-          u(n)=J_T(a(n)),\qquad a\in(\Ord^\omega)^U .
-\end{equation}
-We use the tower function in the \emph{ground}. There is no
-requirement that $a$ belong to $T$. Set
-\[
-    \mathcal F(T,H)=\A^U\cap\mathcal H(T,H).
-\]
-For example, an entry $\ell_b^U(J_T(\alpha))$ belongs to
-$\mathcal F(T,H)$ whenever it is defined. The definition also
-allows indices computed from the parameters in \eqref{eq:support}.
-When the ground and its collapse are transitive set models all
-of this is an external set calculation on those models.
-
-\begin{lem}[Simultaneous tests with ordinal parameters]\label{lem:uniformsign}
-In $T$ fix a bound $\gamma>0$ for the entries of $a$, an ordinal
-$\zeta$, and a rule $d$. Use a ground alphabet $L$ of measures
-of completeness above $\tau$, as in Section~\ref{sec:codes}.
-There is a pair of trees in $T$ on inputs
-$(a,\mathbf y,z)$, where $\mathbf y$ is a sequence of codes
-and $z$ is a single code on $L$. They are disjoint and cover
-in small extensions and in the full collapse. In every full
-collapse the positive sign means
-\begin{equation}\label{eq:rule}
- S_z\in d\big(B,(S_{\mathbf y_n})_{n<\omega},
-                  (J_T(a(n)))_{n<\omega},J_T(\zeta)\big).
-\end{equation}
-Use the empty family if the tuple is invalid or the value is
-not a member of $\A$. Codes and sequences are evaluated in
-the indicated extension.
-\end{lem}
-\begin{proof}
-Interleave the tracks on a disjoint union alphabet using a
-fixed recursive schedule. In $T$ form the predicate on the same
-inputs using $a$ itself and $\zeta$ in place of their images,
-and the ground decoding dictionary. For the collapse formula
-use \eqref{eq:rule}, with the \emph{set} $J_T\res\gamma$ and
-the ordinal $J_T(\zeta)$ among its ground parameters.
-
-Let $j:T\to Q$ be a tower and $U$ a companion. For a possibly
-new input in $U$, the image of its individual letters gives a
-sequence in $Q$. Its ordinal track is exactly the sequence in
-\eqref{eq:rule}. Lemma~\ref{lem:code} identifies each decoded set,
-using the image dictionary in $Q$. The tuples are equal as
-sequences. Lemmas~\ref{lem:oneord} and~\ref{lem:onelist} give
-$B^Q=B^U$. Therefore the two set levels, their satisfaction
-relations, the validity tests and the values agree. This proves
-\eqref{eq:corr} for the indicated ground predicate. Apply
-Lemma~\ref{lem:two}. In particular the proof does not apply
-$j$ to a new sequence as a single object.
-\end{proof}
-
-\subsection{The realization comparison}
-Here are the precise assumptions for the application. Use the two
-blocks of Section~\ref{sec:iteration} with Proposition~\ref{prop:prefix},
-the endpoint identifications, and the compatible lifts to both
-limits, including from proper stages. Write
-\[
- S=M[G_\nu],\qquad S'=N[G],\qquad v=j^+:S\to S',\qquad
-                    p=v\res\A^E.
-\]
-We use the following local hypotheses.
-\begin{enumerate}
-\item The pre-collapse rocks and the realization target $T$ are
-local grounds at their distinguished cardinals. The maps into
-$T$ are elementary and commute, taking these cardinals to $\eta$.
-The two ambient stages are represented by successive small
-extensions $T_E,T_W$ of $T$ at $\eta$. They have the indicated
-pointclasses, family sets and ordinary interpretations. Their
-local family action is the action $h_{EW}$ of
-Theorem~\ref{main:one}.
-\item Use a measure alphabet in the realization ranges containing
-the capture labels, of completeness above $\eta$. We can enlarge
-the support and tag the different arities. The alphabet and the
-decoding convention pull back coherently to the rocks. Use
-the flip and capture calculation of Lemma~\ref{lem:captured}
-for both blocks. Proper stages, their realizations and the
-bounded generics used in a block are available in the corresponding
-ambient extension $T_E$ or $T_W$.
-\end{enumerate}
-In the first item the comparison can be made inside the closed
-ultrapower used for the pair in Lemma~\ref{lem:closed}.
-If the realizations land in a rank segment of it, one needs the
-local computations there. For the assertion about $h$ it suffices
-that the segment and the closed ultrapower agree on the two
-small-extension pointclasses and family sets, with a common
-sufficiently large measure alphabet and the same countable
-sequences on it. Indeed the two local pairs of trees for a given
-family then have identical old signs, and the opposite products
-remain well-founded in the larger target. The alphabet represents
-every target member, so \eqref{eq:saturation} identifies the
-actions. These hypotheses specify the use of a realization target.
-The four identifications on pp.~59--60 of \cite{MS} alone are
-not a statement about its tower computations.
-
-\begin{thm}[Agreement on all tests for a supported family]\label{thm:supported}
-Under the preceding assumptions, for every
-$Y\in\mathcal F(M,G_\nu)$,
-\[
-                         v(Y)=h_{EW}(Y).
-\]
-Consequently independently constructed comparisons agree on
-the intersection of their indicated domains, even with different
-first blocks. If $M,G_\nu\in W$, the graph on this domain belongs
-to $W$. All these partial actions extend simultaneously to the
-coherent maps of Theorem~\ref{main:one} when its hypotheses hold.
-The assertion specifies the family values only.
-\end{thm}
-
-\begin{proof}
-Fix a description \eqref{eq:support} of $Y$ in $S$. We give the
-details of the three transfers involved.
-
-\titlepart{Freezing the parameters at a proper stage}
-A single tagged sum codes the entire tuple $b$ in $\Gamma^E$.
-Capture this sum on the first block, and take a sufficiently late
-finite stage $t$ so that its extension contains a real code for
-the small capture generic. Use the sum as a single parameter
-in Lemma~\ref{lem:uniformsign}, recovering the tuple by its clopen
-sections. This variant of the lemma has the identical proof, since
-the reals in the two companion models agree. Write $y_t$ for
-the transported measure sequence there and $y^*$ for its pointwise
-realization in $T_E$. Its decoded value in $T_E$ is the sum.
-At the first limit its internal value is the same sum, by the
-first-block proof of Proposition~\ref{prop:prefix}.
-
-Increase $t$ to have representatives $\zeta_t,\gamma_t,a_t$
-for $\zeta$, a bound $\gamma$ on $a$, and $a$ itself.
-The first two are ordinals of the rock. For the sequence take
-a name at a stage of the direct limit and evaluate it by the
-compatible generic. All its entries are ordinals of that rock.
-The sequence
-\[
-                  a^*(n)=\sigma_t(a_t(n))
-\]
-is in $T_E$. Both $y^*$ and $a^*$ remain unchanged on taking
-later stages, by commutation on individual entries. The tower
-ordinal function is uniformly defined by its forcing calculation
-in each pre-collapse rock. Thus its restriction to $\gamma_t$
-and its value at $\zeta_t$ transport by elementarity, both along
-the chain and into $T$. This does not require absoluteness of
-that function between a rock and the external universe.
-
-Take the pair of trees of Lemma~\ref{lem:uniformsign} at $t$
-for these bounds and the fixed rule. Its image in $T$ satisfies
-that lemma's collapse specification by elementarity of the
-forcing statement. In $T_E$ specialize the two parameter tracks
-to $a^*,y^*$, leaving the test track $z$ free. Call the resulting
-trees $D_+,D_-$. They cover in $T_E,T_W$ by the lemma, and
-their opposite signs are disjoint.
-
-\titlepart{What a caught test says}
-For $R=E$ or $W$ and $C\in\Gamma^R$, take a capture on the
-corresponding block. At a late proper stage $s$ after $t$ the
-small generic for it is available by a real code. The transported
-sequence $z_s$ has a pointwise realization $z^*$ in $T_R$ with
-$S_{z^*}^{T_R}=C$. The argument of Lemma~\ref{lem:captured},
-starting at the capture stage, identifies the decoded value
-at the corresponding limit with $C$. Only later stages on that
-block are needed for this argument.
-
-The pair transported from $t$ to $s$ classifies the input there.
-Its positive answer is equivalent to $C\in Y$ for the first
-block and $C\in v(Y)$ for the second. Indeed one can carry the
-test to the limit by the compatible lift, with the ordinal
-function fragments just described. The rule at the second
-limit defines $v(Y)$ by elementarity. A witnessing branch at $s$
-can be realized entry by entry in $T_R$. Use trees on ground
-letters with ground witness labels, coding the latter by ordinals
-if necessary. Every finite node is carried to a node by
-$\sigma_s$ and the sequence of images exists in $T_R$. The
-realized tree is the same one obtained at $t$. Consequently
-\begin{equation}\label{eq:onesign}
- z^*\in\pr[D_+]^{T_R}
- \quad\Longleftrightarrow\quad
- \begin{cases}
- C\in Y & (R=E),\\
- C\in v(Y) & (R=W).
- \end{cases}
-\end{equation}
-For a negative answer the branch through $D_-$ and disjointness
-give the reverse implication. We have obtained one correctly
-signed code per set. No generic for the full realization target
-has been extracted from a rock generic.
-
-\titlepart{From one code to all old codes}
-Let $z$ be any sequence of the test labels in $T_E$. Take a
-tower over $T_E$ at $\eta$ and a companion $U$. It is a full
-collapse over $T$ by absorption. In $U$ the sign of $z$ persists
-and tests membership of $S_z^U$ in a \emph{single} family
-defined by \eqref{eq:rule} with the two fixed tracks. By
-Lemma~\ref{lem:code}, writing $k$ for this tower embedding,
-\[
-                   k(S_z^{T_E})=S_z^U .
-\]
-Here one uses the dictionary of regenerated labels in $T_E$.
-In particular, if $S_z^{T_E}\notin\Gamma^{T_E}$, the answer
-is negative since $k(\Gamma^{T_E})=\Gamma^U$. If $S_z^{T_E}=C$
-is in the pointclass, compare $z$ with the first-block $z^*$
-for $C$ in the very same companion. Their values there are both
-$k(C)$. The two signs in $T_E$ must therefore coincide.
-By \eqref{eq:onesign} we have proved
-\[
-             z\in\pr[D_+]^{T_E}\quad\Longleftrightarrow\quad
-                              S_z^{T_E}\in Y
-                   \qquad\text{for every old }z.
-\]
-
-Finally take the local trees of Proposition~\ref{prop:range}
-over $T_E$ for $Y$, using the same labels with the regenerated
-dictionary. One can take a larger alphabet in that proposition
-and restrict to the present one, padding the supports by
-injections. Equivalently apply Lemma~\ref{lem:two} on these
-labels with the uniform value \eqref{eq:star}. The first check
-of Proposition~\ref{prop:range} proves \eqref{eq:saturation}
-on them without any lower bound on the number of labels.
-The opposite products with $D_\pm$ now have ranks in $T_E$.
-Thus in $T_W$ the signs of $D_\pm$ on \emph{every} new sequence
-are those for $h_{EW}(Y)$. Apply the second-block part of
-\eqref{eq:onesign} to each $C\in\Gamma^W$. This proves equality
-of the two families.
-
-For descent, the domain is computed in $W$ from the two set
-models $M,S$ by satisfaction, using the forcing definition of
-$J_M$ in $M$. Restrict the graph of $h_{EW}$ there. Intersection
-and simultaneous extension follow from the same equality and
-the coherence of that system.
-\end{proof}
-
-\subsection{How much of the source does the proof cover?}
+\section{Bounds and descent for partial comparisons}\label{sec:partial}
 
 \begin{prop}[First missing index]\label{prop:firstgap}
 Work in the collapse $U=T[H]$ of the local ground and put
@@ -4573,7 +5153,7 @@ a single such $F$ onto all of $\A^E$.
 
 The following observation applies even to a family not covered
 by Theorem~\ref{thm:supported}. Retain the capture and lift
-conditions of Section~\ref{sec:iteration}. Fix a first block,
+conditions of Appendix~\ref{sec:iteration}. Fix a first block,
 including $G_\nu$, in $W$. For a family $Y$ and a test
 $C\in\Gamma^W$ consider a finite continuation after the first
 limit. Include the realization data, the compatible generic up
@@ -4631,143 +5211,42 @@ Theorem~\ref{thm:baseonly} to be checked. For the families in
 Theorem~\ref{thm:supported} both issues are bypassed by comparison
 with a single system already defined on every pair.
 
-\subsection{A stationary test in the uncollapsed source}
-There is a way to investigate the remaining coverage issue without
-first building either block. Allow supports consisting of sets of
-ordinals of size less than $\tau$, using bijections to reindex
-the usual countable tower. For $y$ a countable set of ordinals
-in $T$, let $D_T(y)$ be the set of families obtainable by the
-rules above in $T$ with arbitrary $b\in(\Gamma^T)^\omega$,
-$u\in y^\omega$ and height parameter $\lambda\in y$.
-Here there is \emph{no} tower action in the definition of $D_T(y)$.
-
-\begin{thm}[Ground criterion for coverage]\label{thm:groundtest}
-For a local ground $T$ the following are equivalent.
-\begin{enumerate}
-\item In the collapse below $\tau$, every family belongs to
-$\mathcal F(T,H)$.
-\item For every support $X$, stationary $a\subseteq\pw(X)$
-and $f:a\to\A^T$, there is a support $Z\supseteq X$ such that
-the following set is stationary in $\pw(Z)$ in $T$:
-\[
- \{y:y\cap X\in a,\quad f(y\cap X)\in D_T(y)\}.
-\]
-\end{enumerate}
-Thus one may enlarge the support but only use ordinal parameters
-from the countable sample. The assertion in (2) is a statement
-in $T$ about its own families, without generic embeddings as
-parameters.
-\end{thm}
+\subsection{An example using only the supremum of the sample}
+\begin{prop}\label{prop:supcase}
+If $\cf^T(\vartheta)>\omega$, there is a function on
+$\pw(\vartheta)$ for which the original test holds on a club
+of an enlarged support and the finite-range test fails on
+every enlarged support.
+\end{prop}
 \begin{proof}
-Let $j:T\to Q$ be a tower embedding, with full forcing extension
-$F$ and companion $U$. In their common extension we have
-\begin{equation}\label{eq:seedunion}
-          \mathcal F(T,H)
-              =\bigcup_{Z\in T,\ |Z|^T<\tau,\ Z\subseteq\Ord}
-                           D_Q(j\im Z).
-\end{equation}
-This notation ranges over ground supports. Each seed is countable
-in $Q$. The evaluations in $Q$ and $U$ agree by equality of $B$
-and absoluteness of the set levels. In detail, countable ordinal
-sequences are shared, and countable tuples from the common
-pointclass are shared by tagged sums. Each ordinal in a seed
-is a $J_T$-value. Its unique preimage, for a sequence of such
-values, can be recovered in $U$ from the ground tower function.
-This proves inclusion from right to left.
+Suppose now that $\cf^T(\vartheta)>\omega$ and use
+$X=\vartheta$. For each $x\in\pw(X)$ choose a finite tuple
+$b_x$ whose list contains a code of length $\sup(x)+1$.
+Let $f(x)$ be the \emph{first} such code on that list.
+An enumeration of a nonempty $x$ supplied as the ordinal
+sequence, together with $b_x$, computes $f(x)$. The rank test
+can be performed over one sufficiently high level for all
+$x$. Indeed in $L(B^T)$ the valid codes have their rank
+functions, and all the computations on this set of codes can
+be collected. Existence of a rank onto the proposed length
+with the specified comparison relation is an absolute
+certificate. Add the one height to the support and require it
+in the sample. The original test holds on a club.
 
-Conversely a sequence $a$ from \eqref{eq:support} in $U$ has
-range included in a ground set of size below $\tau$. Take a
-name and collect the possible values on countably many deciding
-antichains, using the chain condition and regularity. Adjoin
-$\zeta$ to this ground set. The resulting seed supplies the
-entire ordinal track and height in $Q$, proving the other
-inclusion. All comparisons here concern existing set values
-in the respective models. The notation in \eqref{eq:seedunion}
-does not require forming a set of all supports.
-
-Assume (1), and take a tower generic containing $a$. The family
-$j(f)(j\im X)$ belongs to $\A^Q=\A^U$. Choose a support $Z$
-in \eqref{eq:seedunion} witnessing its membership, enlarging it
-to contain $X$. The seed $j\im Z$ then belongs to the image of
-the set in (2), since $(j\im Z)\cap j(X)=j\im X$. A ground
-nonstationary set cannot have this property, by applying $j$ to
-closure functions witnessing nonstationarity. This gives (2).
-
-Conversely take a tower name for a family in the ultrapower.
-Below any condition forcing this, refine to a stationary $a$
-on a support $X$ where the name is $j(f)(j\im X)$, with
-$f:a\to\A^T$, by the ultrapower representation and the seed
-test. Apply (2). The displayed stationary set is a stronger
-condition forcing membership in $D_Q(j\im Z)$. This proves
-density for each name. Hence every member of $\A^Q$ is on the
-right of \eqref{eq:seedunion}. The companion satisfies (1).
-The assertion in the collapse is a sentence with fixed ground
-parameters, using ground definability for the function $J_T$.
-Weak homogeneity gives (1) in every collapse.
+If the finite-range test succeeded on a stationary set, pressing
+down as in Theorem~\ref{thm:finitetracks} would put the values
+there in a single $\mathcal R_Z$. Their lengths are unbounded
+in $\vartheta$ since for each $\beta<\vartheta$ we may require
+$\beta\in y\cap X$. This contradicts the bound.
 \end{proof}
 
-For instance (2) holds for an individual $f$ if there is a
-stationary part on which all its values have descriptions with
-ordinal parameters drawn from $x$ together with a fixed
-\emph{countable} ground set $c$. Enlarge the support by $c$
-and intersect with the club of samples including $c$.
-The same argument with an uncountable $c$ fails, even when
-$|c|<\tau$. The theorem does not establish (2) for arbitrary
-$f$. Nor would failure of this sufficient method for comparing
-iterations by itself exhibit conflicting family values.
-
-\section{Conclusion}\label{sec:conclusion}
-\begin{enumerate}
-\item For an existential ordinary witness with the interpretation
-action of \cite[Definition 1.8]{MS}, Theorem~\ref{main:one} covers
-the model in Question 1.20 and all its successive extensions. The
-positive argument gives a coherent choice. Its main additional steps
-are the agreement of lists in Lemma~\ref{lem:onelist} and independence
-of the comparison in Section~\ref{sec:independent}.
-\item Matching all external ordinary indices is impossible even for
-weak lifting, by Theorem~\ref{main:negative}. Theorems~\ref{test},
-\ref{weak} and~\ref{cancel} address a given ordinary prescription.
-Theorem~\ref{thm:baseonly} treats weak base values alone.
-\item The literal enumeration obstruction in
-Theorem~\ref{thm:literal} does not refute the published weak
-theorem. With interpreted entries, Proposition~\ref{prop:prefix}
-verifies the ordinary set action from shared capture data.
-Theorems~\ref{thm:rawfailure} and~\ref{thm:branchsplit} show
-that the whole auxiliary graphs need not agree or descend.
-The first result changes the tail generic. The second varies
-the sealing extenders at the one-step construction.
-\item For the restriction actually relevant to the lifting clause,
-Theorem~\ref{thm:generic} removes the choice of generic for a
-fixed transition. Theorem~\ref{thm:delta} gives a common descending
-restriction for different transitions on the ordinary hierarchy.
-Theorem~\ref{thm:chain} preserves all specified values on a
-single commuting diagram. Theorem~\ref{thm:descent} proves
-descent in the absence of new countable sequences and finite
-agreement for the collapse used on p.~59. Under the copy
-hypotheses Theorem~\ref{thm:separate} excludes the stated
-index prescriptions.
-\item On the families $\mathcal F(M,G_\nu)$,
-Theorem~\ref{thm:supported} proves agreement on every target
-set, descent and simultaneous coherent extension under its
-realization assumptions. Proposition~\ref{prop:firstgap}
-constrains a first missing index. Theorem~\ref{thm:onefamily}
-gives descent on each collection indexed in $K^E$ by $\Gamma^E$
-without the tower condition. Theorem~\ref{thm:groundtest}
-characterizes coverage by a stationary test in the source rock.
-We have neither shown that the
-comparison covers every family nor found opposite extendible
-tests as in Proposition~\ref{prop:finitevote}. The unrestricted
-claim for independently prescribed iterations remains open,
-including the stronger requirement on the entire family
-hierarchies.
-\end{enumerate}
-
-\titlepart{Preparation}
-This research draft was developed with substantial AI assistance,
-including the mathematical arguments and their checking. It has not
-undergone independent expert review or proof-assistant verification.
-
-\appendix
+This particular rank example uses the cofinality assumption.
+The diagonal function of Theorem~\ref{thm:finitetracks} requires
+only failure of the cover. Both pass the countable-parameter
+test. In particular
+pressing down coordinate by coordinate and intersecting the
+resulting decreasing stationary sets would not prove the desired
+implication.
 
 \section{The local ordinal calculation}\label{app:ordinal}
 This appendix spells out the argument of \cite[Theorem 2.16 through Lemma 2.21]{B}, following the earlier presentation in \cite{Club}, at a single supercompact $\delta$. We use closure operations explicitly so that the truncated functions needed in the end-extension argument are available. We work over $U$, suppressing it from notation.

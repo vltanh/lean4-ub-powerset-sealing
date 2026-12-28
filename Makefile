@@ -1,9 +1,13 @@
 PDFLATEX ?= pdflatex
 TEXFLAGS ?= -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all paper clean
+.PHONY: all paper lean clean
 
 all: paper
+
+lean:
+	lake build
+	lake env lean Audit.lean
 
 paper:
 	cd paper && $(PDFLATEX) $(TEXFLAGS) FullSealing.tex

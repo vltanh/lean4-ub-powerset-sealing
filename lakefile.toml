@@ -1,0 +1,6 @@
+name = "sealing"
+version = "0.1.0"
+defaultTargets = ["Sealing"]
+
+[[lean_lib]]
+name = "Sealing"

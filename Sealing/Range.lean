@@ -1,4 +1,5 @@
 import Sealing.Branches
+import Sealing.Homogeneity
 
 /-!
 The descent argument for Proposition 3.2. No surjectivity on sets of reals
@@ -44,6 +45,33 @@ theorem Tower.injective (j : Tower W M) {F H} (eq : j.family F = j.family H) :
   intro p
   rw [← j.member, ← j.member, eq]
 
+/-- Two dictionaries on the same real universe. The inputs describe
+each decoder separately and give a level comparison at each real. -/
+structure DecodeData (M : Ground.{u}) (c : Chart M L T) (m : Chart M I S)
+    (f : L → I) where
+  R : Type u
+  X : Type u
+  Y : Type u
+  members : M.Point → R → Prop
+  ext : Function.Injective members
+  valid : Stream L → Prop
+  targetValid : Stream I → Prop
+  arity : ∀ x, c.input x → (valid x ↔ targetValid (f ∘ x))
+  source : Stream L → R → Chain X
+  target : Stream I → R → Chain Y
+  readSource : ∀ x, c.input x →
+    members (c.decode x) = (fun r => valid x ∧ (source x r).good)
+  readTarget : ∀ z, m.input z →
+    members (m.decode z) = (fun r => targetValid z ∧ (target z r).good)
+  compare : ∀ x, c.input x → ∀ r, valid x → ChainCopy (source x r) (target (f ∘ x) r)
+
+theorem DecodeData.agree {c : Chart M L T} {m : Chart M I S} {f : L → I}
+    (a : DecodeData M c m f) (x) (hx : c.input x) (hy : m.input (f ∘ x)) :
+    m.decode (f ∘ x) = c.decode x := by
+  apply a.ext
+  rw [a.readSource x hx, a.readTarget _ hy]
+  exact (decode_equal (a.arity x hx) _ _ (a.compare x hx)).symm
+
 /-- Raw data before descent. 'forced' tests an old UB set by the
 collapse forcing relation. 'star' is the companion's computed family.
 The companion and tower target have a common pointclass and family
@@ -65,16 +93,24 @@ structure Descent (W M : Ground.{u}) where
   oldInput : ∀ x, w.input x → c.input x
   oldWitness : ∀ y, w.witness y → c.witness y
   sameTrees : w.trees = c.trees
-  oldDecode : ∀ x, w.input x → c.decode x = j.point (w.decode x)
   transfer : ∀ (F : W.Fam) (φ : Test), Sentence w F φ ↔ Sentence m (j.family F) φ
   lift : Copy c.trees m.trees
   inputClosure : ∀ x, c.input x → m.input (lift.input ∘ x)
   witnessClosure : ∀ y, c.witness y → m.witness (lift.witness ∘ y)
-  newDecode : ∀ x, c.input x → m.decode (lift.input ∘ x) = c.decode x
+  oldImage : ∀ x, w.input x → m.decode (lift.input ∘ x) = j.point (w.decode x)
+  dictionary : DecodeData M c m lift.input
   stages : StageData c star.val
 
 namespace Descent
 variable (d : Descent W M)
+
+theorem newDecode (x) (hx : d.c.input x) :
+    d.m.decode (d.lift.input ∘ x) = d.c.decode x :=
+  d.dictionary.agree x hx (d.inputClosure x hx)
+
+theorem oldDecode (x) (hx : d.w.input x) :
+    d.c.decode x = d.j.point (d.w.decode x) :=
+  (d.newDecode _ (d.oldInput x hx)).symm.trans (d.oldImage _ hx)
 
 theorem trace_iff (p : W.Point) :
     W.mem d.trace p ↔ M.mem d.star.val (d.j.point p) := by

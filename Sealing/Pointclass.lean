@@ -1,4 +1,5 @@
 import Sealing.Branches
+import Sealing.Games
 
 /-! The singleton argument of O.6. For each forcing bound the choice
 of the closed inner universe may be different. A context specifies
@@ -67,12 +68,18 @@ theorem LocalTrees.baire {b : Bound L} {A : Stream L → Prop} (c : LocalTrees b
       | false => exact False.elim (hn v)
 
 /-- Inputs from O.4 and O.6. The digit alphabet is ω in the intended
-interpretation. Determinacy transfer is a separate set-theoretic input. -/
+interpretation. The coded games and the equivalence with each model’s semantics are inputs. -/
 structure RealData (G : Ground.{u}) where
   inK : G.Point → Prop
   inD : G.Point → Prop
   ordinaryAD : Prop
   familyAD : Prop
+  games : GameCodes G.Point
+  smallCodes : games.Borel → Prop
+  bigCodes : games.Borel → Prop
+  upward : ∀ b, smallCodes b → bigCodes b
+  ordinaryMeaning : ordinaryAD ↔ games.ADplus inD smallCodes
+  familyMeaning : familyAD ↔ games.ADplus inK bigCodes
   ordinary : ordinaryAD ∧ ∀ a, inD a ↔ G.ub a
   inclusion : ∀ a, inD a → inK a
   Digit : Type u
@@ -84,7 +91,6 @@ structure RealData (G : Ground.{u}) where
   bound : Size → Bound Digit
   characterization : ∀ a, G.ub a ↔ ∀ i, BaireAt (bound i) (hasReal a)
   produce : ∀ i (Y : Family G), LocalTrees (bound i) (fun x => G.mem Y.val (singleton x))
-  transferAD : ordinaryAD → (∀ a, inD a ↔ inK a) → familyAD
 
 def RealData.conclusion (r : RealData G) :=
   (r.ordinaryAD ∧ ∀ a, r.inD a ↔ G.ub a) ∧
@@ -103,7 +109,7 @@ theorem RealData.sealed (r : RealData G) : r.conclusion := by
       rw [← he]
       exact (r.produce b Y).baire
     · exact fun hu => r.inclusion a ((r.ordinary.2 a).mpr hu)
-  exact ⟨r.ordinary,eq,r.transferAD r.ordinary.1
-    (fun a => (r.ordinary.2 a).trans (eq a).symm)⟩
+  exact ⟨r.ordinary,eq,r.familyMeaning.mpr (GameCodes.transfer
+    (r.ordinaryMeaning.mp r.ordinary.1) (fun a => (r.ordinary.2 a).trans (eq a).symm) r.upward)⟩
 
 end Sealing.Positive

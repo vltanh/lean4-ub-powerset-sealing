@@ -26,3 +26,15 @@ import Sealing
 #print axioms Sealing.Positive.Span.index
 #print axioms Sealing.Positive.System.compose
 #print axioms Sealing.Positive.theorem1_2
+
+#print axioms Sealing.Positive.ChainCopy.correct
+#print axioms Sealing.Positive.DecodeData.agree
+#print axioms Sealing.Positive.Approximation.simultaneous
+#print axioms Sealing.Positive.Approximation.by_seed
+#print axioms Sealing.Positive.Approximation.ordered_lists
+#print axioms Sealing.Positive.invariant_ordinals
+#print axioms Sealing.Positive.recover_graph
+#print axioms Sealing.Positive.GameCodes.criterion
+#print axioms Sealing.Positive.GameCodes.transfer
+#print axioms Sealing.Positive.simultaneous_lifts
+#print axioms Sealing.Positive.Approximation.projection

@@ -65,9 +65,9 @@ together with the lift, we give a proposed proof of coherent
 existence from a supercompact cardinal and a proper class of
 Woodin cardinals. The extra step beyond Tower Sealing is a range
 identity for a specified family. Two trees certify its membership
-decisions on the whole target pointclass. We give a direct
-comparison on common fixed cardinals and formalize the deductions
-from explicit comparison hypotheses in Lean.
+decisions on the whole target pointclass. With a proper class
+of supercompacts the argument extends to every family in the
+Berkeley model. Lean checks conditional forms of the comparisons.
 \end{abstract}
 \maketitle
 
@@ -725,13 +725,15 @@ The first witness fixes $\lambda$ by its action on $i^E_\lambda$,
 the second by its action on $k^E_\lambda$.
 \end{proof}
 
-Under the hypotheses of Theorem~\ref{main:one}, this contrast
-occurs on every weak pair. Return to the family $\Gamma^E$ from
-the introduction. Both witnesses send it to $\Gamma^W$, including
-the singleton of every new real. They also agree on every old
-universally Baire set. Nevertheless, their different values at
-$i^E_\nu$ decide which of these two witnesses can extend to all
-definable families.
+\titlepart{One ordinary choice for several models}
+Under a proper class of supercompacts, Theorem~\ref{thm:berkeley}
+extends the family comparison to $\PP(\Gamma)\cap N$, where $N$
+is the Berkeley model. For each fixed finite fragment of its
+language one ordinary system works simultaneously for the family
+collections defined in that fragment. Every sufficiently large
+fragment includes the uB-powerset. This supplies a rule specified
+before choosing a collection, without asserting that a previously
+chosen iteration map follows it.
 
 \clearpage
 \pdfbookmark[1]{Guide to the appendices}{guide}
@@ -781,6 +783,7 @@ argument apply with one supercompact cardinal.
 \guidehead{Verification and sources}
 \guideentry{app:lean}{Scope and hypotheses of the Lean proofs}
 \guideentry{app:verification}{Tower Sealing, the range identity and a direct comparison}
+\guideentry{app:berkeley}{The Berkeley model and simultaneous comparisons}
 \par\noindent\hspace*{2em}\hyperref[sec:bib]{References}\nobreak
   \leaders\hbox to .7em{\hss.\hss}\hfill\nobreak
   \makebox[1.8em][r]{\pageref{sec:bib}}\par
@@ -3054,7 +3057,14 @@ $P$. Call it $u_n$. By coherence the inequalities for the $u_n$ hold
 on sets belonging to the old measures. Transfer these individual
 inequalities and use closure to put the sequence of $j_P(u_n)$ in
 $M_P$. A thread through the comparison sets would contradict
-well-foundedness of the ordinals. This proves \eqref{eq:code}.
+well-foundedness of the ordinals. More explicitly, the large set of
+agreement at level $n+1$ is intersected with the pullback of the
+large set of agreement at level $n$ and with the old descent test
+for the ranks. The resulting inequality for the $u_n$ is itself
+a ground predicate on level $n+1$. Since its extension is large
+for the generated measure, it belongs to the ground measure.
+No single condition deciding infinitely many ranks is needed.
+This proves \eqref{eq:code}.
 \end{proof}
 
 \section{Two trees for the range argument}\label{sec:range}
@@ -3675,6 +3685,19 @@ calculation works also for arbitrary codes with the default value
 used in Appendix~\ref{sec:codes}. Unbounded completeness gives the
 reverse inclusion by the characterization just used.
 
+For the use of ranks here, the poset of the presentation has
+size below $\rho$ in $V$. Choose for each node a condition in
+the actual generic deciding the rank at that node. A fiber of
+this choice is large by completeness in the extension. The partial
+function of values forced by that one condition is in $V$. Its
+extension by zero therefore gives the required approximation.
+The level inequalities for these ground functions transfer through
+$i$ individually, even when their sequence belongs only to $V[g]$.
+This is the same calculation as in Lemma~\ref{lem:code}. In the
+positive direction one shrinks the selected target sets separately,
+so no simultaneous representation of a new sequence by an old
+function on $I$ is being assumed.
+
 The ordinary hierarchies are now identical. Applying the comparison
 again after each defining collapse gives identical parameters and
 the same calculation of each ordered list. The club assertion is
@@ -3747,6 +3770,14 @@ the identical ordinary model and parameters, hence the same test,
 and the answer transfers. This proves the assertion for every
 ordinal, including the domain test.
 
+For clarity about this use of closure, with $\xi$ fixed include
+the support $\Gamma\sqcup\xi$, its countable subsets and all functions
+on its finite powers in the hereditary size bounds of
+Lemma~\ref{lem:closed}. Include names for these bounds before taking
+the ultrapower. Inside the ultrapower the support is small at the
+new height. The same club witnesses now work outside. There is no
+choice of one small height above all ordinals.
+
 In the tower comparison $M$ satisfies the local hypotheses by
 elementarity and $F$ is a set extension of a local ground.
 Thus both compute their lists by the tests just proved. The ordinary
@@ -3802,16 +3833,35 @@ forcing on $\zeta$, and the same nice-name argument as in
 Lemma~\ref{lem:closed} makes them work in the local ground.
 This proves universal Baireness.
 
-Since $D\subseteq K$ and both have the same reals and sets of
-reals, ordinary determinacy, dependent choice for reals and
-infinity-Borel codes transfer from $D$. For ordinal determinacy
-below $\Theta$ the models agree on $\Theta$ by coding
-prewellorderings. Use a surjection from the reals in $D$ onto the
-move ordinal. Countable sequences of moves lift to sequences of
-reals in the ambient ZFC universe. They therefore belong to $D$,
-and a continuous payoff map in $K$ belongs to $D$ by coding its
-pulled-back graph by a set of reals. The strategies from $D$ work
-in $K$. This gives $\AD^+$.
+We verify the transfer of $\AD^+$ from $D$ to $K$ in detail,
+using the formulation in \cite[Definition 7.3]{LarsonAD}. The models
+are transitive, have all ordinals, and $D\subseteq K$. The equality
+of sets of reals proved above includes relations on finite tuples of
+reals via the usual coding. A serial relation on reals in $K$ therefore
+belongs to $D$ and remains serial there. Its dependent choice sequence
+in $D$ works in $K$. Strategies in integer games are real codes.
+An infinity-Borel code $(S,\varphi)$ in $D$ for a given set of reals
+works unchanged in $K$ since both compute $L[S,x]$ identically for
+every real $x$.
+
+A prewellordering of the reals is coded by a set of reals. Its order
+type is absolute by uniqueness of the ordinal collapse of the quotient.
+Thus the two models compute the same $\Theta$. Fix a nonzero
+$\lambda<\Theta$ and choose in $D$ a surjection $q:\R\to\lambda$.
+Each play $x\in\lambda^\omega$ in the ambient universe is $q\circ u$
+for a sequence $u$ of reals, by ambient choice. A single real codes
+$u$, so every play belongs to $D$. For a continuous map
+$f:\lambda^\omega\to\R$ in $K$ the relation
+\[
+       (u,y)\longmapsto [f(q\circ u)=y]
+\]
+is coded by a set of reals in $K$, hence in $D$. In $D$ recover
+$f(x)=y$ by asking for a code $u$ in this relation with
+$q\circ u=x$. Continuity is absolute by the finite prefix test
+on the common plays. The payoff set of reals also belongs to $D$,
+so ordinal determinacy there gives a strategy. The entire strategy
+belongs to $K$ and wins against the same plays. This completes
+the transfer. No section of $q$ in either determinacy model was used.
 \end{proof}
 
 \section{Comparing two closed ultrapowers}\label{sec:independent}
@@ -5207,8 +5257,16 @@ transports nodes and proves branch preservation.
 
 In \texttt{Range.lean}, \texttt{Descent} separates the charts in
 $W,U,M_W$. The hypotheses supply the forcing test and its decision
-on old universally Baire points, both decoding comparisons,
-closure and elementarity for the indicated formula fragment.
+on old universally Baire points, the image computation on old
+codes, closure and elementarity for the indicated formula fragment.
+For new codes \texttt{DecodeData.agree} uses the definition of each
+decoder and the level data of \texttt{Homogeneity.lean}.
+\texttt{ChainCopy.correct} sends threads forward and rules out a
+reverse failure by choosing ground approximations separately
+at each level. The supplied inputs include the extraction of ranks
+from failure, the small decision partitions and concentration,
+cofinality on measure-one sets, and elementarity on individual
+ground inequalities.
 For companion coverage, \texttt{StageData} supplies a bounded
 stage with a deciding name and a certificate for each code,
 together with a rank excluding opposite signs.
@@ -5247,10 +5305,37 @@ persistence of witnesses to prove ground correctness and
 complementarity in each outer extension at the given bound.
 \texttt{RealData.sealed} applies this to the singleton family
 using the ordinary result, internal coding and the tree
-characterization. It derives equality of the sets of reals
-and invokes a supplied determinacy transfer.
+characterization. It derives equality of the sets of reals.
+In \texttt{Games.lean}, \texttt{recover\_graph} and
+\texttt{GameCodes.criterion} check recovery along a surjection and
+the test for winning on real codes. \texttt{GameCodes.transfer}
+uses the common game semantics and upward inclusion of Borel
+codes. The interpretation of these coded statements as $\AD^+$
+in the two inner models remains an input.
 \texttt{theorem1\_2} combines these deductions with the existence
 of the maps, their restrictions and the two marker laws.
+
+\titlepart{Independent supporting lemmas}
+In \texttt{TowerCut.lean}, \texttt{invariant\_ordinals} derives
+equality of two ordinal actions from the inclusion argument, the
+truth lemma and the seed order types in Appendix~\ref{app:ordinal}.
+The existence of the auxiliary generics and the amalgamation
+property are inputs. In \texttt{Lists.lean}, \texttt{by\_seed}
+isolates the stationary exception argument.
+\texttt{Approximation.ordered\_lists} constructs a common countable
+closure, as a union of finite stages, to compare the domain and
+membership bits of two presentations. These are separate lemmas.
+The construction of a list from a collapse and the realization of
+the seed hypotheses are on paper. The projection law in
+Appendix~\ref{app:berkeley} is formalized as
+\texttt{Approximation.projection} in \texttt{Projection.lean}.
+It constructs the closed preimage by finite hulls and proves both
+directions for arbitrary surjections.
+In \texttt{Fragments.lean}, \texttt{simultaneous\_lifts} proves
+the simultaneous restriction in Theorem~\ref{thm:berkeley}
+from a common term system and uniform definitions of the domains,
+membership and relativized tests. The construction from the Berkeley
+model is on paper.
 
 \titlepart{Boundary}
 The Lean statements quantify over structures and set-indexed
@@ -5258,7 +5343,7 @@ diagrams in a metatheory. Formula numbers in the positive argument
 index supplied semantics. No satisfaction theory for class models
 is formalized. Realizing these hypotheses from large cardinals,
 constructing the generics, inner models, sharp diagrams, trees and
-ranks, proving determinacy transfer, and defining the classes in the
+ranks, verifying the coding of games, and defining the classes in the
 target universe are set-theoretic parts of the paper. The audit
 checks the conditional deductions only. In particular it gives no
 machine proof of Question~1.20 from ZFC and large cardinals.
@@ -6082,8 +6167,10 @@ The ingredients have distinct precedents. The generic
 correctness argument for predicates of reals is due to Woodin
 \cite[Theorem 4.2]{Steel}. Correctness for new sequences of old
 measures is due independently to Woodin and Steel
-\cite[Corollary 4.6(1)]{Steel}. For the use of labels of arbitrary
-rank see also the argument cited in Appendix~\ref{sec:range}.
+\cite[Corollary 4.6(1)]{Steel}. Appendix~\ref{app:berkeley}
+compares the precise restriction to real inputs in
+\cite[Theorem 2.10]{B} with the use of labels of arbitrary rank
+in Lemma~\ref{lem:two}.
 The use of products of trees and the substitution of terms on
 indiscernibles are standard. The particular deduction here requires
 the ordered list comparison, an invariant ordinal for the entry,
@@ -6198,6 +6285,327 @@ pointclass and determinacy clauses one still needs the singleton
 test and transfer in Proposition~\ref{prop:onelocal}. None of
 these steps requires that the family sharp belong to $K$.
 
+\section{The Berkeley model and simultaneous comparisons}\label{app:berkeley}
+
+\subsection{Comparison with Theorem 2.10}
+Here we use the twenty-page version of \cite{B} dated December 27,
+2026. Write $N$ for its inner model and $\N=(N,\vec F\cap N)$ for
+the structure with the club predicate of Definition 2.2 there.
+The ambient hypothesis on p.~2 of that manuscript is a proper class
+of supercompact cardinals.
+
+Theorem 2.10 of \cite{B}, pp.~4--5, starts with $A\subseteq\R$
+in $N$ and ends with universal Baireness of $A$. In its equation
+(1) a small extension tests a real $x$ against the tower image
+$j(A)$. The choice of the collapse parameter comes from a canonical
+set of ordinals defining $A$. The proof uses the equality of the
+expanded structures in Theorem 2.3 and invokes the proof of Woodin's
+tree production lemma. Its use of a small generic inside the tower
+extension is justified by coding the filter on a small ordinal
+presentation. It is countable there, and the companion has the
+same countable ordinal sequences. Lemma~\ref{lem:absorb} then gives
+the required factorization.
+
+There are three different conclusions to keep apart.
+\begin{enumerate}
+\item In \cite[Theorem 2.10]{B} the input $x$ is fixed by the tower
+when old. For new reals the same finite digits are available on
+both sides.
+\item For the input $z$ in Lemma~\ref{lem:two}, even an individual
+letter can move. The correct test in the first tower is
+$z^\uparrow\in j_E(R_Y)$. Lemma~\ref{lem:code} identifies the
+decoded value. Replacing $z^\uparrow$ by $z$ would have no general
+justification.
+\item Proposition~\ref{prop:range} asks for a preimage in $W$ under
+a second tower. Even after constructing the trees, this requires
+\eqref{eq:sound} on all old codes and a sign on every target member.
+The preimage question does not occur in \cite[Theorem 2.10]{B}.
+The other nearby results have different conclusions. Lemma 2.6
+there gives invariance of an old trace, Theorem 2.5 compares the
+theory of $\N$, and Theorem 2.29 identifies the collections of
+canonical subsets of ordinals. None asserts the required two-tower
+factorization of a specified family.
+\end{enumerate}
+
+Thus the choice of an invariant collapse parameter and the
+tree-production method have direct precedents. The additional
+deduction is the transport of two tests through a second embedding
+on the full alphabet. In particular one cannot replace the alphabet
+by reals simply by collapsing $|\Gamma^E|$. The dictionaries may
+use ultrafilters on sets arbitrarily far above that collapse.
+
+\subsection{Local inputs and the order of the proof}
+The following checks explain why Theorem~\ref{main:one} does not
+use the global invariance of $\N$ at one supercompact.
+\begin{enumerate}
+\item In \cite[pp.~7--10]{B}, Theorem 2.16 supplies the canonical
+auxiliary generic. Lemmas 2.19--2.21 yield monotonicity under
+inclusion and hence Theorem 2.3(1). For each fixed bound $\lambda$
+this calculation uses a normal fine measure at the \emph{same}
+supercompact on $\mathcal P_\kappa(V_{\lambda+\omega})$.
+Appendix~\ref{app:ordinal} uses a version with explicit closure
+operations. In particular it proves only the amalgamation needed
+for monotonicity, without invoking the stronger hull equality in
+Lemma 2.19. Given two tower generics, vary $\lambda$ above an
+arbitrary test ordinal $\xi$. The ground forcing test there for
+$J(\alpha)\leq\xi$ is identical for both generics. These upper
+cuts determine $J$.
+\item Theorem 2.31 of \cite{B}, pp.~14--15, states both properness
+and countable distributivity for the common extension. In
+Lemma~\ref{lem:oneord} only the latter comparison is used for
+the lists. Its proof gives the end-extension argument over the
+tower extension and uses the bounded capture of sequences from
+\cite[proof of Theorem 6.2]{Toronto}. A supercompact is a Woodin
+limit of Woodins. Indeed its strongness gives Woodinness, and
+reflection of this fact in an ultrapower containing a sufficiently
+large rank segment gives unboundedly many Woodins below it.
+The pointclass computation uses \cite[Theorem 3.4]{Pov} or the
+direct proof in Lemma~\ref{lem:directtower}. At this point there
+are no families in the comparison.
+\item For an arbitrary forcing diagram, Lemma~\ref{lem:closed}
+first compares the ordinary models alone. Its upper inclusion
+uses a bound on the least failure witnesses for non-universally
+Baire sets. The lower inclusion uses measures of completeness
+above the size of the \emph{index set} of the ultrapower, chosen
+after the ultrapower. This is why there is no circular requirement
+that the original closure bound contain those measures. One does
+not move the actual generic through the supercompactness embedding.
+The ground presentation belongs to the closed inner model and
+the same filter is generic there.
+\item Proposition~\ref{prop:oneordinary} uses Woodin's ordinary
+collapse theorem to reflect the two ordinary assertions along a
+comparison obtained before computing any list. For example the
+pointclass assertion is the single formula saying that every
+subset of $\R$ belongs to the named $\Gamma$, evaluated in $D$.
+Only now use Lemma~\ref{lem:listbase}, then the two club tests of
+Lemma~\ref{lem:onelist}. This also applies internally in a tower
+target by elementarity. A failure of a proposed club answer
+would be seen on a stationary set and hence at a seed. Once each
+answer has a club witness, only simultaneous countable closure is
+required to compare the answers.
+\item Lemmas~\ref{lem:code} and~\ref{lem:two} with these lists give
+Proposition~\ref{prop:range}. The singleton argument of
+Proposition~\ref{prop:onelocal} can use the local supercompactness
+embedding at any larger bound since it fixes the real set and its
+singleton family by rank. For an ordinal presentation of the given
+forcing the inner and outer extensions share nice names for reals.
+Positive and negative branches persist and their product rank
+excludes opposite answers. The pointclass equality thus precedes
+the transfer of determinacy. Finally use the two product ranks of
+Appendix~\ref{sec:independent} and the fixed-cardinal comparison
+of Lemma~\ref{lem:common_high}. No weak family lifts from
+\cite[Theorem 1.19]{MS} enter this chain.
+\end{enumerate}
+
+\subsection{A larger domain for the range identity}
+For the rest of this appendix assume a proper class of supercompact
+cardinals and use the invariance theorem of \cite{B}. In each universe
+put
+\[
+               B=\PP(\Gamma)\cap N.
+\]
+By Proposition~\ref{prop:converse}, $\Gamma=\PP(\R)^N$.
+Thus $B$ is an internal powerset in $N$, and
+$\A\subseteq B$ by Lemma~\ref{lem:club}. We require neither
+equality nor strict inclusion.
+
+\begin{prop}[Range on the Berkeley families]\label{prop:berrange}
+For $Y\in B^E$ there is a uniform collapse value $Y^\star$ at each
+admissible height, equal to $j_E(Y)$ in every companion over $E$.
+For $W$ small at that height there is a unique $H\in B^W$ such
+that in every companion $U$ over $W$
+\[
+                      j_W(H)=Y^{\star,U}.
+\]
+These maps $h^B_{EW}:Y\mapsto H$ are sets in $W$, independent
+of the height, and compose on all successive pairs. They restrict
+on $\A^E$ to the trace of Proposition~\ref{prop:range}.
+\end{prop}
+\begin{proof}
+Use the presentation $N=\bigcup_\eta L(C_\eta)[F_\eta]$ of
+\cite[Definition 2.2]{B}. Give $Y$ a finite construction
+description in one of these hierarchies. Besides ordinal and
+level parameters it uses finitely many members of $C_\eta$,
+the named generator and the restricted predicate. Such descriptions
+exist by induction on first appearance, substituting descriptions
+for the finitely many parameters at a successor step. Use set
+satisfaction throughout. By \cite[Theorem 2.3(1),(2)]{B} the
+images of the ordinals and the individual canonical parameters
+are independent of the tower generic. The latter images are
+ground sets: bound them by the common ordinal image and use the
+forcing relation for each bit. The generator is recomputed at
+$J_E(\eta)$ and the predicate there agrees in the two expanded
+structures by Theorem 2.3(3),(4) of the same paper.
+
+Evaluate the transported description in the collapse. In a companion
+it gives $j_E(Y)$ by elementarity. Homogeneity transfers existence,
+membership in $B$, and equality between any two descriptions to
+every collapse. This defines $Y^{\star,U}$ with ground parameters.
+For uniformity on $B^E$, choose descriptions for its members in
+$E$ by Collection and Choice. Only set restrictions of the image
+operations on these parameters are now required. This avoids
+quantifying over truth in the proper class $\N$.
+
+For $R_Y=\{z:S_z^E\in Y\}$, Lemma~\ref{lem:code} gives
+\[
+               z^\uparrow\in j_E(R_Y)
+               \quad\Longleftrightarrow\quad
+               S_z^U\in Y^{\star,U}
+\]
+in each first companion. Use Lemma~\ref{lem:two}, then define
+$H$ by \eqref{eq:trace} with this new collapse value. In the
+second tower \eqref{eq:sound} and the branch argument give
+$j_W(H)=Y^{\star,U}$. Now $B^{M_W}=B^U$ by equality of $\N$
+and the pointclasses. Elementarity therefore gives $H\in B^W$.
+Uniqueness follows by testing $j_W(C)$ for all $C\in\Gamma^W$.
+
+At two heights choose a regular completeness above both heights
+and a common support. On old inputs both pairs of trees classify
+$S_z^E\in Y$. The two opposite products have ranks, so the
+classifications still agree in $W$. For three vertices choose
+one height and pull the second alphabet back by generation of
+the measures in the intermediate universe. The first pair and
+the pulled-back pair agree there by \eqref{eq:saturation} for
+$H$ and the trivial pair respectively. Apply the same two ranks
+in the last universe. This proves composition by the argument
+of Appendix~\ref{sec:coh}. Trivial forcing gives the identity.
+If $Y\in\A^E$, both collapse descriptions agree with $j_E(Y)$
+in a companion, hence everywhere by homogeneity. Their traces
+are identical.
+\end{proof}
+
+\subsection{An ordinary system specified before the family collection}
+Fix any recursive enumeration $(\varphi_m:m<\omega)$ of unary
+formulas in the language of $\N$. For a fixed natural number $n$
+define
+\[
+  R_n=\{(m,Y):m<n,\ Y\in B,\ \N\models\varphi_m(Y)\},
+  \qquad X_n=\langle B,R_n\rangle .
+\]
+Each instance uses a finite conjunction of relativizations. We
+make no assertion of a single truth predicate for $\N$. Define
+$B_m=\{Y:(m,Y)\in R_n\}$ for $m<n$. The following result orders
+the choices explicitly. First fix the fragment and its ordinary
+system. One may then select any of its family predicates.
+
+\begin{thm}[Simultaneous comparison]\label{thm:berkeley}
+For each fixed $n$ there is a coherent system of elementary
+embeddings of the $L(X_n)$ models on all successive forcing pairs,
+taking $X_n$ to its recomputation and acting by $h^B$ on $B$.
+Its ordinary restriction works simultaneously for $L(B)$ and
+every $L(B_m,\Gamma)$ with $m<n$. For all sufficiently large
+$n$ this includes $L(\A)$. The ordinary maps then send generating
+ordinary indiscernibles to generating ordinary indiscernibles in
+increasing order. Also $L(B)$ satisfies $\AD^+$ and has exactly
+$\Gamma$ as its sets of reals.
+\end{thm}
+\begin{proof}
+The transitive base for $X_n$ requires, besides the named objects,
+only the families in $B$, their constituents and finite tuple
+codes. In a companion, $j(X_n)=X_n^U$ by invariance of the
+expanded Berkeley structure, applied separately to the finitely
+many formulas. For arbitrary pairs apply the common-collapse
+comparison locally above the forcing size. For an old family $Y$
+the two values in that comparison agree by
+Proposition~\ref{prop:berrange}. In particular each bit
+$(m,Y)\in R_n^E$ agrees with $(m,h^B_{EW}(Y))\in R_n^W$,
+by comparing both statements in the companion over $W$.
+The substitutions therefore also agree on tuple codes and on
+any overlapping descriptions of the base.
+
+Apply the proof of Lemma~\ref{lem:common_high} to these expanded
+bases. The generating diagrams exist by iterating high measures.
+The finite tests agree, so retaining the indices of the generating
+markers of $L(X_n)$ gives an elementary substitution. It is a
+class in the target by the term description and ground
+definability. It is independent of the auxiliary height since
+$h^B$ is, and composes on all terms. The two projections of the
+ordered pair $X_n$ are named, each $m<n$ is fixed, and
+$\Gamma=\bigcup B$. Relativization therefore gives the asserted
+restrictions, all with exactly the same action on $D$.
+
+It remains to show that one of these predicates defines $\A$
+uniformly. In $\N$, define $\R,\Gamma$ by the ordinary internal
+operations and compute $D=L(\Gamma,\R)$. For a nonempty support $S\in N$
+the external club test on its countable subsets, restricted to
+sets in $N$, is expressible using $\vec F$. Indeed choose in $N$
+a surjection $p:C_\eta\to S$ by \cite[Proposition 2.4]{B}.
+Here $C_\eta$ is the internal powerset of $\eta$ by
+\cite[Theorem 2.7]{B}. For $Z\in N$ with $Z\subseteq\pw(S)$, test
+\[
+                 \{u\in\pw(C_\eta):p\im u\in Z\}\in F_\eta.
+\]
+All countable subsets are available by countable closure.
+
+To verify this test, take a section $r$ of $p$ in the ambient
+universe. Given closure operations $f$ witnessing a club in $Z$,
+close upstairs under $r\circ f\circ p^{<\omega}$. The projection
+then belongs to $Z$. Conversely let countably many finitary
+operations witness a club in the displayed inverse image.
+For every term $t$ in these operations, including constants, use
+the operation $\vec a\mapsto p(t(r(\vec a)))$ downstairs, applying
+$r$ coordinatewise. If $v$ is countable and closed under these
+operations, the hull of $r\im v$ upstairs is countable and
+projects exactly onto $v$. Thus $v\in Z$. This proves that the
+test is independent of the chosen surjection. No section in $N$
+is needed.
+
+For a tuple $b$ from $\Gamma$ and an ordinal $\xi$, the domain
+and membership tests on $\Gamma\sqcup\xi$ in Lemma~\ref{lem:club}
+use only $D$, the sample and the parameters. Their test sets
+belong to $N$ by Separation, since the ordered definition rule
+uses set satisfaction. Ask whether there are $b,\xi$ for which
+the domain test has club value true and, for every $C\in\Gamma$,
+the membership test has club value true exactly when $C\in Y$.
+This is a single formula of $\N$ in the free variable $Y$.
+Lemma~\ref{lem:club} and the union of the list ranges identify
+it with $Y\in\A$. If its code is $m_0$, every fixed $n>m_0$
+works. Since $\bigcup\A=\Gamma$, the corresponding model is
+$K$. Proposition~\ref{prop:index} gives the ordinary marker law.
+
+Finally $D\subseteq L(B)\subseteq N$, since $B$ is the internal
+powerset of $\Gamma$ in $N$. These models have the same reals
+and sets of reals. The determinacy argument of
+Proposition~\ref{prop:onelocal} applies between $D$ and $L(B)$.
+\end{proof}
+
+The argument chooses an ordinary system for a whole fragment.
+It makes no comparison between the choices for different fragments.
+
+\begin{cor}[Two coherent ordinary systems]\label{cor:systems}
+Under the hypotheses of Theorem~\ref{main:one} there are two
+coherent systems $d^+,d^-$ of ordinary witnesses on all successive
+forcing pairs. Both act by canonical interpretation on the base,
+send generating indiscernibles to generating indiscernibles in
+increasing order, and fix all sufficiently large common cardinals
+on each pair. The system $d^+$ lifts coherently on every pair,
+whereas $d^-$ admits no lift on any pair collapsing the old
+$\omega_1$. Under a proper class of supercompacts one can take
+$d^+$ to be the restriction from any one fixed fragment as in
+Theorem~\ref{thm:berkeley} with $n>m_0$.
+\end{cor}
+\begin{proof}
+For $d^+$ restrict the normalized maps of Theorem~\ref{main:one}
+or, in the last assertion, those of Theorem~\ref{thm:berkeley}.
+For $d^-$ take $\iota$ from Lemma~\ref{lem:substitute}.
+Transitivity of interpretations and preservation of the indices
+give composition for $\iota$ on its generators, hence on all terms.
+Trivial forcing gives the identity. In each construction the
+normalized map fixes any common uncountable cardinal larger than
+both relevant bases by Corollary~\ref{cor:level}, applied to $K$,
+$L(X_n)$ or $D$ respectively. Apply Proposition~\ref{prop:index}
+to the restriction to $K$ for the increasing action of $d^+$.
+Theorem~\ref{main:negative} excludes a lift of $d^-$ on the stated
+pairs.
+\end{proof}
+
+Consequently the existential and universal quantifiers over
+ordinary systems give different answers even with all these
+conditions imposed. For an independently specified iteration
+system, the restriction equation \eqref{eq:restriction} remains
+a separate requirement. The corollary does not identify that
+system with either choice.
+
 \begin{thebibliography}{99}\label{sec:bib}
 
 \bibitem{B} Berkeley Inner Model Theory Group,
@@ -6223,6 +6631,10 @@ Springer Monogr. Math., Springer, Berlin, 2003.
 
 \bibitem{Toronto} P. B. Larson,
 \href{https://paulblarson.github.io/toronto_tower.pdf}{\emph{Six lectures on the stationary tower}}, 2012, Theorem 6.2.
+
+\bibitem{LarsonAD} P. B. Larson,
+\href{https://paulblarson.github.io/omega_logic.pdf}{\emph{Three days of
+$\Omega$-logic}}, Definition 7.3, pp.~20--21.
 
 \bibitem{Larson} P. B. Larson,
 \emph{The Stationary Tower: Notes on a Course by W. Hugh Woodin},

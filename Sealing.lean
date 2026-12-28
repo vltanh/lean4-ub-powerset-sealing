@@ -1,5 +1,7 @@
 import Sealing.Terms
-import Sealing.System
+import Sealing.Fragments
+import Sealing.Projection
+import Sealing.TowerCut
 
 /-!
 Public statements for the negative result and imports of the positive proofs. The first uses

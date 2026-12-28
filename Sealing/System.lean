@@ -18,7 +18,6 @@ structure System (O : Type u) [LT O] where
   trans : ∀ {x y z}, step x y → step y z → step x z
   g : X → Ground.{u}
   m : ∀ x, Model O (g x)
-  reals : ∀ x, RealData (g x)
   Aux : ∀ {x y}, step x y → Type u
   choose : ∀ {x y} (e : step x y), Aux e
   pair : ∀ {x y} (e : step x y), Aux e → Pair (g x) (g y)
@@ -120,15 +119,15 @@ end System
 
 /-- Conditional formal statement. In particular the hypotheses of
 System must be realized for the given diagram to apply this result. -/
-theorem theorem1_2 (S : System O) :
-    (∀ x, (S.reals x).conclusion) ∧
+theorem theorem1_2 (S : System O) (reals : ∀ x, RealData (S.g x)) :
+    (∀ x, (reals x).conclusion) ∧
     (∀ {x y} (e : S.step x y) a, (S.pair e a).image = (S.chosen e).image) ∧
     ∃ j : ∀ {x y}, S.step x y → (S.m x).K → (S.m y).K,
       (∀ {x y} (e : S.step x y), S.IsLift e (j e)) ∧
       (∀ x, j (S.refl x) = id) ∧
       (∀ {x y z} (e : S.step x y) (f : S.step y z), j (S.trans e f) = j f ∘ j e) ∧
       (∀ {x y} (e : S.step x y) a, lift (S.m x) (S.m y) (S.pair e a) = j e) :=
-  ⟨fun x => (S.reals x).sealed, S.independent, @S.pi, S.isLift,
+  ⟨fun x => (reals x).sealed, S.independent, @S.pi, S.isLift,
     S.id_map, S.compose, S.unique_choice⟩
 
 end Sealing.Positive

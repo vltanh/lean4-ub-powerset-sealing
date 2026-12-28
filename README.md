@@ -2,9 +2,9 @@
 
 [FullSealing.pdf](paper/FullSealing.pdf) · [FullSealing.tex](paper/FullSealing.tex)
 
-This 54-page research preprint studies [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). Full Sealing requires a lift on every pair of successive generic extensions. Clause (3) specifies the entire ordinary embedding to be extended.
+This 61-page research preprint studies [Müller and Sargsyan, Definition 1.17 and Question 1.20](https://doi.org/10.1016/j.aim.2025.110357). Full Sealing requires a lift on every pair of successive generic extensions. Clause (3) specifies the entire ordinary embedding to be extended.
 
-**Status.** Theorem I gives a proposed affirmative answer when the ordinary witnesses can be chosen. The full auxiliary maps can disagree and their graphs can fail to descend. Whether the restrictions to the family hierarchies from different iterations always admit a common coherent extension remains open. The paper was developed with substantial AI assistance and has not undergone independent expert review or Lean verification.
+**Status.** Theorem I gives a proposed affirmative answer when the ordinary witnesses can be chosen. Theorem 19.2 identifies the images of a class of families under independent corrected iterations, including membership on every new universally Baire set. Whether this comparison covers every family remains open. The full auxiliary maps can disagree and their graphs can fail to descend. The paper was developed with substantial AI assistance and has not undergone independent expert review or Lean verification.
 
 ## What changes with the choice of embedding?
 
@@ -16,6 +16,15 @@ This 54-page research preprint studies [Müller and Sargsyan, Definition 1.17 an
 | Keep the corrected iteration on one commuting diagram | Theorem 17.4 gives completions preserving all specified ordinal values in the comparison universe under the endpoint and copy hypotheses. |
 | Keep the entire map between auxiliary forcing extensions | Theorem 18.4 gives disagreement and failure of descent even with a fixed iteration. Theorem 18.7 treats different sealing extenders before lifting. |
 | Keep only the restriction to the family hierarchy | Theorem 18.2 removes dependence on the generics for a fixed transition. Theorem 18.10 gives a common initial segment for different transitions under the copy hypotheses. |
+
+## What the new comparison proves
+
+Write $p$ for an iteration restricted to the source family set and $h$ for the coherent family action in Theorem I. The two hypotheses worth separating are the realization assumptions in §19.2 and the scope of the source definitions in §19.1.
+
+- **Theorem 19.2** proves $p(Y)=h(Y)$ for families defined using the ordered lists, countable tuples of universally Baire sets and countable sequences of ordinal images under the source rock’s stationary tower, as specified in (19.1). This gives agreement on overlaps, descent to $W$ for first blocks in $W$, and a simultaneous coherent extension on this domain. It does not prescribe the rest of the ordinal action.
+- **Proposition 19.3** shows that if this method misses a family, the first missing ordinal in the source collapse is an ordinary generating indiscernible of uncountable cofinality.
+- **Theorem 19.4** proves descent of the actual graph on the range of every function from the pointclass to the families in the source family model. One family codes all the needed sections. Cantor’s theorem prevents a single function of this kind from covering the entire family set.
+- **Proposition 19.5** shows that different family values would have opposite membership tests at extendible finite stages. **Theorem 19.6** gives an equivalent stationary-set test for coverage of the domain in (19.1). The paper does not establish the test for arbitrary functions or exhibit conflicting iterations.
 
 ## The two arguments
 
@@ -49,7 +58,8 @@ Write W for the target universe before the last auxiliary collapse. In Section 1
 | Local comparison, independence and the ordinal calculation | §§15–16 and Appendix A, Theorem I |
 | Corrected enumeration, copies, completion, descent and separation | §17 |
 | Independence from the generics, disagreement of auxiliary maps and the common ordinal segment | §18 |
-| Scope of the conclusions | §19 |
+| Whole-family comparison, descent on indexed collections and the stationary test | §19 |
+| Scope of the conclusions | §20 |
 
 ## Build
 

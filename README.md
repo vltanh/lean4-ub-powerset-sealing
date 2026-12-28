@@ -24,9 +24,23 @@ The main text occupies pages 1–8. The linked guide on page 9 groups the append
 
 For the technical inputs see Appendices B–C for the obstruction and O–P for coherent existence. Corollary P.2 gives the second coherent system. Appendices V–X treat the separate comparison of independently constructed iterations. Earlier Theorems 19.2 and 19.6 are now V.2 and W.1. The stationary criterion for arbitrary functions remains open.
 
+## What goes beyond Tower Sealing?
+
+[Poveda](https://arxiv.org/abs/2612.36019v1) identifies the tower image of the pointclass and computes the sets of reals in the ordinary model in Theorems 3.4 and 3.7. Proposition 3.2 asks for a preimage of a **specified family** under a second tower. The distinction is real. For a new real $x$, the family consisting just of the singleton $\{x\}$ is definable in the target and outside the tower range (Proposition Y.1).
+
+The proposed argument uses the ordered lists, two trees deciding membership, and the Woodin–Steel comparison on new sequences of old measures. Lemma Y.2 compares finite formulas at common fixed cardinals. Together with the comparisons across closed ultrapowers, this yields the normalized choice in Theorem 1.2. These deductions require extra arguments beyond the pointclass equality. The paper makes no priority or independence claim.
+
 ## Verification and build
 
-This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean verifies the comparison arguments of Theorem 1.1 under explicit hypotheses. The construction and coding of the inner models, forcing, determinacy and Theorem 1.2 remain outside the formalization. Appendix U gives the precise scope.
+This research preprint was developed with substantial AI assistance and has not undergone independent expert review. Lean checks conditional versions of Theorems 1.1 and 1.2 and Proposition 3.2. Appendix U states the precise scope. A proof from the large cardinal hypotheses alone would also need the set-theoretic constructions, the forcing and inner-model semantics, and the determinacy arguments.
+
+| Lean declaration in `Sealing.Positive` | Checked deduction |
+| --- | --- |
+| [`proposition3_2`](Sealing/Range.lean) | Admissibility, simultaneous range equality, and uniqueness from tower and coding data. |
+| [`CrossRank.same`](Sealing/Branches.lean) and [`Overlap.equal`](Sealing/Range.lean) | Comparison of signs and family values after recoding. |
+| [`Span.diagram`](Sealing/Diagrams.lean) | Agreement on finite tests, followed by term substitution and the two marker laws. |
+| [`LocalTrees.baire`](Sealing/Pointclass.lean) | Complementarity in outer extensions from local trees, ranks, and agreement on reals. |
+| [`theorem1_2`](Sealing/System.lean) | Coherent elementary maps and ordinary restrictions on any diagram satisfying the comparison hypotheses, together with the pointclass and determinacy conclusions relative to the stated inputs. |
 
 - Run `make` to build the PDF with pdfLaTeX, the AMS classes, Latin Modern, geometry, microtype, xcolor and hyperref. Run `make clean` to remove auxiliary files.
 - Run `make lean` with Lean 4.24.0. This runs `lake build` and `lake env lean Audit.lean`. The project uses only Lean’s standard library.

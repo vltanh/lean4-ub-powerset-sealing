@@ -1,7 +1,8 @@
 import Sealing.Terms
+import Sealing.System
 
 /-!
-Public statements for the two arguments in the paper. The first uses
+Public statements for the negative result and imports of the positive proofs. The first uses
 only an internal graph. The exact calculation also takes the club and
 finite-term presentations from the set-theoretic argument.
 -/

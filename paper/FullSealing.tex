@@ -63,9 +63,11 @@ We compute the first disagreement and the interval of indices
 omitted by every lift. If the ordinary witness can be chosen
 together with the lift, we give a proposed proof of coherent
 existence from a supercompact cardinal and a proper class of
-Woodin cardinals. The central step recovers the image of a family
-on the entire target pointclass by transporting both membership
-and nonmembership through a common collapse.
+Woodin cardinals. The extra step beyond Tower Sealing is a range
+identity for a specified family. Two trees certify its membership
+decisions on the whole target pointclass. We give a direct
+comparison on common fixed cardinals and formalize the deductions
+from explicit comparison hypotheses in Lean.
 \end{abstract}
 \maketitle
 
@@ -239,7 +241,9 @@ recover, in an intermediate universe, a preimage of a given
 family in the common comparison model. We adapt the tree
 argument of Steel \cite[Section 4]{Steel} and the method of
 \cite[Theorem 2.10]{B} to a predicate whose family parameter
-moves under the embedding.
+moves under the embedding. Appendix~\ref{app:verification}
+specifies the extra hypotheses and gives a counterexample to
+unrestricted family surjectivity.
 
 The proof of Theorem~\ref{main:negative} is in
 Section~\ref{sec:gap}. Section~\ref{sec:traceproof} addresses the
@@ -516,46 +520,47 @@ sequences in each small extension and in each collapse. In a
 collapse the positive projection tests $S_z^U\in Y_*^U$.
 The negative projection certifies its failure.
 
-\emph{First, compare all codes in $W$.}
-For every $z\in(L^\omega)^W$ we claim
+\emph{Soundness in $W$.}
+Write $H=h_{EW}(Y)$. For every set of reals $B$ in $W$,
+\[
+                 B\in H\quad\Longleftrightarrow\quad j_W(B)\in Y_*^U .
+\]
+For $B\in\Gamma^W$ this follows from homogeneity and the interpretation
+of $B$. Otherwise both sides fail since
+$Y_*^U\subseteq j_W(\Gamma^W)$. Now let $z\in(L^\omega)^W$.
+A branch of either sign in $W$ persists into $U$, and
+$j_W(S_z^W)=S_z^U$ by \eqref{eq:decodedmain}. Hence in $W$
+\begin{equation}\label{eq:sound}
+ z\in\pr[T_+]\ \Longrightarrow\ S_z\in H,\qquad
+ z\in\pr[T_-]\ \Longrightarrow\ S_z\notin H .
+\end{equation}
+Both implications hold for every code, including a code whose
+value lies outside $\Gamma^W$.
+
+\emph{Coverage in $U$.}
+Transfer the two universally quantified implications
+\eqref{eq:sound} by $j_W$, using the image dictionary.
+Take $C\in\Gamma^{M_W}=\Gamma^U$. Choose a code $z$ for $C$ in
+$U$ and a branch of the correct sign there. The input and witness
+are sequences of ground objects. Coding on ground well-orders puts
+both sequences in $F_W$. Apply $j_W$ to their entries. Countable
+closure puts both resulting sequences in $M_W$, and every finite
+node belongs to the image tree by elementarity. The input
+$z^\uparrow$ decodes to $C$ by \eqref{eq:decodedmain}. If
+$C\in Y_*^U$, the transferred positive implication puts $C$ in
+$j_W(H)$. If $C\notin Y_*^U$, the negative one excludes it.
+Thus $j_W(H)=Y_*^U$. Since $\A^{M_W}=\A^U$ and $Y_*^U\in\A^U$,
+elementarity gives $H\in\A^W$.
+\end{proof}
+
+\noindent\emph{A consequence for comparing choices.}
+The proof only required a certificate for each target member in
+$U$. For coherence we also use coverage in $W$. By
+\eqref{eq:sound} and that coverage, for every $z\in(L^\omega)^W$,
 \begin{equation}\label{eq:saturation}
                 S_z^W\in h_{EW}(Y)
                  \quad\Longleftrightarrow\quad z\in\pr[T_+]^W .
 \end{equation}
-Take a tower over $W$ and its companion $U$. A witnessing branch
-of either sign persists from $W$ to $U$, and the projections
-remain disjoint. Since $z$ is in $W$, \eqref{eq:decodedmain}
-gives $j_W(S_z^W)=S_z^U$. A positive sign implies
-$S_z^U\in Y_*^U\subseteq\Gamma^{M_W}$, whence
-$S_z^W\in\Gamma^W$ by elementarity. If $S_z^W$ is universally
-Baire, its tower image is its interpretation in $U$ and
-\eqref{eq:trace} gives the claimed equivalence. If it is not,
-both sides are false. In particular the sign depends only on
-the decoded set.
-
-\emph{Next, compare every member of the target pointclass.}
-Transfer \eqref{eq:saturation} and disjointness by $j_W$.
-Given $C\in\Gamma^{M_W}=\Gamma^U$, choose in $U$ a code $z$
-for $C$ and a branch of the correct sign. Both the input and
-the witness are sequences of ground objects. Coding with a
-ground well-order puts these sequences in $F_W$. Applying $j_W$
-to their entries gives a branch through the corresponding image
-tree in $M_W$ by countable closure. Its input decodes to $C$
-by \eqref{eq:decodedmain}. Consequently
-\[
- \begin{aligned}
- C\in j_W(h_{EW}(Y))
-    &\ \Longleftrightarrow\ z^\uparrow\in\pr[j_W(T_+)]^{M_W}\\
-    &\ \Longleftrightarrow\ z\in\pr[T_+]^U
-       \ \Longleftrightarrow\ C\in Y_*^U .
- \end{aligned}
-\]
-For the middle equivalence a negative branch in $U$ rules out
-a positive branch in $M_W$. This is where the second tree is
-essential. Both families are subsets of the same pointclass, so
-they are equal. Finally $Y_*^U\in\A^U=\A^{M_W}$. Elementarity
-gives $h_{EW}(Y)\in\A^W$.
-\end{proof}
 
 The construction of $h_{EW}$ has so far made no choice of a
 map on the family indiscernibles. This allows the same family
@@ -579,22 +584,19 @@ are consistent. Indeed, the comparison with a common collapse
 sends two descriptions of the same object to the same value by
 Proposition~\ref{prop:range} and \eqref{eq:star}.
 
-To see where the ordinal action enters, restrict temporarily to
-ordinals $\alpha$ for which $J_E(\alpha)$ is in the range of
-$J_R$ for \emph{every} small extension $R$ of $E$. For such
-$\alpha$ there is a unique $\beta$ with
-\[
-                         J_W(\beta)=J_E(\alpha).
-\]
-On these parameters the comparison with the common collapse
-gives equality of all first-order tests on the two bases.
-The hull calculation in Appendix~\ref{sec:ordinary} and the
-simultaneous comparison in Appendix~\ref{sec:coh} turn this
-partial ordinal action into a full elementary map. The use of
-the common range avoids assuming $\ran J_E\subseteq\ran J_W$.
+For a direct comparison, replace the finitely many family
+markers in a test by the same increasing tuple of sufficiently
+large strong limit cardinals of cofinality above $\kappa$.
+These are family markers on both sides by
+Corollary~\ref{cor:level}, and both towers fix them by the
+calculation in Lemma~\ref{lem:S}. The two evaluations now agree
+in a common collapse, including on family parameters by
+Proposition~\ref{prop:range}. Indiscernibility gives agreement
+at the original indices. Appendix~\ref{app:verification} details
+why the two towers need not be realized together.
 
-Proposition~\ref{prop:onelocal} verifies this argument with the
-local inputs of Section~\ref{sec:traceproof}. It also proves
+Proposition~\ref{prop:onelocal} gives another local construction,
+using the common ordinal range in Appendix~\ref{sec:coh}. It proves
 $\PP(\R)\cap K=\Gamma$ and $K\models\AD^+$ in a local ground.
 For the pointclass assertion it applies the two-tree argument
 to the family of singletons of a set of reals in $K$.
@@ -659,15 +661,14 @@ Trivial forcing gives the identity by \eqref{eq:trace}.
 \begin{proof}[Proof of Theorem~\ref{main:one}]
 Proposition~\ref{prop:oneordinary} gives ordinary Sealing.
 Apply Proposition~\ref{prop:onelocal} inside the ultrapower
-comparison just described. Equality of the models transfers
-the pointclass and determinacy conclusions. For every pair we
-obtain a lift with the prescribed family values in $W$ by
-Lemma~\ref{lem:closed} and ground definability.
-
-Let $e_{EW}$ denote the resulting substitution on the transitive
-base of $K^E$. The existence of a lift implies that this
-substitution preserves the finite diagram of the family
-indiscernibles, by Proposition~\ref{reflect} applied to $K$.
+of Lemma~\ref{lem:closed}. Equality of the models transfers
+the pointclass and determinacy conclusions. Let $e_{EW}$ denote
+the base substitution just described. The local comparison on
+fixed cardinals gives equality of the finite diagrams over this
+substitution. The diagrams computed inside the closed ultrapower
+agree with the actual ones by club intersection and the absolute
+position calculation of Lemma~\ref{lem:tail}. The construction is
+available in $W$ by ground definability.
 For a term $t$, a finite base tuple $b$ and increasing indices
 $\vec\alpha$, define
 \begin{equation}\label{eq:normalizedmain}
@@ -778,7 +779,8 @@ argument apply with one supercompact cardinal.
 \guideentry{sec:stationarynew}{Choice of support and restrictions on possible counterexamples}
 
 \guidehead{Verification and sources}
-\guideentry{app:lean}{Scope of the Lean verification of Theorem~\ref{main:negative}}
+\guideentry{app:lean}{Scope and hypotheses of the Lean proofs}
+\guideentry{app:verification}{Tower Sealing, the range identity and a direct comparison}
 \par\noindent\hspace*{2em}\hyperref[sec:bib]{References}\nobreak
   \leaders\hbox to .7em{\hss.\hss}\hfill\nobreak
   \makebox[1.8em][r]{\pageref{sec:bib}}\par
@@ -789,9 +791,9 @@ correspond to Theorems D and I of the earlier version.
 
 \smallskip\noindent\emph{Status.} The preprint was developed with substantial AI
 assistance and has not undergone independent expert review.
-Lean checks the comparison arguments for Theorem~\ref{main:negative}
-under explicit hypotheses. The formalization does not cover the set-theoretic inputs or
-Theorem~\ref{main:one}.
+Lean checks the deductions in both theorems and
+Proposition~\ref{prop:range} under explicit hypotheses.
+The set-theoretic inputs remain to be formalized.
 
 \clearpage
 \appendix
@@ -3688,7 +3690,24 @@ In a local ground the ordinary part of Appendix~\ref{sec:ordinary}
 through the first proof for Theorem~\ref{main:ord} uses only
 Lemma~\ref{lem:oneord}, absorption and the synchronized collapse.
 It supplies an ordinary elementary map for each small pair
-independently of determinacy. For arbitrary $E=V[g]\subseteq
+independently of determinacy.
+
+One can also see this directly before any family comparison.
+Use the measurable construction of Appendix~\ref{sec:sharp}
+over the two ordinary bases, with measures above their ranks.
+Replace a finite increasing tuple of ordinary markers by high
+common strong limit cardinals as in Lemma~\ref{lem:S} and
+Corollary~\ref{cor:level}. Both towers fix these actual arguments.
+By Lemma~\ref{lem:oneord}, a test in the first ordinary model
+has the same value in its companion on the interpreted parameters.
+Homogeneity gives this value in the companion over the second
+ground by absorption. The second tower computes the same test
+there by transitivity of interpretation. Indiscernibility and
+generation now give the ordinary map matching indices. This
+auxiliary witness is used only for the ordinary conclusion.
+There is no requirement that it lift.
+
+For arbitrary $E=V[g]\subseteq
 W=V[g*h]$, work in $P$ as in Lemma~\ref{lem:closed} with these
 presentations. The comparison between the two inner extensions
 is elementary between the actual ordinary models. Its class
@@ -3732,23 +3751,19 @@ In the tower comparison $M$ satisfies the local hypotheses by
 elementarity and $F$ is a set extension of a local ground.
 Thus both compute their lists by the tests just proved. The ordinary
 models and countable traces coincide by Lemma~\ref{lem:oneord}.
-Stationary correctness identifies the club answers on each support.
-To compare $F$ and $U$ we do not need stationary correctness across
-the collapse quotient. In the common extension $T$ the two old
-pointclasses and all their individual interpretations are literally
-the same since no reals were added. Force further over $T$ to make
-the common pointclass countable. The calculation with the old
-pointclass and the set of its interpretations now gives both lists.
-For precision, in any extension $W'$ making the old pointclass
-countable, compare $W'$ to the defining collapse using a fresh
-collapse generic over $W'$. In the common extension, both old
-calculations transfer unchanged by ordinary Sealing exactly as in
-Lemma~\ref{lem:listbase}: countable lists and the old pointclass
-are fixed by real codes, and the enumerated interpretations move
-by tagged sums. The two parameter tuples agree by transitivity of
-interpretation. This proves the assertion even when the extension
-making the pointclass countable did not itself contain the defining
-generic. The remaining equalities follow by union and constructibility.
+The same applies to $U$, a set extension of the local ground.
+For each ordinal $\xi$, all three universes have the same countable
+subsets of $\Gamma\sqcup\xi$ by coding on ordinal well-orders. These
+remain all the countable subsets in the common extension $T$ of
+Lemma~\ref{lem:oneord}. A countable list of finitary functions
+witnessing a club answer on this support still witnesses that
+answer in $T$. Indeed, the test on each closed set uses the same
+ordinary model, countable traces, tuple and order type. If two
+universes had opposite answers, close a countable set under both
+lists in $T$ to obtain a contradiction. Apply this argument separately
+to existence of the entry and each membership bit. This proves the
+list equality without a general stationarity preservation argument.
+Union and constructibility give the remaining assertions.
 \end{proof}
 
 \begin{prop}[Local family comparison]\label{prop:onelocal}
@@ -5119,8 +5134,8 @@ Finally for $\alpha\le\xi<\lambda$,
 For the forward implication use the truth lemma in $M[H_*]$, since $\otp((j\im B)\cap j(\xi))=\xi$, and reflect existence to $U$. Conversely any witnessing $X$ has $j(X)=j\im X$ included in a generator. Apply Lemma~\ref{monotone} in $M$ and evaluate. As $\lambda$ is arbitrary this decides every ordinal image independently of the generic. Only supercompactness at $\delta$ was used beyond the usual tower facts.
 
 \section{Scope of the Lean verification}\label{app:lean}
-The repository contains a Lean 4 development of the two
-comparison arguments. The statements have explicit hypotheses
+The repository contains a Lean 4 development of the negative
+and positive comparison arguments. The statements have explicit hypotheses
 on the models. In particular they do not assert that an arbitrary
 pair of structures in the formalization arises from forcing.
 Run \texttt{lake build} and \texttt{lake env lean Audit.lean}
@@ -5180,14 +5195,73 @@ The final theorem uses generation of the initial level by the
 prefix. A separate proof, \texttt{first\_disagreement}, uses
 the bounded tail description of ordinal terms instead.
 
+\titlepart{The range identity}
+In the namespace \texttt{Sealing.Positive}, \texttt{Ground}
+distinguishes sets of reals, the subset $\Gamma$, internal subsets
+of $\Gamma$, and the predicate of belonging to $\A$. In particular
+the trace is initially only an internal subset. In
+\texttt{Branches.lean} the input and witness are streams, and a
+branch passes a node test on each finite prefix. \texttt{Copy.branch}
+transports nodes and proves branch preservation.
+\texttt{CrossRank.same} rules out opposite signs by well-foundedness.
+
+In \texttt{Range.lean}, \texttt{Descent} separates the charts in
+$W,U,M_W$. The hypotheses supply the forcing test and its decision
+on old universally Baire points, both decoding comparisons,
+closure and elementarity for the indicated formula fragment.
+For companion coverage, \texttt{StageData} supplies a bounded
+stage with a deciding name and a certificate for each code,
+together with a rank excluding opposite signs.
+\texttt{StageData.correct} deduces correctness of every branch. \texttt{Descent.range\_identity} deduces
+\eqref{eq:sound}, transfers it and tests every target member.
+\texttt{proposition3\_2} proves admissibility, simultaneous range
+equality for presentations sharing the forced test, and uniqueness.
+\texttt{Descent.saturation} uses the extra intermediate coverage.
+\texttt{Overlap.equal} accepts recodings with the same forced test,
+reflection of projections, a shared decoding and ranks on the two
+products. It deduces equality on the target from these data.
+
+\titlepart{Coherent existence}
+In \texttt{Diagrams.lean}, terms have a syntax number and finite
+lists of families, universally Baire sets and ordinals. Real parameters
+can be supplied by singleton sets, and the named generators are
+definable from $\Gamma$ by Lemma~\ref{lem:internal}. The model
+supplies evaluation, generation, indiscernibility, truth predicates
+indexed by formula numbers, relativization and the recognition
+scheme for the ordinary sharp. \texttt{Span} supplies the two
+evaluations in a common collapse on actual ordinal arguments, and
+an increasing sequence of common fixed cardinals. The two evaluations
+use respectively the star values and tower images. Their equality
+on the substituted parameters is proved by the range argument.
+\texttt{Span.diagram} and \texttt{Span.onTerm} yield a well-defined
+elementary substitution. Transferring every instance of the
+recognition scheme and using uniqueness gives the ordinary index law.
+
+In \texttt{System.lean}, each arrow admits auxiliary choices.
+The inputs supply ranked comparisons for two choices on an arrow
+and for one joint choice on each triangle. The proof derives
+independence, the identity, and composition for arbitrary choices.
+In \texttt{Pointclass.lean}, \texttt{LocalTrees.baire} uses
+the inner trees, an opposite-sign rank, agreement on reals and
+persistence of witnesses to prove ground correctness and
+complementarity in each outer extension at the given bound.
+\texttt{RealData.sealed} applies this to the singleton family
+using the ordinary result, internal coding and the tree
+characterization. It derives equality of the sets of reals
+and invokes a supplied determinacy transfer.
+\texttt{theorem1\_2} combines these deductions with the existence
+of the maps, their restrictions and the two marker laws.
+
 \titlepart{Boundary}
-Starting from ordinary Sealing and a collapse pair, the paper
-justifies the remaining inputs, including existence and coding
-of the sharp in $K$, the set-theoretic realization of the two
-club diagrams, and the generation and tail lemmas. The Lean
-development does not construct the inner models or formalize
-forcing, determinacy, Theorem~\ref{main:one}, or the interpretation
-of the source text.
+The Lean statements quantify over structures and set-indexed
+diagrams in a metatheory. Formula numbers in the positive argument
+index supplied semantics. No satisfaction theory for class models
+is formalized. Realizing these hypotheses from large cardinals,
+constructing the generics, inner models, sharp diagrams, trees and
+ranks, proving determinacy transfer, and defining the classes in the
+target universe are set-theoretic parts of the paper. The audit
+checks the conditional deductions only. In particular it gives no
+machine proof of Question~1.20 from ZFC and large cardinals.
 
 \section{Comparing whole families by their definitions}\label{sec:coordinates}
 
@@ -5964,6 +6038,165 @@ test holds in each source rock. Theorem~\ref{thm:criticalfailure}
 restricts possible failures. We have neither decided this test
 for arbitrary functions nor obtained conflicting extendible
 membership decisions as in Proposition~\ref{prop:finitevote}.
+
+\section{What Tower Sealing supplies}\label{app:verification}
+
+\subsection{A distinction about the range}
+Under the large cardinal hypotheses here, Poveda
+\cite[Theorem 3.4]{Pov} proves $j(\Gamma)=\Gamma^{P[G]}$
+for the full and countable towers at the supercompact.
+Theorem~3.7 there identifies the sets of reals of the ordinary
+model. For Proposition~\ref{prop:range} we need the following
+distinction even after the pointclasses and the family models
+have been identified.
+
+\begin{prop}\label{prop:missingfamily}
+Suppose $U$ is a companion for $j_W$ and $x\in\R^U\setminus\R^W$.
+Then $F_x=\{\{x\}\}$ belongs to $\A^{M_W}$, has the same trace
+on $j_W\im\Gamma^W$ as the empty family, and is outside the
+range of $j_W$ on subsets of $\Gamma^W$.
+\end{prop}
+\begin{proof}
+The real $x$ belongs to $M_W$. The singleton $\{x\}$ is universally
+Baire and its interpretation in a defining collapse is still
+$\{x\}$. From this allowed parameter one defines $F_x$.
+If $j_W(B)=\{x\}$ then $B$ is a singleton by elementarity and
+its unique member is fixed, which contradicts the choice of $x$.
+This proves the trace assertion. If $j_W(H)=F_x$, nonemptiness
+reflects to $H$. Any member $B$ of $H$ would give the impossible
+equality $j_W(B)=\{x\}$.
+\end{proof}
+
+This example rules out a shortcut even with correct target
+pointclasses and lists. The conclusion in
+Proposition~\ref{prop:range} concerns only the families
+$\ell_{b^U}^U(J_E(\xi))$ with $Y=\ell_b^E(\xi)$. The example
+cannot be one of these transported values. The point of the
+proof is to exhibit a property of those values which excludes
+the example. On each new code the correct sign has a witness in
+one of two fixed ground trees whose nodes the second tower can
+transport.
+
+\titlepart{Which parts have precedents?}
+The ingredients have distinct precedents. The generic
+correctness argument for predicates of reals is due to Woodin
+\cite[Theorem 4.2]{Steel}. Correctness for new sequences of old
+measures is due independently to Woodin and Steel
+\cite[Corollary 4.6(1)]{Steel}. For the use of labels of arbitrary
+rank see also the argument cited in Appendix~\ref{sec:range}.
+The use of products of trees and the substitution of terms on
+indiscernibles are standard. The particular deduction here requires
+the ordered list comparison, an invariant ordinal for the entry,
+the correctness of the predicate $S_z^U\in Y_*^U$ in the first
+tower, and the two implications transferred through the second.
+The family parameter varies with the collapse. A proof for a
+fixed real parameter would not by itself supply this step.
+
+Sargsyan and Trang \cite[Theorem 1.6 and Corollary 3.3]{PT}
+give ordinary comparisons under partial tower hypotheses.
+M\"uller and Sargsyan \cite[Theorem 1.19]{MS} give the weak
+family conclusion, with the preliminary collapse and the
+restriction on pairs discussed in Section~\ref{sec:intro}.
+The additional conclusions proposed here are the specified
+range identity and a coherent choice for all pairs on the
+existential reading. Neither is a direct instance of the
+pointclass identity. This comparison of statements makes no
+claim of priority or of logical independence from Tower Sealing.
+
+\subsection{An independent verification of the substitution}
+Here is a proof that avoids both the synchronized hull on the
+family side and a prior choice of the ordinary ordinal action.
+Keep the hypotheses of Section~\ref{sec:traceproof}. An
+\emph{actual ordinal argument} of a term is the ordinal used
+as a parameter in evaluation, as opposed to the index of a
+marker supplying that parameter.
+
+\begin{lem}\label{lem:common_high}
+For a small pair and $e=e_{EW}$ as in Section~\ref{sec:assemble},
+let $\varphi$ be any fixed formula and $b$ a finite source base
+tuple. For any finite tuple $\vec\alpha$ of indices,
+\[
+ K^E\models\varphi(b,\vec k^E_{\vec\alpha})
+ \quad\Longleftrightarrow\quad
+ K^W\models\varphi(e(b),\vec k^W_{\vec\alpha}).
+\]
+\end{lem}
+\begin{proof}
+List the distinct indices in increasing order and remember the
+positions and repetitions. Choose that many increasing strong limit
+cardinals $\lambda$ of $E$ of cofinality greater than $\kappa$,
+above the sizes of both transitive bases. For example, take
+sufficiently late limits of strictly increasing beth sequences
+of length $\kappa^+$. The name count and bounded representative
+argument in Lemma~\ref{lem:S} give, for every chosen $\lambda$,
+\[
+       J_E(\lambda)=\lambda=J_W(\lambda).
+\]
+These are still cardinals of $W$. Corollary~\ref{cor:level}
+applied to each family base gives
+$k^E_\lambda=\lambda=k^W_\lambda$. By indiscernibility on each
+side it suffices to compare the tests with these actual ordinal
+arguments in the recorded order.
+
+First take a tower over $E$ with its own companion. By
+elementarity and Lemma~\ref{lem:onelist}, the source truth
+equals the truth in the companion family model with the
+actual ordinals unchanged. Each family parameter is replaced
+by \eqref{eq:star} and each universally Baire set by its
+interpretation. Fix the finitely many list presentations, their
+ordinal images, and the trees defining the interpretations.
+This last test is a sentence in the forcing language with
+ground parameters. For the fixed formula relativize to the
+definable family model. Weak homogeneity decides the sentence
+with the computed truth value in \emph{every} collapse of $E$.
+
+Now use a tower over $W$. Its companion $U$ is such a collapse
+of $E$ by Lemma~\ref{lem:absorb}. In $K^U$ the target computation
+has the same ordinal arguments and the same interpreted sets by
+transitivity. Its family arguments are $j_W(h_{EW}(Y))$, which
+equal the previously specified star values by
+Proposition~\ref{prop:range}. The generators agree by the list
+comparison. Thus the two tests coincide, as claimed.
+\end{proof}
+
+Take equality of two term values as the test to get independence
+of representatives, then arbitrary formulas on lists of terms
+to get elementarity. Generation gives totality and uniqueness for
+the specified base and marker values. A class choice of representatives
+is unnecessary. The graph is defined by the existence of a term
+with the two specified values, evaluated by set satisfaction at
+fresh markers as in Appendix~\ref{sec:sharp}. In particular the map
+exists without including the entire range of one ordinal action
+in the other. Only a finite set of common fixed points was needed
+for each formula.
+
+\titlepart{Passage to arbitrary pairs}
+Compute the preceding lemma separately in a closed ultrapower for
+each pair, including the names for the sizes of the pointclasses,
+the defining collapses and all the forcings of the diagram in
+the closure bound of Lemma~\ref{lem:closed}. Then the sets of reals
+and the internal subsets of the pointclass agree across the
+inner and outer computations by hereditary size, as do the
+definability predicate and the family model by that lemma.
+The inner generating club remains a club over the same base in
+the outer universe. Compare it with the outer club on common
+finite tuples. Lemma~\ref{lem:tail} now computes identical
+positions, so Lemma~\ref{lem:common_high} applies to the actual
+models. No preservation of the chosen cardinals by passage to
+the outer universe is required.
+
+Appendix~\ref{sec:independent} identifies the family values from
+different choices by the two ranked products. For a triangle,
+use one sufficiently closed ultrapower for all three vertices,
+apply the common alphabet argument of Appendix~\ref{sec:coh},
+then use independence on each edge. The normalized substitution
+composes on every term since it leaves the index list unchanged.
+This identifies the normalized maps, without identifying arbitrary
+iteration maps. The ordinary index assertion requires the separate
+recognition argument of Proposition~\ref{prop:index}. For the
+pointclass and determinacy clauses one still needs the singleton
+test and transfer in Proposition~\ref{prop:onelocal}. None of
+these steps requires that the family sharp belong to $K$.
 
 \begin{thebibliography}{99}\label{sec:bib}
 
